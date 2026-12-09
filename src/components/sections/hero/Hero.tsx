@@ -142,7 +142,7 @@ export const Hero: React.FC = () => {
                         }}
                         className="group block rounded"
                       >
-                        <span className="block font-mono text-xs font-semibold text-white group-hover:text-signal transition-colors">
+                        <span className="block text-sm font-semibold text-white group-hover:text-signal transition-colors">
                           {project.shortName ?? project.titleEn}
                         </span>
                         <BilingualStack

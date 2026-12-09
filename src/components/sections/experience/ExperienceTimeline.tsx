@@ -205,7 +205,7 @@ export const ExperienceTimeline: React.FC = () => {
                         en={exp.roleEn}
                       />
                       <BilingualStack
-                        className={`text-sm font-mono font-medium ${
+                        className={`text-sm font-medium ${
                           isActive
                             ? "text-primary"
                             : "text-zinc-400 group-hover:text-zinc-200"
@@ -251,7 +251,7 @@ export const ExperienceTimeline: React.FC = () => {
                                   } transition-colors`}
                                 />
                                 <div>
-                                  <span className="text-xs sm:text-sm font-mono font-semibold text-white/95">
+                                  <span className="text-sm font-semibold text-white/95">
                                     {lang === "th"
                                       ? contrib.labelTh
                                       : contrib.labelEn}

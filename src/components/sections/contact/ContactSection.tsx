@@ -22,10 +22,10 @@ import { telHref } from "../../../lib/utils";
 // Each coordinate tile is one link: the whole card is the target, and its
 // label and value together are the link's accessible name.
 const CONTACT_TILE =
-  "group block min-h-11 p-3.5 rounded-lg bg-surface border-[1.5px] border-edge shadow-hard-sm hover:border-signal btn-lift space-y-1 transition";
+  "group block min-h-11 p-3.5 rounded-lg bg-surface border-[1.5px] border-edge hover:border-signal btn-lift space-y-1 transition";
 const TILE_LABEL = "flex items-center gap-1.5 text-xs font-mono text-zinc-400 ";
 const TILE_VALUE =
-  "flex items-center gap-1 text-sm font-mono font-semibold text-zinc-200 group-hover:text-signal transition-colors";
+  "flex items-center gap-1 text-sm font-semibold text-zinc-200 group-hover:text-signal transition-colors";
 const TILE_ARROW =
   "w-3 h-3 text-zinc-400 group-hover:text-signal transition-colors";
 
@@ -203,7 +203,7 @@ export const ContactSection: React.FC = () => {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
                 <a
                   href={`mailto:${personal.email}`}
-                  className="inline-flex items-center min-h-11 lg:min-h-0 text-base sm:text-xl font-mono font-semibold text-white hover:text-signal transition-colors break-all"
+                  className="inline-flex items-center min-h-11 lg:min-h-0 text-base sm:text-xl font-semibold text-white hover:text-signal transition-colors break-all"
                 >
                   {personal.email}
                 </a>
@@ -223,7 +223,7 @@ export const ContactSection: React.FC = () => {
                           "Copy email address to clipboard",
                         )
                   }
-                  className="inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-lg bg-surface text-primary hover:text-signal border-[1.5px] border-primary hover:border-signal shadow-hard-xs btn-lift font-mono text-xs font-semibold cursor-pointer transition self-start sm:self-auto shrink-0"
+                  className="inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-lg bg-surface text-primary hover:text-signal border-[1.5px] border-primary hover:border-signal shadow-hard-xs btn-lift text-sm font-semibold cursor-pointer transition self-start sm:self-auto shrink-0"
                 >
                   {copied ? (
                     <>

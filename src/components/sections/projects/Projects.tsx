@@ -74,7 +74,7 @@ export const Projects: React.FC = () => {
               on the page. Product names read the same in TH and EN. */}
           <nav
             aria-label={t("ข้ามไปยังโปรเจกต์", "Jump to a project")}
-            className="flex flex-wrap items-center gap-2 self-start md:self-auto font-mono text-xs shrink-0"
+            className="flex flex-wrap items-center gap-2 self-start md:self-auto text-sm shrink-0"
           >
             {portfolioData.projects.map((project: ProjectItem) => (
               <a

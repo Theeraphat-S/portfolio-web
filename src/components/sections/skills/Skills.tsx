@@ -97,14 +97,14 @@ export const Skills: React.FC = () => {
             />
           </div>
 
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5 text-xs">
             {lead.skills.map((skill) => (
               <li
                 key={skill.name}
                 data-cursor-text="SKILL"
-                className="rounded-lg bg-void border border-line px-4 py-3.5 space-y-1 min-w-0"
+                className="border-t border-line pt-3.5 space-y-1 min-w-0"
               >
-                <span className="font-mono text-sm font-semibold text-zinc-100 block">
+                <span className="text-sm font-semibold text-zinc-100 block">
                   {skill.name}
                 </span>
                 <BilingualStack
@@ -147,7 +147,7 @@ export const Skills: React.FC = () => {
                   data-cursor-text="SKILL"
                   className="py-3 space-y-0.5"
                 >
-                  <span className="font-mono text-xs font-semibold text-zinc-100 block">
+                  <span className="text-sm font-semibold text-zinc-100 block">
                     {skill.name}
                   </span>
                   <BilingualStack
