@@ -11,6 +11,7 @@ import { BEAT_COMMIT, FADE_UP, IN_VIEW } from "../../../lib/motion";
 import { scrollToElement } from "../../../lib/lenis";
 import { ArrowUpRight, Terminal } from "../../icons/Icons";
 import { getMetricValue } from "../../../lib/utils";
+import { simTimestamp } from "../../../lib/streamUtils";
 import { useLanguage } from "../../../context/LanguageContext";
 import { ProjectItem, StoryBeat } from "../../../types";
 import { BEATS_BY_PROJECT } from "../../../data";
@@ -200,13 +201,7 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
       emittedBeatRef.current = bIdx;
       setBeatSignal((prev) => ({ key: (prev?.key ?? 0) + 1, direction }));
 
-      const now = new Date();
-      const timeStr =
-        now.toTimeString().split(" ")[0] +
-        "." +
-        String(now.getMilliseconds()).padStart(3, "0");
-
-      handleDispatchEvent(beatEvent(project.id, beat, bIdx, timeStr));
+      handleDispatchEvent(beatEvent(project.id, beat, bIdx, simTimestamp()));
     },
     [beats, project.id],
   );
@@ -273,8 +268,9 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
       <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[360px] flex flex-col items-center gap-3">
         {/* Active stage label, in flow directly above the device so a
             stage change shows next to the screen it changes. The rail
-            fills as the reader scrolls (not under reduced motion). */}
-        {
+            fills as the reader scrolls. Pinned layout only: the stacked
+            layout's stepper already shows the stage and its progress. */}
+        {isPinned && (
           <div className="w-full px-3.5 py-1.5 rounded-lg bg-hud/90 border border-primary/25 backdrop-blur-md shadow-sm font-mono text-xs">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -310,7 +306,7 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
               </div>
             )}
           </div>
-        }
+        )}
 
         <DeviceFrame
           screenId={`screen-panel-${project.id}`}

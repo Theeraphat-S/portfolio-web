@@ -1,7 +1,13 @@
 import React, { useRef } from "react";
 import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { FADE_UP, STAGGER } from "../../../lib/motion";
-import { ArrowUpRight, FileText, ArrowDown, MapPin } from "../../icons/Icons";
+import {
+  ArrowUpRight,
+  FileText,
+  ArrowDown,
+  MapPin,
+  Github,
+} from "../../icons/Icons";
 import { useLanguage } from "../../../context/LanguageContext";
 import { CHAPTER_OFFSET, scrollToElement } from "../../../lib/lenis";
 import { personalData, portfolioData } from "../../../data";
@@ -197,8 +203,10 @@ export const Hero: React.FC = () => {
             </p>
           </div>
 
-          {/* Fixed button widths: the row wraps identically in TH and EN. */}
-          <div className="lg:col-span-5 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center lg:justify-end">
+          {/* Fixed button widths: the row wraps identically in TH and EN.
+              Below lg it goes before the bio so a phone's first screen
+              holds the CTAs; the bio has no links, so tab order is unchanged. */}
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3 max-lg:order-first sm:flex sm:flex-wrap sm:items-center lg:justify-end">
             <a
               href="#work"
               onClick={(e) => {
@@ -237,9 +245,23 @@ export const Hero: React.FC = () => {
 
             <a
               href={`mailto:${personalData.email}`}
-              className="col-span-2 inline-flex h-12 items-center px-3 text-sm text-zinc-300 hover:text-signal underline underline-offset-4 transition-colors sm:w-36 justify-center sm:justify-start"
+              className="inline-flex h-12 items-center px-3 text-sm text-zinc-300 hover:text-signal underline underline-offset-4 transition-colors sm:w-36 justify-center sm:justify-start"
             >
               {t("ติดต่อทางอีเมล", "Email me")}
+            </a>
+
+            <a
+              href={personalData.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor-text="GITHUB"
+              className="group inline-flex h-12 items-center gap-1.5 px-3 text-sm text-zinc-300 hover:text-signal underline underline-offset-4 transition-colors sm:w-36 justify-center sm:justify-start"
+            >
+              <Github
+                className="w-4 h-4 text-zinc-400 group-hover:text-signal transition-colors"
+                aria-hidden="true"
+              />
+              GitHub
             </a>
           </div>
         </m.div>

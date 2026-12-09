@@ -108,6 +108,13 @@ export const NcdsScreen: React.FC<NcdsScreenProps> = ({
       setIsEvaluated(activeBeat === 1);
       setIsExported(false);
     } else if (activeBeat === 2) {
+      // A fast scroll or a step click can skip beat 1; land on its vitals
+      // anyway so the screen matches the payload shown beside it.
+      if (prevBeat === 0) {
+        const next = vitalsForBeat(activeBeat);
+        setGlucose(next.glucose);
+        setSystolic(next.systolic);
+      }
       setIsEvaluated(true);
       setIsExported(true);
     }

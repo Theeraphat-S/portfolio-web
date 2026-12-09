@@ -2,19 +2,26 @@ import { BLoCStreamEvent, CreateStreamEventParams } from "../types/stream";
 
 let eventSequence = 0;
 
+// The device status bar reads 9:41, so the event log clock starts at
+// 09:41:00.012 (the opening event) and advances with elapsed time,
+// rather than showing the visitor's own time of day.
+const SIM_CLOCK_START_MS = (9 * 3600 + 41 * 60) * 1000 + 12;
+const loadedAt = performance.now();
+
+export const simTimestamp = (): string => {
+  const t = SIM_CLOCK_START_MS + Math.round(performance.now() - loadedAt);
+  const pad = (n: number, width = 2) => String(n).padStart(width, "0");
+  return `${pad(Math.floor(t / 3_600_000) % 24)}:${pad(Math.floor(t / 60_000) % 60)}:${pad(Math.floor(t / 1000) % 60)}.${pad(t % 1000, 3)}`;
+};
+
 export const createStreamEvent = (
   params: CreateStreamEventParams,
 ): BLoCStreamEvent => {
   eventSequence += 1;
-  const now = new Date();
-  const hours = now.getHours().toString().padStart(2, "0");
-  const minutes = now.getMinutes().toString().padStart(2, "0");
-  const seconds = now.getSeconds().toString().padStart(2, "0");
-  const ms = now.getMilliseconds().toString().padStart(3, "0");
 
   return {
     id: `evt-${params.projectId}-${eventSequence}`,
-    timestamp: `${hours}:${minutes}:${seconds}.${ms}`,
+    timestamp: simTimestamp(),
     projectId: params.projectId,
     source: params.source,
     type: params.type,

@@ -54,7 +54,7 @@ export const experiencesData: ExperienceItem[] = [
       "Built POS checkout features connected to REST APIs.",
       "Collaborated in Agile sprints and managed code versions through Git/GitHub.",
     ],
-    skills: ["Flutter", "Dart", "State Management", "REST API", "Git", "Agile"],
+    skills: ["Flutter", "Dart", "State management", "REST API", "Git", "Agile"],
   },
   {
     year: "2023 — 2025",
@@ -113,9 +113,9 @@ export const experiencesData: ExperienceItem[] = [
     ],
     skills: [
       "Mentoring",
-      "Client-side Web",
-      "Database Systems",
-      "Programming Logic",
+      "Client-side web",
+      "Database systems",
+      "Programming logic",
       "Communication",
     ],
   },
@@ -133,7 +133,7 @@ export const experiencesData: ExperienceItem[] = [
     locationEn: "Jakkhumkhanathorn School, Lamphun",
     type: "speaker",
     badgeTh: "วิทยากรบรรยาย",
-    badgeEn: "Guest Speaker",
+    badgeEn: "Guest speaker",
     descriptionTh:
       "ได้รับเชิญเป็นวิทยากรบรรยายและจัดเวิร์กช็อปให้แก่นักเรียน ม.4 ห้อง Gifted Computer โรงเรียนจักรคำคณาทร ในหัวข้อการประยุกต์ใช้ AI เพื่อการเรียนรู้และการเขียนโปรแกรมอย่างมีจริยธรรม",
     descriptionEn:
@@ -175,10 +175,10 @@ export const experiencesData: ExperienceItem[] = [
       "Shared paths into software development careers.",
     ],
     skills: [
-      "AI Education",
-      "Prompt Engineering",
-      "Public Speaking",
-      "Workshop Facilitation",
+      "AI education",
+      "Prompt engineering",
+      "Public speaking",
+      "Workshop facilitation",
     ],
   },
 ];

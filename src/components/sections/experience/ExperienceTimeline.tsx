@@ -10,7 +10,6 @@ import {
   Briefcase,
   GraduationCap,
   Presentation,
-  Sparkles,
 } from "../../icons/Icons";
 import { useLanguage } from "../../../context/LanguageContext";
 import { portfolioData, bridgeFor } from "../../../data";
@@ -218,14 +217,7 @@ export const ExperienceTimeline: React.FC = () => {
                     {/* 3. Key Contributions & Engineering Impact */}
                     <div className="space-y-2.5 pt-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-mono text-zinc-400 font-semibold flex items-center gap-1.5">
-                          <Sparkles
-                            className={`w-3 h-3 ${
-                              isActive
-                                ? "text-primary"
-                                : "text-zinc-500 group-hover:text-zinc-300"
-                            } transition-colors`}
-                          />
+                        <span className="text-xs font-mono text-zinc-400 font-semibold">
                           <span>
                             {lang === "th"
                               ? "ผลงานสำคัญและผลกระทบเชิงวิศวกรรม"
@@ -298,7 +290,7 @@ export const ExperienceTimeline: React.FC = () => {
                     <div className="pt-2 border-t border-white/[0.04]">
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-zinc-400">
                         <span className="text-xs font-semibold text-zinc-400 mr-0.5">
-                          Stack
+                          {lang === "th" ? "ทักษะ" : "Skills"}
                         </span>
                         {exp.skills.map((skill) => (
                           <span

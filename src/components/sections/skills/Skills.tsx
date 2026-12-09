@@ -119,7 +119,9 @@ export const Skills: React.FC = () => {
         </m.div>
       )}
 
-      <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-3 gap-x-10 gap-y-10">
+      {/* Supporting domains stay one compact row of names each, so they
+          back up the mobile work without weighing as much as it does. */}
+      <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-6">
         {rest.map((category: SkillCategory) => (
           <m.div
             key={category.nameEn}
@@ -127,35 +129,22 @@ export const Skills: React.FC = () => {
             whileInView="visible"
             viewport={IN_VIEW}
             variants={FADE_UP}
-            className="min-w-0"
+            className="min-w-0 border-t border-line pt-4"
           >
-            <div className="flex items-baseline justify-between gap-3 pb-3 border-b border-line">
-              <BilingualStack
-                as="h3"
-                className="text-lg font-semibold text-white tracking-tight"
-                th={category.nameTh}
-                en={category.nameEn}
-              />
-              <span className="shrink-0 text-xs font-mono text-zinc-400">
-                {category.skills.length}
-              </span>
-            </div>
-            <ul className="divide-y divide-line">
+            <BilingualStack
+              as="h3"
+              className="text-base font-semibold text-white tracking-tight"
+              th={category.nameTh}
+              en={category.nameEn}
+            />
+            <ul className="mt-3 flex flex-wrap gap-2">
               {category.skills.map((skill) => (
                 <li
                   key={skill.name}
-                  data-cursor-text="SKILL"
-                  className="py-3 space-y-0.5"
+                  title={t(skill.descTh, skill.descEn)}
+                  className="rounded border border-line px-2 py-1 text-sm text-zinc-300"
                 >
-                  <span className="text-sm font-semibold text-zinc-100 block">
-                    {skill.name}
-                  </span>
-                  <BilingualStack
-                    as="span"
-                    className="text-xs text-zinc-400 font-normal block leading-normal"
-                    th={skill.descTh}
-                    en={skill.descEn}
-                  />
+                  {skill.name}
                 </li>
               ))}
             </ul>

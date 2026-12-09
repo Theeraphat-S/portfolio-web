@@ -11,7 +11,6 @@ import {
   Check,
   Send,
   ArrowUpRight,
-  MapPin,
   FileText,
 } from "../../icons/Icons";
 import { useLanguage } from "../../../context/LanguageContext";
@@ -273,7 +272,7 @@ export const ContactSection: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor-text="RESUME"
-              className={CONTACT_TILE}
+              className={`${CONTACT_TILE} sm:col-span-2`}
             >
               <span className={TILE_LABEL}>
                 <FileText className="w-3 h-3 text-primary" aria-hidden="true" />
@@ -288,21 +287,6 @@ export const ContactSection: React.FC = () => {
                 <ArrowUpRight className={TILE_ARROW} aria-hidden="true" />
               </span>
             </a>
-
-            <div className="p-3.5 rounded-lg bg-surface border border-line space-y-1">
-              <div className="flex items-center gap-1.5 text-xs font-mono text-zinc-400">
-                <MapPin className="w-3 h-3 text-primary" />
-                <span>
-                  {t("ที่ตั้งและรูปแบบงาน", "Location & availability")}
-                </span>
-              </div>
-              <BilingualStack
-                as="span"
-                className="text-xs text-zinc-300 block"
-                th={personal.locationTh}
-                en={personal.locationEn}
-              />
-            </div>
           </div>
         </m.div>
 

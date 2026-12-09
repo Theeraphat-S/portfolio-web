@@ -127,30 +127,4 @@ export const skillCategoriesData: SkillCategory[] = [
       },
     ],
   },
-  {
-    nameTh: "การทำงานร่วมกันและการสื่อสาร",
-    nameEn: "Teamwork & communication",
-    icon: "users",
-    color: "indigo",
-    skills: [
-      {
-        name: "Cross-Functional Collaboration",
-        level: "Advanced",
-        descTh: "ทำงานร่วมกับดีไซเนอร์ PM และบุคลากรทางการแพทย์",
-        descEn: "Working with designers, PMs, and healthcare workers",
-      },
-      {
-        name: "Technical Communication & TA",
-        level: "Advanced",
-        descTh: "ให้คำแนะนำการเขียนโค้ดแก่นักศึกษามหาวิทยาลัยกว่า 100 คน",
-        descEn: "Mentoring 100+ university students in coding",
-      },
-      {
-        name: "Agile / Scrum Mindset",
-        level: "Proficient",
-        descTh: "วางแผนสปรินต์, Standup, ส่งมอบงานแบบวนรอบ",
-        descEn: "Sprint planning, Standups, Iterative delivery",
-      },
-    ],
-  },
 ];
