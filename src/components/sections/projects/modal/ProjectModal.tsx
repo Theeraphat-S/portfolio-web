@@ -68,7 +68,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           >
             <div className="bezel-core relative flex min-h-0 flex-1 flex-col overflow-hidden bg-surface border border-line p-[1.0625rem] sm:p-[1.5625rem]">
               {/* Top Decorative Border Highlight */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-signal to-transparent" />
+              <div className="absolute top-0 left-0 right-0 h-1 bg-primary" />
 
               {/* Modal Header */}
               <ProjectModalHeader project={project} onClose={onClose} />
