@@ -134,7 +134,7 @@ export const LiveEventDock: React.FC<LiveEventDockProps> = ({
             </div>
           </m.button>
         ) : (
-          <div className="py-1 px-2 text-zinc-400 text-xs text-center italic">
+          <div className="py-1 px-2 text-zinc-400 text-xs text-center">
             {t(
               "กำลังรอ Event จากการกดเล่นบนหน้าจอด้านบน...",
               "Ready. Interact with the phone screen above to stream live events.",

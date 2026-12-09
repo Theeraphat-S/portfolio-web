@@ -11,7 +11,7 @@ import { ChapterEyebrow } from "../../ChapterEyebrow";
 const Headline: React.FC<{ copy: AboutHeadline }> = ({ copy }) => (
   <>
     {copy.lead}
-    <span className="text-primary">{copy.highlight}</span>
+    {copy.highlight}
     {copy.rest}
   </>
 );

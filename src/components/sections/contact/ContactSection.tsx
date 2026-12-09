@@ -182,7 +182,7 @@ export const ContactSection: React.FC = () => {
               <span className="block text-white">
                 {lang === "th" ? "ตำแหน่ง Junior" : "a junior"}
               </span>{" "}
-              <span className="block text-primary">
+              <span className="block text-white">
                 {lang === "th" ? "Flutter dev" : "Flutter role"}
               </span>
             </h2>
