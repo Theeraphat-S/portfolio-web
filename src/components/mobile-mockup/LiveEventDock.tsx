@@ -26,7 +26,7 @@ export const LiveEventDock: React.FC<LiveEventDockProps> = ({
   const { t } = useLanguage();
 
   return (
-    <div className="w-full mt-3 rounded-2xl bg-dock/95 border border-line hover:border-signal/30 p-2.5 sm:p-3 shadow-lg backdrop-blur-md transition font-mono">
+    <div className="@container w-full mt-3 rounded-2xl bg-dock/95 border border-line hover:border-signal/30 p-2.5 sm:p-3 shadow-lg backdrop-blur-md transition font-mono">
       {/* Top Header: Live Status + Action Buttons */}
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 pb-2 border-b border-line text-xs">
         <div className="flex items-center gap-2">
@@ -128,7 +128,7 @@ export const LiveEventDock: React.FC<LiveEventDockProps> = ({
             </div>
 
             <div className="flex items-center gap-2 shrink-0 text-xs font-mono text-zinc-400">
-              <span className="hidden sm:inline">
+              <span className="hidden @sm:inline">
                 {latestEvent.timestamp.split(" ")[0]}
               </span>
             </div>

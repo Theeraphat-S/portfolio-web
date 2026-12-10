@@ -88,6 +88,41 @@ const SOURCE_BY_PROJECT: Record<string, string> = {
 
 // The event a beat emits carries that beat's on-screen state, so the
 // dock and DevTools log read the same values as the device.
+/**
+ * A beat's payload as JSON, read as a diff against the beat before it: keys
+ * that are new or changed are marked "+" in blue, the rest step back. The
+ * first beat has nothing to compare with, so it shows plain.
+ */
+const PayloadLines: React.FC<{
+  payload: Record<string, unknown>;
+  previous?: Record<string, unknown>;
+}> = ({ payload, previous }) => {
+  const entries = Object.entries(payload);
+  return (
+    <>
+      {"{"}
+      {entries.map(([key, value], i) => {
+        const changed =
+          previous !== undefined &&
+          (!(key in previous) || previous[key] !== value);
+        const tone =
+          previous === undefined
+            ? "text-zinc-300"
+            : changed
+              ? "text-primary"
+              : "text-zinc-400";
+        const comma = i < entries.length - 1 ? "," : "";
+        return (
+          <span key={key} className={`block ${tone}`}>
+            {`${changed ? "+ " : "  "}"${key}": ${JSON.stringify(value)}${comma}`}
+          </span>
+        );
+      })}
+      {"}"}
+    </>
+  );
+};
+
 const beatEvent = (
   projectId: string,
   beat: StoryBeat,
@@ -145,6 +180,41 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
       window.removeEventListener("resize", measure);
     };
   }, [isPinned]);
+
+  // Small screens: scale the device so the stage text, stepper and screen
+  // fit one viewport, and the text explaining a beat is on screen when the
+  // device changes. Height is read once per width, so the mobile URL bar
+  // showing and hiding never rescales it mid-scroll.
+  const stageHeadRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [frameFit, setFrameFit] = useState({ scale: 1, height: 0 });
+  useEffect(() => {
+    const head = stageHeadRef.current;
+    const frame = frameRef.current;
+    if (isDesktop || !head || !frame) return;
+    let width = window.innerWidth;
+    const measure = () => {
+      const height = frame.offsetHeight;
+      // 24px for the gap between the stepper and the device, 16px to spare.
+      const available = window.innerHeight - head.offsetHeight - 40;
+      const scale = Math.max(0.68, Math.min(1, available / height));
+      setFrameFit({ scale, height });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(head);
+    observer.observe(frame);
+    const onResize = () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      measure();
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", onResize);
+    };
+  }, [isDesktop]);
 
   // Alternating Layout Rhythm (Project 1 Left, Project 2 Right, Project 3 Left)
   const isReversed = index % 2 === 1;
@@ -308,31 +378,45 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
           </div>
         )}
 
-        <DeviceFrame
-          screenId={`screen-panel-${project.id}`}
-          label={`${primaryTitle} interactive demonstration`}
-          offline={project.id === "pos-system" && !posOnline}
-          signal={commitSignal}
+        <div
+          ref={frameRef}
+          className="w-full"
+          style={
+            isDesktop
+              ? undefined
+              : {
+                  transform: `scale(${frameFit.scale})`,
+                  transformOrigin: "top center",
+                  marginBottom: frameFit.height * (frameFit.scale - 1),
+                }
+          }
         >
-          {project.id === "pinto-app" ? (
-            <PintoScreen
-              activeState={pintoActiveTab}
-              onStateChange={handleTabClick}
-              onDispatchEvent={handleDispatchEvent}
-            />
-          ) : project.id === "ncds-screening" ? (
-            <NcdsScreen
-              activeBeat={activeBeat}
-              onDispatchEvent={handleDispatchEvent}
-            />
-          ) : (
-            <PosScreen
-              activeBeat={activeBeat}
-              onDispatchEvent={handleDispatchEvent}
-              onOnlineChange={setPosOnline}
-            />
-          )}
-        </DeviceFrame>
+          <DeviceFrame
+            screenId={`screen-panel-${project.id}`}
+            label={`${primaryTitle} interactive demonstration`}
+            offline={project.id === "pos-system" && !posOnline}
+            signal={commitSignal}
+          >
+            {project.id === "pinto-app" ? (
+              <PintoScreen
+                activeState={pintoActiveTab}
+                onStateChange={handleTabClick}
+                onDispatchEvent={handleDispatchEvent}
+              />
+            ) : project.id === "ncds-screening" ? (
+              <NcdsScreen
+                activeBeat={activeBeat}
+                onDispatchEvent={handleDispatchEvent}
+              />
+            ) : (
+              <PosScreen
+                activeBeat={activeBeat}
+                onDispatchEvent={handleDispatchEvent}
+                onOnlineChange={setPosOnline}
+              />
+            )}
+          </DeviceFrame>
+        </div>
 
         {/* Live Reactive BLoC Event Dock directly under Chassis */}
         <LiveEventDock
@@ -442,7 +526,10 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
                     isActive ? "border-primary/40" : "border-line"
                   }`}
                 >
-                  {JSON.stringify(beat.streamPayload, null, 2)}
+                  <PayloadLines
+                    payload={beat.streamPayload}
+                    previous={beats[bIdx - 1]?.streamPayload}
+                  />
                 </pre>
               </m.li>
             );
@@ -671,8 +758,10 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
               }}
               className="lg:col-span-5"
             >
-              <div className="mb-4">{renderStageText()}</div>
-              {renderStepper()}
+              <div ref={stageHeadRef}>
+                <div className="mb-4">{renderStageText()}</div>
+                {renderStepper()}
+              </div>
               <div className="mt-6 sm:mt-8 flex justify-center">
                 {renderDeviceMockup()}
               </div>
