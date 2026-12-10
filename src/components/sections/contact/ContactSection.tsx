@@ -2,8 +2,16 @@ import React, { useState, useRef, useEffect } from "react";
 import { flushSync } from "react-dom";
 import { BilingualStack } from "../../BilingualStack";
 import { ChapterBridge } from "../../ChapterBridge";
-import { m } from "motion/react";
-import { FADE_UP, IN_VIEW } from "../../../lib/motion";
+import { m, useReducedMotion } from "motion/react";
+import { BEAT_COMMIT, FADE_UP, IN_VIEW } from "../../../lib/motion";
+import {
+  BeatSignal,
+  DeviceFrame,
+  SAFE_BOTTOM,
+  SAFE_TOP,
+} from "../../mobile-mockup/DeviceFrame";
+import { createStreamEvent } from "../../../lib/streamUtils";
+import { BLoCStreamEvent } from "../../../types/stream";
 import {
   Github,
   Phone,
@@ -39,6 +47,9 @@ const findErrors = (data: Record<Field, string>) => {
   return errors;
 };
 
+const DRAFT_OPENED = "DraftOpened";
+const DRAFT_INVALID = "FormInvalid";
+
 const ERROR_TEXT: Record<Field, { th: string; en: string }> = {
   name: {
     th: "กรุณาใส่ชื่อหรือชื่อบริษัท",
@@ -68,6 +79,9 @@ export const ContactSection: React.FC = () => {
     message: "",
   });
   const [errors, setErrors] = useState<Partial<Record<Field, true>>>({});
+  const [lastEvent, setLastEvent] = useState<BLoCStreamEvent | null>(null);
+  const [signal, setSignal] = useState<BeatSignal | null>(null);
+  const reduceMotion = useReducedMotion();
   const copyTimerRef = useRef<number | null>(null);
 
   const updateField = (field: Field, value: string) => {
@@ -120,6 +134,20 @@ export const ContactSection: React.FC = () => {
     const firstInvalid = (["name", "message"] as Field[]).find(
       (field) => found[field],
     );
+    // One event per submit, valid or not, like each beat in the case studies.
+    setLastEvent(
+      createStreamEvent({
+        projectId: "contact",
+        source: "ContactSection",
+        type: "bloc_event",
+        tag: "EVENT",
+        name: "DraftSubmitted",
+        stateName: firstInvalid ? DRAFT_INVALID : DRAFT_OPENED,
+        details: firstInvalid
+          ? "Name or message is empty; no draft opened."
+          : "Opened a mailto: draft in the visitor's email app.",
+      }),
+    );
     if (firstInvalid) {
       document.getElementById(`contact-${firstInvalid}`)?.focus();
       return;
@@ -131,6 +159,10 @@ export const ContactSection: React.FC = () => {
     const body = encodeURIComponent(`Name: ${name}\n\nMessage:\n${message}`);
     window.location.href = `mailto:${personal.email}?subject=${subject}&body=${body}`;
     setDraftOpened(true);
+    // The success is the section's one lit moment; reduced motion skips it.
+    if (!reduceMotion) {
+      setSignal((prev) => ({ key: (prev?.key ?? 0) + 1, direction: 1 }));
+    }
   };
 
   return (
@@ -290,7 +322,9 @@ export const ContactSection: React.FC = () => {
           </div>
         </m.div>
 
-        {/* Right Column (Streamlined Integrated Dispatch Form) */}
+        {/* Right Column: the story ends on the same phone the case studies
+            ran on. The draft is written on its screen, and opening it logs
+            one event below the device, like a beat commit. */}
         <m.div
           initial="hidden"
           whileInView="visible"
@@ -298,155 +332,167 @@ export const ContactSection: React.FC = () => {
           variants={FADE_UP}
           className="lg:col-span-6 xl:col-span-5"
         >
-          <div className="bezel backdrop-blur-sm">
-            <div className="bezel-core p-[1.125rem] sm:p-[1.625rem] bg-surface/80 border border-line space-y-5">
-              <div className="space-y-1 pb-3 border-b border-line">
-                <BilingualStack
-                  as="h3"
-                  className="text-lg sm:text-xl font-semibold text-white tracking-tight"
-                  th={"เขียนอีเมลถึงผม"}
-                  en={"Write an email"}
-                />
-                <BilingualStack
-                  className="text-xs text-zinc-400"
-                  th={
-                    "แบบฟอร์มนี้จะเปิดร่างในแอปอีเมลของคุณ กรุณากดส่งจากแอปนั้น"
-                  }
-                  en={
-                    "This opens a draft in your email app. Send it there to complete your inquiry."
-                  }
-                />
-              </div>
-
-              <form onSubmit={handleSubmit} noValidate className="space-y-4">
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="contact-name"
-                    className="text-xs font-mono text-zinc-400 block"
-                  >
-                    {lang === "th" ? "ชื่อ / บริษัท" : "Name / Company"}
-                  </label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    autoComplete="name"
-                    required
-                    maxLength={LIMITS.name}
-                    aria-invalid={errors.name ? true : undefined}
-                    aria-describedby={
-                      errors.name ? "contact-name-error" : undefined
-                    }
-                    value={formData.name}
-                    onChange={(e) => updateField("name", e.target.value)}
-                    placeholder={
-                      lang === "th"
-                        ? "เช่น สมชาย, บริษัท เอบีซี จำกัด"
-                        : "e.g. Jane Lee, Acme Studio"
-                    }
-                    className={inputClass(!!errors.name)}
+          <DeviceFrame
+            tone="light"
+            label={t("ร่างอีเมลถึงผม", "Email draft to me")}
+            signal={signal}
+          >
+            <div className="absolute inset-0 flex flex-col bg-surface text-ink font-sans">
+              <header
+                className={`${SAFE_TOP} shrink-0 bg-void border-b border-line`}
+              >
+                <div className="px-4 pt-2 pb-3 space-y-1">
+                  <BilingualStack
+                    as="h3"
+                    className="text-base font-semibold text-white tracking-tight"
+                    th={"เขียนอีเมลถึงผม"}
+                    en={"Write an email"}
                   />
-                  {errors.name && (
-                    <p
-                      id="contact-name-error"
-                      className="text-xs text-rose-300"
-                    >
-                      {t(ERROR_TEXT.name.th, ERROR_TEXT.name.en)}
-                    </p>
-                  )}
+                  <BilingualStack
+                    className="text-xs text-zinc-400 leading-snug"
+                    th={"เปิดเป็นร่างในแอปอีเมลของคุณ แล้วกดส่งจากแอปนั้น"}
+                    en={"This opens a draft in your email app. Send it there."}
+                  />
                 </div>
+              </header>
 
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="contact-message"
-                    className="text-xs font-mono text-zinc-400 block"
-                  >
-                    {lang === "th" ? "ข้อความ" : "Message"}
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    rows={4}
-                    required
-                    maxLength={LIMITS.message}
-                    aria-invalid={errors.message ? true : undefined}
-                    aria-describedby={`contact-message-count${
-                      errors.message ? " contact-message-error" : ""
-                    }`}
-                    value={formData.message}
-                    onChange={(e) => updateField("message", e.target.value)}
-                    placeholder={
-                      lang === "th"
-                        ? "ตำแหน่งงาน ทีม หรือโปรเจกต์ที่อยากคุยด้วย"
-                        : "The role, team, or project you have in mind"
-                    }
-                    className={`${inputClass(!!errors.message)} resize-none`}
-                  />
-                  <div className="flex items-start justify-between gap-3">
-                    {errors.message ? (
+              {draftOpened ? (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className={`flex-1 min-h-0 flex flex-col justify-center gap-3 px-4 ${SAFE_BOTTOM}`}
+                >
+                  <span className="text-sm font-semibold text-primary">
+                    {lang === "th" ? "เปิดร่างอีเมลแล้ว" : "Email draft opened"}
+                  </span>
+                  <span className="text-sm text-zinc-300 leading-relaxed">
+                    {lang === "th"
+                      ? "หากแอปอีเมลเปิดขึ้น กรุณากดส่งจากแอปนั้น หากไม่เปิด ให้คัดลอกที่อยู่อีเมลไปเขียนข้อความเอง"
+                      : "If your email app opened, send the draft there. If it did not, copy my email address and write the message yourself."}
+                  </span>
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <button
+                      type="button"
+                      onClick={copyEmail}
+                      className="btn-editorial btn-editorial-tonal btn-sm cursor-pointer"
+                    >
+                      {copied
+                        ? t("คัดลอกแล้ว", "Copied")
+                        : t("คัดลอกอีเมล", "Copy email address")}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDraftOpened(false)}
+                      className="min-h-11 text-xs font-mono text-primary hover:text-signal hover:underline cursor-pointer"
+                    >
+                      {lang === "th" ? "แก้ไขข้อความ" : "Edit message"}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form
+                  onSubmit={handleSubmit}
+                  noValidate
+                  className={`flex-1 min-h-0 flex flex-col gap-3 px-4 pt-3 ${SAFE_BOTTOM}`}
+                >
+                  <p className="flex items-baseline gap-2 pb-2.5 border-b border-line text-xs">
+                    <span className="font-mono text-zinc-400 shrink-0">
+                      {t("ถึง", "To")}
+                    </span>
+                    <span className="text-zinc-200 truncate">
+                      {personal.email}
+                    </span>
+                  </p>
+
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="contact-name"
+                      className="text-xs font-mono text-zinc-400 block"
+                    >
+                      {lang === "th" ? "ชื่อ / บริษัท" : "Name / Company"}
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      autoComplete="name"
+                      required
+                      maxLength={LIMITS.name}
+                      aria-invalid={errors.name ? true : undefined}
+                      aria-describedby={
+                        errors.name ? "contact-name-error" : undefined
+                      }
+                      value={formData.name}
+                      onChange={(e) => updateField("name", e.target.value)}
+                      placeholder={
+                        lang === "th"
+                          ? "เช่น สมชาย, บริษัท เอบีซี"
+                          : "e.g. Jane Lee, Acme Studio"
+                      }
+                      className={inputClass(!!errors.name)}
+                    />
+                    {errors.name && (
                       <p
-                        id="contact-message-error"
+                        id="contact-name-error"
                         className="text-xs text-rose-300"
                       >
-                        {t(ERROR_TEXT.message.th, ERROR_TEXT.message.en)}
+                        {t(ERROR_TEXT.name.th, ERROR_TEXT.name.en)}
                       </p>
-                    ) : (
-                      <span />
                     )}
-                    <span
-                      id="contact-message-count"
-                      className={`text-xs font-mono tabular-nums shrink-0 ${
-                        formData.message.length >= LIMITS.message
-                          ? "text-rose-300"
-                          : "text-zinc-400"
-                      }`}
-                    >
-                      {formData.message.length.toLocaleString()} /{" "}
-                      {LIMITS.message.toLocaleString()}
-                    </span>
                   </div>
-                </div>
 
-                {draftOpened ? (
-                  <div
-                    role="status"
-                    aria-live="polite"
-                    className="p-4 rounded-xl bg-primary/10 border border-primary/30 text-center space-y-2"
-                  >
-                    <span className="text-xs font-mono font-semibold text-primary block">
-                      {lang === "th"
-                        ? "พร้อมเปิดร่างอีเมล"
-                        : "Email draft requested"}
-                    </span>
-                    <span className="text-xs text-zinc-300 block">
-                      {lang === "th"
-                        ? "หากแอปอีเมลเปิดขึ้น กรุณากดส่งจากแอปนั้น หากไม่เปิด ให้คัดลอกที่อยู่อีเมลบนหน้านี้ไปเขียนข้อความเอง"
-                        : "If your email app opened, send the draft there. If it did not, copy my email address and compose your message manually."}
-                    </span>
-                    <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-                      <button
-                        type="button"
-                        onClick={copyEmail}
-                        className="btn-editorial btn-editorial-tonal btn-sm cursor-pointer"
+                  <div className="flex-1 min-h-0 flex flex-col gap-1.5">
+                    <label
+                      htmlFor="contact-message"
+                      className="text-xs font-mono text-zinc-400 block"
+                    >
+                      {lang === "th" ? "ข้อความ" : "Message"}
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      required
+                      maxLength={LIMITS.message}
+                      aria-invalid={errors.message ? true : undefined}
+                      aria-describedby={`contact-message-count${
+                        errors.message ? " contact-message-error" : ""
+                      }`}
+                      value={formData.message}
+                      onChange={(e) => updateField("message", e.target.value)}
+                      placeholder={
+                        lang === "th"
+                          ? "ตำแหน่งงาน ทีม หรือโปรเจกต์ที่อยากคุยด้วย"
+                          : "The role, team, or project you have in mind"
+                      }
+                      className={`${inputClass(!!errors.message)} flex-1 min-h-24 resize-none`}
+                    />
+                    <div className="flex items-start justify-between gap-3">
+                      {errors.message ? (
+                        <p
+                          id="contact-message-error"
+                          className="text-xs text-rose-300"
+                        >
+                          {t(ERROR_TEXT.message.th, ERROR_TEXT.message.en)}
+                        </p>
+                      ) : (
+                        <span />
+                      )}
+                      <span
+                        id="contact-message-count"
+                        className={`text-xs font-mono tabular-nums shrink-0 ${
+                          formData.message.length >= LIMITS.message
+                            ? "text-rose-300"
+                            : "text-zinc-400"
+                        }`}
                       >
-                        {copied
-                          ? t("คัดลอกแล้ว", "Copied")
-                          : t("คัดลอกอีเมล", "Copy email address")}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setDraftOpened(false);
-                        }}
-                        className="text-xs font-mono text-primary hover:underline cursor-pointer"
-                      >
-                        {lang === "th" ? "แก้ไขข้อความ" : "Edit message"}
-                      </button>
+                        {formData.message.length.toLocaleString()} /{" "}
+                        {LIMITS.message.toLocaleString()}
+                      </span>
                     </div>
                   </div>
-                ) : (
+
                   <button
                     type="submit"
                     data-cursor-text="DISPATCH"
-                    className="btn-editorial btn-editorial-primary w-full min-h-11 px-12 cursor-pointer"
+                    className="btn-editorial btn-editorial-primary w-full min-h-11 px-12 cursor-pointer shrink-0"
                   >
                     <span>
                       {lang === "th"
@@ -460,13 +506,81 @@ export const ContactSection: React.FC = () => {
                       <Send className="w-3.5 h-3.5 text-void" />
                     </span>
                   </button>
-                )}
-              </form>
+                </form>
+              )}
             </div>
-          </div>
+          </DeviceFrame>
+
+          <DraftEventLine event={lastEvent} animate={!reduceMotion} />
         </m.div>
       </div>
     </section>
+  );
+};
+
+/**
+ * One-row event log under the contact device, in the dock's style. It shows
+ * only the latest event; a new one streams in on the beat-commit clock.
+ */
+const DraftEventLine: React.FC<{
+  event: BLoCStreamEvent | null;
+  animate: boolean;
+}> = ({ event, animate }) => {
+  const { t } = useLanguage();
+  return (
+    <div className="w-full max-w-[318px] mx-auto mt-3 rounded-xl bg-dock/95 border border-line p-2 font-mono text-xs min-h-[2.75rem] flex items-center">
+      {event ? (
+        <m.div
+          key={event.id}
+          initial={
+            animate
+              ? { opacity: 0, clipPath: "inset(0% 100% 0% 0% round 8px)" }
+              : false
+          }
+          animate={{
+            opacity: 1,
+            clipPath: "inset(0% 0% 0% 0% round 8px)",
+            transitionEnd: { clipPath: "none" },
+          }}
+          transition={BEAT_COMMIT}
+          title={event.details}
+          className="relative w-full flex items-center gap-1.5 min-w-0 rounded-lg bg-black/40 px-2 py-1.5"
+        >
+          {animate && (
+            <m.span
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-px rounded-lg border border-signal/45"
+              initial={{ opacity: 1 }}
+              animate={{ opacity: 0 }}
+              transition={{ duration: 0.9, ease: BEAT_COMMIT.ease }}
+            />
+          )}
+          <span className="px-1.5 py-0.5 rounded bg-sky-950/80 text-sky-400 font-semibold border border-sky-800/40 shrink-0">
+            {event.tag}
+          </span>
+          <span className="text-white font-medium shrink-0">{event.name}</span>
+          <span className="text-zinc-400 shrink-0" aria-hidden="true">
+            ➔
+          </span>
+          <span
+            className={`truncate min-w-0 px-1.5 py-0.5 rounded border ${
+              event.stateName === DRAFT_INVALID
+                ? "text-rose-300 bg-rose-400/10 border-rose-400/20"
+                : "text-primary bg-primary/10 border-primary/20"
+            }`}
+          >
+            {event.stateName}
+          </span>
+        </m.div>
+      ) : (
+        <span className="px-2 text-zinc-400">
+          {t(
+            "กดเปิดร่างแล้ว event จะขึ้นตรงนี้",
+            "Opening the draft logs an event here.",
+          )}
+        </span>
+      )}
+    </div>
   );
 };
 
