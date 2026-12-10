@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowUp, Github, Mail } from "./icons/Icons";
+import { ArrowUp, ArrowUpRight, Github, Mail } from "./icons/Icons";
 import { useLanguage } from "../context/LanguageContext";
 import { portfolioData } from "../data/portfolioData";
 import { footerLabels } from "../data/uiLabels";
@@ -9,6 +9,12 @@ import { BilingualStack } from "./BilingualStack";
 export const Footer: React.FC = () => {
   const { t } = useLanguage();
   const year = new Date().getFullYear();
+  const arrow = (
+    <ArrowUpRight
+      aria-hidden="true"
+      className="inline w-3 h-3 ml-1 align-[-1px] text-zinc-400 group-hover:text-signal transition-colors"
+    />
+  );
 
   return (
     <footer className="relative z-10 border-t border-line bg-void text-zinc-400 text-xs py-12 transition-colors">
@@ -31,13 +37,39 @@ export const Footer: React.FC = () => {
           }
         />
 
-        {/* Center: Engineering Stack */}
-        <div className="font-mono text-xs text-zinc-400 text-center min-w-[220px]">
-          <span>{t("สร้างด้วย ", "Built with ")}</span>
-          <span className="text-zinc-300 font-medium">
-            React, Vite & Tailwind CSS
+        {/* Center: a measured figure instead of a stack list, linked to
+            the ADR that shows how it was measured. */}
+        <a
+          href={footerLabels.frameTimeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex items-center min-h-11 font-mono text-xs text-zinc-300 hover:text-signal transition-colors"
+        >
+          {/* The arrow sits inside each language, so it hugs the shorter
+              Thai line instead of the reserved English width. */}
+          <BilingualStack
+            as="span"
+            className="text-center"
+            th={
+              <>
+                {footerLabels.frameTime.th}
+                {arrow}
+              </>
+            }
+            en={
+              <>
+                {footerLabels.frameTime.en}
+                {arrow}
+              </>
+            }
+          />
+          <span className="sr-only">
+            {t(
+              footerLabels.frameTimeSource.th,
+              footerLabels.frameTimeSource.en,
+            )}
           </span>
-        </div>
+        </a>
 
         {/* Right: Social Links & Back to Top */}
         <div className="flex items-center gap-3">
