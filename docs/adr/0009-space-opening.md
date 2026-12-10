@@ -13,11 +13,11 @@ ADR 0001 added a handwritten "hello" preloader with a curtain exit; it was later
 1. **New lettering.** "hello" is a new hand-drawn path made for this site, one continuous stroke so a single pen point can write it.
 2. **Look.** A still starfield of 46 fixed CSS dots on `void`, the word in a hairline `ink` stroke, and a cyan `signal` pen point riding the stroke, the only colour that moves. No glow.
 3. **Exit.** The sky lifts on a shallow elliptical bottom edge with a 1px signal hairline, echoing the Earth limb of the Orbital Backdrop. Transform only, on `EASE_OUT_EXPO`.
-4. **Timing.** Write 0.9 s, hold 0.15 s, lift 0.6 s. The Hero headline and its commit sweep start as the lift starts, so the page enters under the horizon.
+4. **Timing.** Write 1.6 s, hold 0.4 s, lift 0.6 s (first shipped as 0.9 / 0.15 / 0.6; the owner asked for about 2 s before the lift). The Hero headline and its commit sweep start as the lift starts, so the page enters under the horizon.
 5. **Guards.** It plays only on a fresh visit (`sessionStorage`), never with reduced motion or Save-Data, never on a deep link (any URL hash), and any click, key, wheel or touch skips straight to the lift. Scrolling is never locked, so a scroll skips and keeps scrolling. The decision lives in `src/lib/intro.ts`.
 
 ## Consequences
 
-- A first visit costs about 1.05 s before the lift begins, against the 60–90 s recruiter scan in PRODUCT.md; repeat views in the session, shared deep links and the résumé QR flow to a case study see none.
+- A first visit costs about 2 s before the lift begins, against the 60–90 s recruiter scan in PRODUCT.md; repeat views in the session, shared deep links and the résumé QR flow to a case study see none.
 - The overlay is `aria-hidden` and holds no focusable element, so assistive technology reads the page beneath from the start.
 - LCP is measured on the page beneath the overlay; it was not re-measured with a production Lighthouse run for this change.

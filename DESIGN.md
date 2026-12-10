@@ -316,4 +316,4 @@ Surfaces rely on glassmorphism and edge reflection rather than deep opaque drop-
 - **Don't** apply cyan color to long body copy; reserve it exclusively for accents, active states, and key data.
 - **Don't** introduce layout shifts when toggling languages or switching between scrollytelling beats.
 - **Don't** resurrect obsolete navigation patterns (top floating navbar dock) in active components.
-- **Don't** lengthen or decorate the opening (`Preloader.tsx`, ADR 0009): it stays under about 1.6 s, a hairline stroke with one cyan pen point, no glow, and it never plays twice in a session, on a deep link, or with reduced motion.
+- **Don't** lengthen or decorate the opening (`Preloader.tsx`, ADR 0009): it stays under about 2.6 s (2 s before the lift), a hairline stroke with one cyan pen point, no glow, and it never plays twice in a session, on a deep link, or with reduced motion.

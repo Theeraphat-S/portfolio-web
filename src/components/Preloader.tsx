@@ -4,8 +4,8 @@ import { EASE_OUT_EXPO } from "../lib/motion";
 import { PRELOADER_SEEN_KEY } from "../lib/intro";
 
 /** Seconds. Writing, a short hold, then the horizon lifts (ADR 0009). */
-const DRAW_S = 0.9;
-const HOLD_S = 0.15;
+const DRAW_S = 1.6;
+const HOLD_S = 0.4;
 const LIFT_S = 0.6;
 
 /** "hello", hand-drawn for this site as one continuous stroke, so a single
