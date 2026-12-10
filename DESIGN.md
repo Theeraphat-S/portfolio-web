@@ -315,4 +315,5 @@ Surfaces rely on glassmorphism and edge reflection rather than deep opaque drop-
 - **Don't** flood screen backgrounds with bright or neon fills; background canvas remains Midnight void (`#060a12`).
 - **Don't** apply cyan color to long body copy; reserve it exclusively for accents, active states, and key data.
 - **Don't** introduce layout shifts when toggling languages or switching between scrollytelling beats.
-- **Don't** resurrect obsolete navigation patterns (top floating navbar dock or preloader splash screen) in active components.
+- **Don't** resurrect obsolete navigation patterns (top floating navbar dock) in active components.
+- **Don't** lengthen or decorate the opening (`Preloader.tsx`, ADR 0009): it stays under about 1.6 s, a hairline stroke with one cyan pen point, no glow, and it never plays twice in a session, on a deep link, or with reduced motion.

@@ -101,8 +101,6 @@ The following concepts and components from earlier iterations are formally depre
 
 - **[Legacy] Floating Navigation Dock (`Navbar.tsx`)**:
   Retired in favor of the **Story Progress Tracker** (`StoryProgress.tsx`) and the integrated Hero eyebrow control deck, providing an unobstructed scroll-led reading flow.
-- **[Legacy] Preloader Sequence (`Preloader.tsx`)**:
-  Retired in favor of immediate, zero-delay main interface mounting, prioritizing the recruiter fast-path and sub-second First Contentful Paint (FCP).
 - **[Legacy] The Lens Stage (`LensStage.tsx` / `MobileMockup.tsx`)**:
   Retired in favor of the **Sticky Scrollytelling Runway** and **DevTools Drawer**, replacing circular cursor spotlight masks with direct, continuous scrollytelling and developer drawer inspection.
 - **[Legacy] Project Origin Filter (`Projects.tsx`)**:

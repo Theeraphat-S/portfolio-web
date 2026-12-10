@@ -1,6 +1,6 @@
 import React, { useRef } from "react";
 import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { FADE_UP, STAGGER } from "../../../lib/motion";
+import { BEAT_COMMIT, FADE_UP, STAGGER } from "../../../lib/motion";
 import {
   ArrowUpRight,
   FileText,
@@ -14,7 +14,17 @@ import { personalData, portfolioData } from "../../../data";
 import { BilingualStack } from "../../BilingualStack";
 import { telHref } from "../../../lib/utils";
 
-export const Hero: React.FC = () => {
+/** Seconds: STAGGER starts the third headline line at 0.17s and FADE_UP
+ * has it nearly settled by here, so the commit reads as its landing. */
+const COMMIT_DELAY = 0.45;
+
+interface HeroProps {
+  /** False while the opening preloader covers the page; the headline and
+   * its commit wait for the horizon to lift. Defaults to true. */
+  ready?: boolean;
+}
+
+export const Hero: React.FC<HeroProps> = ({ ready = true }) => {
   const { lang, t, toggleLang } = useLanguage();
   const heroRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
@@ -42,14 +52,11 @@ export const Hero: React.FC = () => {
       <m.div
         variants={STAGGER}
         initial="hidden"
-        animate="visible"
+        animate={ready ? "visible" : "hidden"}
         className="space-y-6 sm:space-y-8"
       >
         {/* Identity & Status Row: who this is and what role, before anything else */}
-        <m.div
-          variants={FADE_UP}
-          className="flex flex-wrap items-center justify-between gap-3"
-        >
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <img
               src="/profile.jpg"
@@ -91,7 +98,7 @@ export const Hero: React.FC = () => {
               <span>{t("เปิดรับตำแหน่งงาน", "Open for roles")}</span>
             </span>
           </div>
-        </m.div>
+        </div>
 
         {/* Monumental Editorial Display Headline + Specs Card */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
@@ -114,7 +121,30 @@ export const Hero: React.FC = () => {
                 {lang === "th" ? "ที่ใช้งานได้จริง" : "mobile apps"}
               </m.span>
               <m.span variants={FADE_UP} className="block text-primary">
-                {lang === "th" ? "ด้วย Flutter" : "with Flutter"}
+                <span className="relative inline-block">
+                  {lang === "th" ? "ด้วย Flutter" : "with Flutter"}
+                  {/* The page's opening commit: as this line lands, one
+                      signal line draws under it on the runway's beat-commit
+                      clock and fades, so the first motion on the page is
+                      the same commit the case studies use. Opacity and
+                      scale only; reduced motion skips it. */}
+                  {ready && !shouldReduceMotion && (
+                    <m.span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-[0.06em] h-0.5 origin-left bg-signal"
+                      initial={{ scaleX: 0, opacity: 1 }}
+                      animate={{ scaleX: 1, opacity: [1, 1, 0] }}
+                      transition={{
+                        scaleX: { ...BEAT_COMMIT, delay: COMMIT_DELAY },
+                        opacity: {
+                          ...BEAT_COMMIT,
+                          times: [0, 0.7, 1],
+                          delay: COMMIT_DELAY,
+                        },
+                      }}
+                    />
+                  )}
+                </span>
               </m.span>
             </p>
           </m.div>
@@ -122,7 +152,6 @@ export const Hero: React.FC = () => {
           {/* One verified outcome per project, so a recruiter
               sees proof in the first viewport instead of a spec list. */}
           <m.div
-            variants={FADE_UP}
             style={{ y: shouldReduceMotion ? 0 : cardParallax }}
             className="lg:col-span-4 flex flex-col justify-end"
           >
@@ -167,10 +196,7 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* Narrative & Action CTAs - Placed above the fold */}
-        <m.div
-          variants={FADE_UP}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-1"
-        >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-1">
           {/* Both languages occupy the same grid cell; the inactive one is
               invisible, so the block always takes the taller height and the
               language toggle cannot shift the CTAs below. */}
@@ -264,13 +290,10 @@ export const Hero: React.FC = () => {
               GitHub
             </a>
           </div>
-        </m.div>
+        </div>
 
         {/* Location & Modality Notice */}
-        <m.p
-          variants={FADE_UP}
-          className="flex items-start gap-2 text-xs sm:text-sm text-zinc-400 pt-1 min-h-[1.5rem]"
-        >
+        <p className="flex items-start gap-2 text-xs sm:text-sm text-zinc-400 pt-1 min-h-[1.5rem]">
           {/* The pin stays on the first line; text and phone wrap together
               beside it, so the phone lines up under the text. */}
           <MapPin
@@ -288,7 +311,7 @@ export const Hero: React.FC = () => {
               {personalData.phone}
             </a>
           </span>
-        </m.p>
+        </p>
       </m.div>
     </section>
   );

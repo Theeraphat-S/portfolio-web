@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback, useState } from "react";
 import { LanguageProvider } from "./context/LanguageContext";
 import { StoryScrollProvider } from "./context/StoryScrollContext";
 import { SmoothScroll } from "./components/SmoothScroll";
@@ -15,8 +15,15 @@ import {
   ContactSection,
 } from "./components/sections";
 import { Footer } from "./components/Footer";
+import { Preloader } from "./components/Preloader";
+import { willPlayPreloader } from "./lib/intro";
 
 export const App: React.FC = () => {
+  // Decided once per load: the opening plays only on a fresh visit (ADR 0009).
+  const [playIntro] = useState(willPlayPreloader);
+  const [heroReady, setHeroReady] = useState(!playIntro);
+  const handleLift = useCallback(() => setHeroReady(true), []);
+
   return (
     <LanguageProvider>
       <SmoothScroll>
@@ -28,6 +35,8 @@ export const App: React.FC = () => {
           >
             Skip to content / ข้ามไปยังเนื้อหา
           </a>
+
+          {playIntro && <Preloader onLift={handleLift} />}
 
           {/* Whole-page progress below 2xl, where the chapter pill only
               tracks the current chapter; at 2xl the story rail takes over. */}
@@ -51,7 +60,7 @@ export const App: React.FC = () => {
               tabIndex={-1}
               className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16 pb-20 sm:pb-32 outline-none"
             >
-              <Hero />
+              <Hero ready={heroReady} />
               <AboutBento />
               <Projects />
               <Skills />

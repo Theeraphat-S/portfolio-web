@@ -104,7 +104,8 @@ src/
 
 ### 4. Component Hygiene & Legacy Policy
 
-- Several components from earlier iterations (`Navbar.tsx`, `Preloader.tsx`, `MobileMockup.tsx`, `ProjectCard.tsx`) remain in the codebase for historical reference.
+- Several components from earlier iterations (`Navbar.tsx`, `MobileMockup.tsx`, `ProjectCard.tsx`) remain in the codebase for historical reference.
+- `Preloader.tsx` is active again as the space-themed opening ([ADR 0009](file:///c:/Work/portfolio-Web/docs/adr/0009-space-opening.md)). Keep its guards: once per session, skipped on any click, key or scroll, on deep links, with reduced motion and with Save-Data.
 - **Do not** re-import or reintroduce these legacy components into [`src/App.tsx`](file:///c:/Work/portfolio-Web/src/App.tsx) without explicit user instruction. The active interface is governed by [`StoryProgress.tsx`](file:///c:/Work/portfolio-Web/src/components/StoryProgress.tsx) and the Hero eyebrow control deck.
 
 ### 5. Accessibility & Motion Guidelines

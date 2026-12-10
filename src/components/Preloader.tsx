@@ -1,133 +1,163 @@
-import React, { useEffect, useState } from "react";
-import { m, AnimatePresence } from "motion/react";
-import { getLenis } from "../lib/lenis";
+import React, { useEffect, useRef, useState } from "react";
+import { animate, m } from "motion/react";
+import { EASE_OUT_EXPO } from "../lib/motion";
+import { PRELOADER_SEEN_KEY } from "../lib/intro";
+
+/** Seconds. Writing, a short hold, then the horizon lifts (ADR 0009). */
+const DRAW_S = 0.9;
+const HOLD_S = 0.15;
+const LIFT_S = 0.6;
+
+/** "hello", hand-drawn for this site as one continuous stroke, so a single
+ * pen point can write the whole word. viewBox 0 0 300 150. */
+const HELLO_PATH =
+  "M8 118C30 104 60 66 64 38C67 18 50 12 46 30C42 52 40 92 38 120C42 98 54 82 66 82C80 82 80 98 78 108C76 120 84 124 94 118C108 112 124 102 122 90C120 80 106 80 102 92C98 106 104 122 120 120C134 118 144 104 152 86C160 66 166 46 164 32C162 18 148 20 148 40C148 62 146 96 150 110C154 124 166 122 176 106C184 90 192 66 192 40C192 22 176 22 176 42C176 64 174 96 178 110C182 124 196 122 206 108C212 96 220 84 234 84C248 84 252 100 246 112C240 124 222 124 220 110C218 96 228 84 240 86C252 88 262 90 276 82C284 77 290 72 294 66";
+
+/** A fixed sky, so every visit sees the same stars: [x%, y%, size px, alpha]. */
+const STARS: [number, number, number, number][] = (() => {
+  let seed = 7;
+  const next = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  return Array.from({ length: 46 }, () => [
+    next() * 100,
+    next() * 100,
+    next() < 0.85 ? 1 : 2,
+    0.25 + next() * 0.5,
+  ]);
+})();
 
 export interface PreloaderProps {
-  /**
-   * Optional callback fired once the exit animation completes
-   */
-  onComplete?: () => void;
+  /** Fires as the horizon starts to lift, so the page can enter under it. */
+  onLift: () => void;
 }
 
-export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
-  const [shouldRender, setShouldRender] = useState(() => {
-    if (typeof window === "undefined") return false;
-    try {
-      if (sessionStorage.getItem("portfolio_preloader_seen") === "1") {
-        return false;
-      }
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        return false;
-      }
-      return true;
-    } catch {
-      return true;
-    }
-  });
+/**
+ * Space-themed opening: a satellite point writes "hello" across a still
+ * starfield, then the sky lifts away on a curved horizon, the same limb the
+ * Orbital Backdrop draws. Any click, key or scroll skips straight to the lift.
+ */
+export const Preloader: React.FC<PreloaderProps> = ({ onLift }) => {
+  const [phase, setPhase] = useState<"draw" | "lift" | "done">("draw");
+  const pathRef = useRef<SVGPathElement>(null);
+  const penRef = useRef<SVGCircleElement>(null);
 
-  const [isFinished, setIsFinished] = useState(false);
+  // Writing: one clock drives the stroke and the pen point together.
+  useEffect(() => {
+    const path = pathRef.current;
+    const pen = penRef.current;
+    if (!path || !pen) return;
+    const length = path.getTotalLength();
+    path.style.strokeDasharray = `${length}`;
+    path.style.strokeDashoffset = `${length}`;
+    const controls = animate(0, 1, {
+      duration: DRAW_S,
+      ease: [0.45, 0, 0.55, 1],
+      onUpdate: (p) => {
+        path.style.strokeDashoffset = `${length * (1 - p)}`;
+        const point = path.getPointAtLength(length * p);
+        pen.setAttribute("cx", `${point.x}`);
+        pen.setAttribute("cy", `${point.y}`);
+      },
+    });
+    const timer = window.setTimeout(
+      () => setPhase((now) => (now === "draw" ? "lift" : now)),
+      (DRAW_S + HOLD_S) * 1000,
+    );
+    return () => {
+      controls.stop();
+      clearTimeout(timer);
+    };
+  }, []);
+
+  // Any sign of intent skips to the lift: a click, a key, or a scroll,
+  // which then carries on scrolling the page as the sky lifts away.
+  useEffect(() => {
+    if (phase !== "draw") return;
+    const skip = () => setPhase("lift");
+    const events = ["pointerdown", "keydown", "wheel", "touchmove"] as const;
+    events.forEach((type) =>
+      window.addEventListener(type, skip, { passive: true }),
+    );
+    return () =>
+      events.forEach((type) => window.removeEventListener(type, skip));
+  }, [phase]);
 
   useEffect(() => {
-    if (!shouldRender) return;
-
-    // Lock page scrolling while preloader sequence is active
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const lenis = getLenis();
-    lenis?.stop();
-
-    // Fast, responsive entrance timing:
-    // Stroke 1: 0s - 0.25s
-    // Stroke 2: 0.1s - 0.5s
-    // Soft exit at 650ms (~0.85s total)
-    const timer = setTimeout(() => {
-      setIsFinished(true);
-    }, 650);
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" || e.key === " " || e.key === "Enter") {
-        setIsFinished(true);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = originalOverflow;
-      lenis?.start();
-    };
-  }, [shouldRender]);
-
-  const handleExitComplete = () => {
+    if (phase !== "lift") return;
     try {
-      sessionStorage.setItem("portfolio_preloader_seen", "1");
+      sessionStorage.setItem(PRELOADER_SEEN_KEY, "1");
     } catch {
-      // ignore storage errors
+      // Storage blocked: nothing to remember.
     }
-    setShouldRender(false);
-    onComplete?.();
-  };
+    onLift();
+  }, [phase, onLift]);
 
-  if (!shouldRender) {
-    return null;
-  }
+  if (phase === "done") return null;
 
   return (
-    <AnimatePresence onExitComplete={handleExitComplete}>
-      {!isFinished && (
-        <m.aside
-          key="preloader-splash"
-          initial={{ opacity: 1, scale: 1 }}
-          exit={{
-            opacity: 0,
-            scale: 1.02,
-            transition: { duration: 0.25, ease: [0.33, 1, 0.68, 1] },
-          }}
-          onClick={() => setIsFinished(true)}
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-void text-ink overflow-hidden select-none cursor-pointer"
-          aria-label="hello - click to skip"
-          title="Click to skip"
-        >
-          {/* Subtle dot matrix atmospheric backdrop */}
-          <div
-            className="absolute inset-0 bg-[radial-gradient(circle,_#ffffff18_1px,_transparent_1px)] [background-size:24px_24px] pointer-events-none"
-            aria-hidden="true"
+    <div
+      aria-hidden="true"
+      className="fixed inset-0 z-[9999] overflow-hidden pointer-events-none"
+    >
+      {/* The sky: its bottom edge is a shallow ellipse, tall enough that the
+          arc never lifts off the viewport's lower corners before the lift. */}
+      <m.div
+        className="absolute -left-1/4 top-0 h-[106vh] w-[150%] bg-void border-b border-signal/50 rounded-b-[50%_14vh]"
+        style={{ pointerEvents: phase === "draw" ? "auto" : "none" }}
+        initial={{ y: 0 }}
+        animate={{ y: phase === "lift" ? "-112vh" : 0 }}
+        transition={{ duration: LIFT_S, ease: EASE_OUT_EXPO }}
+        onAnimationComplete={() => {
+          if (phase === "lift") setPhase("done");
+        }}
+      >
+        {STARS.map(([x, y, size, alpha], i) => (
+          <span
+            key={i}
+            className="absolute rounded-full bg-ink"
+            style={{
+              left: `${x}%`,
+              top: `${y}%`,
+              width: size,
+              height: size,
+              opacity: alpha,
+            }}
           />
+        ))}
 
-          {/* SVG Cursive Handwriting "hello" */}
-          <div className="relative flex flex-col items-center justify-center w-full max-w-[420px] px-8">
-            <svg
-              className="text-white h-20 sm:h-24 md:h-28 w-auto filter drop-shadow-[0_0_18px_rgba(255,255,255,0.45)] drop-shadow-[0_0_40px_rgba(255,255,255,0.18)]"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 638 200"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="14"
+        <div className="absolute inset-x-0 top-0 h-screen grid place-items-center px-8">
+          <svg
+            viewBox="0 0 300 150"
+            className="w-[min(78vw,520px)] h-auto overflow-visible"
+            fill="none"
+          >
+            <path
+              ref={pathRef}
+              d={HELLO_PATH}
+              className="stroke-ink"
+              strokeWidth={1.6}
               strokeLinecap="round"
               strokeLinejoin="round"
-              aria-label="hello"
-            >
-              <title>hello</title>
-              {/* Stroke 1: Initial cursive 'h' entry and stem */}
-              <m.path
-                d="M8.69214 166.553C36.2393 151.239 61.3409 131.548 89.8191 98.0295C109.203 75.1488 119.625 49.0228 120.122 31.0026C120.37 17.6036 113.836 7.43883 101.759 7.43883C88.3598 7.43883 79.9231 17.6036 74.7122 40.9363C69.005 66.5793 64.7866 96.0036 54.1166 190.356"
-                initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ duration: 0.25, ease: "easeInOut" }}
-              />
-              {/* Stroke 2: Arch of 'h' connecting through 'e-l-l-o' with flourish */}
-              <m.path
-                d="M55.1624 181.135C60.6251 133.114 81.4118 98.0479 107.963 98.0479C123.844 98.0479 133.937 110.703 131.071 128.817C129.457 139.487 127.587 150.405 125.408 163.06C122.869 178.941 130.128 191.348 152.122 191.348C184.197 191.348 219.189 173.523 237.097 145.915C243.198 136.509 245.68 128.073 245.928 119.884C246.176 104.996 237.739 93.8296 222.851 93.8296C203.992 93.8296 189.6 115.17 189.6 142.465C189.6 171.745 205.481 192.341 239.208 192.341C285.066 192.341 335.86 137.292 359.199 75.8585C365.788 58.513 368.26 42.4065 368.26 31.1512C368.26 17.8057 364.042 7.55823 352.131 7.55823C340.469 7.55823 332.777 16.6141 325.829 30.9129C317.688 47.4967 311.667 71.4162 309.203 98.4549C303 166.301 316.896 191.348 349.936 191.348C390 191.348 434.542 135.534 457.286 75.6686C463.803 58.513 466.275 42.4065 466.275 31.1512C466.275 17.8057 462.057 7.55823 450.146 7.55823C438.484 7.55823 430.792 16.6141 423.844 30.9129C415.703 47.4967 409.682 71.4162 407.218 98.4549C401.015 166.301 414.911 191.348 444.416 191.348C473.874 191.348 489.877 165.67 499.471 138.402C508.955 111.447 520.618 94.8221 544.935 94.8221C565.035 94.8221 580.916 109.71 580.916 137.75C580.916 168.768 560.792 192.093 535.362 192.341C512.984 192.589 498.285 174.475 499.774 147.179C501.511 116.907 519.873 94.8221 543.943 94.8221C557.839 94.8221 569.51 100.999 578.682 107.725C603.549 125.866 622.709 114.656 630.047 96.7186"
-                initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ duration: 0.4, delay: 0.1, ease: "easeInOut" }}
-              />
-            </svg>
-          </div>
-        </m.aside>
-      )}
-    </AnimatePresence>
+            />
+            {/* The satellite pen: cyan because it moves; it goes out with
+                the hold, before the sky lifts. */}
+            <m.circle
+              ref={penRef}
+              cx={8}
+              cy={118}
+              r={2.6}
+              className="fill-signal"
+              initial={{ opacity: 1 }}
+              animate={{ opacity: phase === "draw" ? [1, 1, 0] : 0 }}
+              transition={{
+                duration: DRAW_S + HOLD_S,
+                times: [0, DRAW_S / (DRAW_S + HOLD_S), 1],
+              }}
+            />
+          </svg>
+        </div>
+      </m.div>
+    </div>
   );
 };
+
+export default Preloader;
