@@ -10,9 +10,7 @@ interface LiveEventDockProps {
   latestEvent: BLoCStreamEvent | null;
   eventsCount: number;
   onOpenDrawer: (initialTab: "stream" | "code" | "telemetry") => void;
-  /** Starts loading the DevTools drawer on hover or focus. */
   onPrefetchDrawer?: () => void;
-  /** False under reduced motion: a new event replaces the row instantly. */
   animateEntry?: boolean;
 }
 
@@ -27,7 +25,6 @@ export const LiveEventDock: React.FC<LiveEventDockProps> = ({
 
   return (
     <div className="@container w-full mt-3 rounded-2xl bg-dock/95 border border-line hover:border-signal/30 p-2.5 sm:p-3 shadow-lg backdrop-blur-md transition font-mono">
-      {/* Top Header: Live Status + Action Buttons */}
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 pb-2 border-b border-line text-xs">
         <div className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">
@@ -40,7 +37,6 @@ export const LiveEventDock: React.FC<LiveEventDockProps> = ({
           </span>
         </div>
 
-        {/* Action Triggers to open DevTools Drawer */}
         <div className="flex items-center gap-1.5">
           <button
             type="button"
@@ -70,12 +66,8 @@ export const LiveEventDock: React.FC<LiveEventDockProps> = ({
         </div>
       </div>
 
-      {/* Live Event Ticker Strip */}
       <div className="pt-2">
         {latestEvent ? (
-          // Beat commit, part 4: the new row streams in left to right on
-          // the same clock as the device sweep, with a cyan edge that cools
-          // off. No exit: the old row is replaced, so the two never queue.
           <m.button
             type="button"
             key={latestEvent.id}
@@ -87,7 +79,6 @@ export const LiveEventDock: React.FC<LiveEventDockProps> = ({
             animate={{
               opacity: 1,
               clipPath: "inset(0% 0% 0% 0% round 8px)",
-              // Unclipped at rest, so the focus ring is never cut off.
               transitionEnd: { clipPath: "none" },
             }}
             transition={BEAT_COMMIT}

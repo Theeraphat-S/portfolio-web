@@ -1,17 +1,12 @@
-/* Palettes of the simulated Flutter apps inside the device frame.
-   These are the apps' own colours, not the site theme: NCDs runs on
-   Material 3's baseline purple, Pinto and the POS on their brand greens. */
 @theme {
   --shadow-app-bar: 0 1px 0 rgb(0 0 0 / 0.06);
   --shadow-app-card: 0 1px 2px rgb(0 0 0 / 0.06);
   --shadow-app-nav: 0 -1px 0 rgb(0 0 0 / 0.06);
 
-  /* Shared Android snackbar */
   --color-snackbar: #303033;
   --color-snackbar-text: #f2f0f4;
   --color-snackbar-success: #8fe0ad;
 
-  /* NCDs Screening: Material 3 baseline */
   --color-m3-primary: #6750a4;
   --color-m3-primary-container: #eaddff;
   --color-m3-secondary: #625b71;
@@ -22,7 +17,6 @@
   --color-m3-on-surface: #1d1b20;
   --color-m3-on-surface-variant: #49454f;
 
-  /* Pinto */
   --color-pinto-surface: #f2f4f3;
   --color-pinto-outline: #e6e9e7;
   --color-pinto-outline-soft: #eaf1ec;
@@ -35,15 +29,11 @@
   --color-pinto-green-200: #a8dcbb;
   --color-pinto-green-300: #9fd3b2;
   --color-pinto-green-800: #17703e;
-  /* Green for text on white or the surface: #23b14d is 2.8:1 there,
-     this is 5.5:1 on white. The brand green stays for fills. */
   --color-pinto-green-text: #18793f;
-  /* Ink for text on brand-green fills (5.8:1 on #23b14d). */
   --color-pinto-on-green: #04260f;
   --color-pinto-amber-50: #fff1cc;
   --shadow-pinto-fab: 0 4px 10px -3px rgb(35 177 77 / 0.6);
 
-  /* Retail POS */
   --color-pos-surface: #f4f8f6;
   --color-pos-outline: #d3e3da;
   --color-pos-outline-soft: #e6efea;
@@ -55,7 +45,6 @@
   --color-pos-on-surface: #191d1b;
   --color-pos-on-surface-variant: #57615b;
 
-  /* Risk tiers, category chips and photo tiles, by screen */
   --color-m3-primary-hover: #523d8f;
   --color-m3-on-primary-container: #21005d;
   --color-m3-ok-text: #1b6b3a;

@@ -21,7 +21,6 @@ export function scrollToTop(): void {
   }
 }
 
-/** Landing offset for chapter jumps, so the heading clears the viewport edge. */
 export const CHAPTER_OFFSET = 76;
 
 export function scrollToElement(

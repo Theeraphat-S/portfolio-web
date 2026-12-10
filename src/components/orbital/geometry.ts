@@ -1,12 +1,5 @@
-/**
- * Static geometry for the Orbital Backdrop: a seeded starfield, the
- * graticule, Earth's body and the coastline decoder. Everything is built
- * once; the camera alone moves.
- */
-
 export type Vec3 = [number, number, number];
 
-/** Unit-sphere point for a latitude / longitude in degrees. */
 export function lonLatToVec(lonDeg: number, latDeg: number): Vec3 {
   const lon = (lonDeg * Math.PI) / 180;
   const lat = (latDeg * Math.PI) / 180;
@@ -17,7 +10,6 @@ export function lonLatToVec(lonDeg: number, latDeg: number): Vec3 {
   ];
 }
 
-/** Mulberry32: small, fast, and the same sky on every load. */
 function seeded(seed: number) {
   let a = seed >>> 0;
   return () => {
@@ -29,15 +21,10 @@ function seeded(seed: number) {
   };
 }
 
-/**
- * Stars as interleaved [x, y, z, sizePx, alpha]. Random order, so drawing
- * the first half still covers the whole sky evenly.
- */
 export function buildStars(count: number, seed = 20260908): Float32Array {
   const random = seeded(seed);
   const data = new Float32Array(count * 5);
   for (let i = 0; i < count; i++) {
-    // Uniform direction on the sphere, on a deep shell around Earth.
     const z = random() * 2 - 1;
     const phi = random() * Math.PI * 2;
     const ring = Math.sqrt(1 - z * z);
@@ -48,9 +35,7 @@ export function buildStars(count: number, seed = 20260908): Float32Array {
         ring * Math.cos(phi) * distance,
         z * distance,
         ring * Math.sin(phi) * distance,
-        // 1–1.75 px; the brighter stars are the larger ones.
         1 + 0.75 * brightness ** 3,
-        // Mostly under 25%, never above 50%.
         0.06 + 0.44 * brightness ** 4,
       ],
       i * 5,
@@ -59,14 +44,12 @@ export function buildStars(count: number, seed = 20260908): Float32Array {
   return data;
 }
 
-/** Line segments (pairs of points) for a polyline on the unit sphere. */
 function pushPolyline(out: number[], points: Vec3[]) {
   for (let i = 1; i < points.length; i++) {
     out.push(...points[i - 1], ...points[i]);
   }
 }
 
-/** Meridians and parallels every 20°, as gl.LINES segments. */
 export function buildGraticule(): Float32Array {
   const out: number[] = [];
   for (let lon = -180; lon < 180; lon += 20) {
@@ -83,7 +66,6 @@ export function buildGraticule(): Float32Array {
   return new Float32Array(out);
 }
 
-/** Earth's body as a triangle list on the unit sphere. */
 export function buildSphere(rings = 24, segments = 48): Float32Array {
   const vertex = (r: number, s: number) =>
     lonLatToVec((s / segments) * 360 - 180, 90 - (r / rings) * 180);
@@ -100,10 +82,6 @@ export function buildSphere(rings = 24, segments = 48): Float32Array {
   return new Float32Array(out);
 }
 
-/**
- * Decodes `coastline-110m.bin` (see scripts/build-coastline.mjs) into
- * gl.LINES segments on the unit sphere.
- */
 export function decodeCoastline(buffer: ArrayBuffer): Float32Array {
   const bytes = new Uint8Array(buffer);
   let offset = 0;
@@ -140,7 +118,6 @@ export function decodeCoastline(buffer: ArrayBuffer): Float32Array {
   return new Float32Array(out);
 }
 
-/** Limb ring as a triangle strip: [t, side] per vertex, t in 0..1. */
 export function buildLimb(steps = 256): Float32Array {
   const out = new Float32Array((steps + 1) * 4);
   for (let i = 0; i <= steps; i++) {

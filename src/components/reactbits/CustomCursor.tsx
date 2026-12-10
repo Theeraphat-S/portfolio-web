@@ -20,7 +20,6 @@ export const CustomCursor: React.FC = () => {
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
-  // High performance spring physics
   const springConfig = { damping: 28, stiffness: 320, mass: 0.1 };
   const cursorX = useSpring(mouseX, springConfig);
   const cursorY = useSpring(mouseY, springConfig);
@@ -94,7 +93,6 @@ export const CustomCursor: React.FC = () => {
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[9999] overflow-hidden transform-gpu select-none">
-      {/* Outer Follower / Context Badge */}
       <m.div
         style={{
           x: cursorX,
@@ -129,7 +127,6 @@ export const CustomCursor: React.FC = () => {
         )}
       </m.div>
 
-      {/* Center Pinpoint Dot (Hidden when text label is present) */}
       {!cursorText && (
         <m.div
           style={{

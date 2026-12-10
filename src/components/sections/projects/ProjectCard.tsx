@@ -101,7 +101,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             }
           >
             <div className="layer-depth-1 transition-transform duration-300">
-              {/* Top Bar: Icon + Badge + Year */}
               <div className="flex items-center justify-between mb-4">
                 <div className="w-10 h-10 rounded-xl bg-zinc-800/80 border border-zinc-700/60 flex items-center justify-center shadow-inner group-hover:scale-110 group-hover:border-cyan-500/40 transition-transform">
                   {getProjectIcon(project.id)}
@@ -116,7 +115,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 </div>
               </div>
 
-              {/* Title & Subtitle */}
               <h3 className="text-xl font-bold text-white group-hover:text-cyan-300 transition-colors flex items-center justify-between gap-2">
                 <span>{lang === "th" ? project.titleTh : project.titleEn}</span>
                 <ArrowUpRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-cyan-400 shrink-0" />
@@ -126,12 +124,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 {lang === "th" ? project.subtitleTh : project.subtitleEn}
               </p>
 
-              {/* Description */}
               <p className="text-xs sm:text-sm text-zinc-300 mt-3 leading-relaxed line-clamp-3">
                 {lang === "th" ? project.descriptionTh : project.descriptionEn}
               </p>
 
-              {/* Highlights preview */}
               <div className="mt-4 space-y-1.5 border-t border-zinc-800/80 pt-3">
                 {(lang === "th" ? project.highlightsTh : project.highlightsEn)
                   .slice(0, 2)
@@ -147,7 +143,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               </div>
             </div>
 
-            {/* Bottom Tech Badges & Action */}
             <div className="mt-6 pt-4 border-t border-zinc-800 layer-depth-2 transition-transform duration-300">
               <div className="flex flex-wrap gap-1.5 mb-3">
                 {project.technologies.slice(0, 4).map((tech, tIdx) => (

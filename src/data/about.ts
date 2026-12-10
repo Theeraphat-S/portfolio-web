@@ -3,9 +3,6 @@ import { personalData } from "./personal";
 
 const { education } = personalData;
 
-/** Copy for the Approach chapter: one statement, one line on practice and
- * the credentials behind it. The NCDs accuracy figure lives with the NCDs
- * case study, not here. */
 export const aboutData: AboutContent = {
   headlineTh: {
     lead: "ยังอยู่ช่วงต้นของสายอาชีพ ",

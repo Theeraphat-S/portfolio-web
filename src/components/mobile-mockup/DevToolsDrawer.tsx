@@ -50,7 +50,6 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
   const handleCopyCode = async () => {
     if (!snippet) return;
     try {
-      // Clipboard is unavailable on insecure origins and can be denied.
       if (!navigator.clipboard) throw new Error("clipboard unavailable");
       await navigator.clipboard.writeText(snippet.code);
       flashCopied();
@@ -59,8 +58,6 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
     }
   };
 
-  // Portal to <body>: the case-study card uses backdrop-filter, which would
-  // otherwise become the containing block for this fixed overlay.
   return createPortal(
     <AnimatePresence>
       {isOpen && (
@@ -68,7 +65,6 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
           data-lenis-prevent
           className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 overflow-hidden"
         >
-          {/* Backdrop */}
           <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -78,7 +74,6 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
             aria-hidden="true"
           />
 
-          {/* Dialog Container */}
           <m.div
             ref={dialogRef}
             tabIndex={-1}
@@ -91,7 +86,6 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
             aria-label="Flutter & BLoC DevTools Inspector"
             className="relative w-full max-w-3xl max-h-[85vh] flex flex-col rounded-xl bg-deck border border-line shadow-drawer overflow-hidden font-mono z-10 outline-none"
           >
-            {/* Header Strip */}
             <div className="px-4 sm:px-5 py-4 border-b border-line flex items-center justify-between gap-3 bg-deck-head">
               <div className="flex items-center gap-3 min-w-0">
                 <span className="w-2.5 h-2.5 shrink-0 rounded-full bg-signal " />
@@ -108,7 +102,6 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
                 </div>
               </div>
 
-              {/* Close Button */}
               <button
                 type="button"
                 onClick={onClose}
@@ -119,7 +112,6 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
               </button>
             </div>
 
-            {/* Navigation Tabs */}
             <div className="px-4 sm:px-5 pt-3 pb-2 border-b border-line bg-deck-bar flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
               <div className="flex flex-wrap items-center gap-1.5 text-xs">
                 <button
@@ -164,7 +156,6 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
                 </button>
               </div>
 
-              {/* Auxiliary action */}
               {activeTab === "stream" && events.length > 0 && (
                 <button
                   type="button"
@@ -205,9 +196,7 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
               )}
             </div>
 
-            {/* Tab Body Contents */}
             <div className="flex-1 overflow-y-auto p-4 sm:p-6 text-xs space-y-4">
-              {/* TAB 1: BLoC Event Stream */}
               {activeTab === "stream" && (
                 <div className="space-y-3">
                   <div className="p-3 rounded-xl bg-white/[0.02] border border-line text-xs text-zinc-400 flex items-center justify-between">
@@ -275,7 +264,6 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
                 </div>
               )}
 
-              {/* TAB 2: Dart Source Code */}
               {activeTab === "code" && snippet && (
                 <div className="space-y-3">
                   <div className="p-3 rounded-xl bg-white/[0.02] border border-line text-zinc-300 text-xs">
@@ -289,7 +277,6 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
                     </span>
                   </div>
 
-                  {/* Code Block with line numbering */}
                   <div className="p-4 rounded-lg bg-deck-well border border-line overflow-x-auto text-[11.5px] leading-relaxed font-mono text-zinc-300">
                     <pre>
                       <code>{snippet.code}</code>
@@ -298,7 +285,6 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
                 </div>
               )}
 
-              {/* TAB 3: Telemetry & Specs */}
               {activeTab === "telemetry" && (
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

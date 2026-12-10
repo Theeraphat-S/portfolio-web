@@ -10,8 +10,6 @@ export interface LanguageContextType {
 }
 
 export interface StoryScrollContextType {
-  /** Index into STORY_CHAPTERS of the chapter under the reading line. */
   activeIndex: number;
-  /** Continuous story position: 2.5 is halfway through the third chapter. */
   position: MotionValue<number>;
 }

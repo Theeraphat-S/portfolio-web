@@ -31,7 +31,6 @@ export const MarqueeRibbons: React.FC = () => {
 
   return (
     <div className="py-10 border-b border-zinc-200 dark:border-zinc-800/80 bg-zinc-100/60 dark:bg-zinc-950/80 overflow-hidden space-y-3 select-none">
-      {/* Ribbon 1: Forward Marquee */}
       <div className="relative w-full overflow-hidden flex items-center">
         <div className="animate-marquee flex items-center gap-8 text-xs sm:text-sm font-mono font-semibold tracking-wider text-zinc-600 dark:text-zinc-400 uppercase whitespace-nowrap">
           {[...CORE_TECH_STACK_TICKER, ...CORE_TECH_STACK_TICKER].map(
@@ -47,7 +46,6 @@ export const MarqueeRibbons: React.FC = () => {
         </div>
       </div>
 
-      {/* Ribbon 2: Reverse Marquee */}
       <div className="relative w-full overflow-hidden flex items-center">
         <div className="animate-marquee-reverse flex items-center gap-8 text-[11px] sm:text-xs font-mono font-medium tracking-widest text-zinc-500 dark:text-zinc-500 uppercase whitespace-nowrap">
           {[...ENGINEERING_FOCUS_TICKER, ...ENGINEERING_FOCUS_TICKER].map(

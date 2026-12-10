@@ -1,9 +1,7 @@
 export interface ProjectMetric {
   labelTh: string;
   labelEn: string;
-  /** Language-neutral value (numbers, product names). */
   value: string;
-  /** Localized overrides when the value contains translatable words. */
   valueTh?: string;
   valueEn?: string;
 }
@@ -45,9 +43,7 @@ export interface ProjectItem {
   repositoryNoticeEn?: string;
   demoUrl?: string;
   color: string;
-  /** Short name and one verified outcome for the hero "shipped work" card. */
   shortName?: string;
-  /** Where the work was done; drives the Selected Work filter. */
   origin?: "capstone" | "internship";
   proofTh?: string;
   proofEn?: string;
@@ -99,7 +95,6 @@ export interface ReferenceInfo {
   nameEn: string;
   roleTh: string;
   roleEn: string;
-  /** Publish only with the referee's consent. */
   phone?: string;
   email: string;
 }
@@ -108,7 +103,6 @@ export interface PersonalInfo {
   nameTh: string;
   nameEn: string;
   nickname: string;
-  /** Core stack shown beside the job title, e.g. "Flutter & Dart". */
   specialty: string;
   titleTh: string;
   titleEn: string;
@@ -122,39 +116,30 @@ export interface PersonalInfo {
   addressEn?: string;
   github: string;
   githubUsername: string;
-  /** Public path of the PDF resume. */
   resumeUrl: string;
-  /** Label of the résumé card and its link text. */
   resumeLabel: BilingualText;
   resumeLinkLabel: BilingualText;
   locationTh: string;
   locationEn: string;
-  /** Shorter location line for the hero meta row. */
   heroLocationTh: string;
   heroLocationEn: string;
   education: EducationInfo;
   reference?: ReferenceInfo;
-  /** City-level point the Orbital Backdrop pins on Earth; never the address. */
   homeCity: HomeCity;
 }
 
 export interface HomeCity {
-  /** Airport-style code shown on the pin label, e.g. "CNX". */
   code: string;
-  /** Degrees north. */
   lat: number;
-  /** Degrees east. */
   lon: number;
 }
 
-/** A headline split so one phrase can carry the accent colour. */
 export interface AboutHeadline {
   lead: string;
   highlight: string;
   rest: string;
 }
 
-/** One line of the Approach chapter's credentials list. */
 export interface AboutCredential {
   id: string;
   labelTh: string;
@@ -167,7 +152,6 @@ export interface AboutCredential {
   periodEn: string;
 }
 
-/** Copy for the Approach (About) chapter. */
 export interface AboutContent {
   headlineTh: AboutHeadline;
   headlineEn: AboutHeadline;
@@ -212,19 +196,14 @@ export interface StoryBeat {
   streamTag: string;
   streamState: string;
   streamDetails: string;
-  /** State the device shows at this beat, sent as the event payload. */
   streamPayload: Record<string, unknown>;
   highlightSpecs: string[];
 }
 
-/** One chapter of the single-page story, in scroll order. */
 export interface StoryChapter {
-  /** Section element id, also written to the URL hash. */
   id: string;
   labelTh: string;
   labelEn: string;
-  /** Lead line under the chapter heading that picks up from the chapter
-   * before it. Every chapter after the intro has one. */
   bridge?: BilingualText;
 }
 
@@ -236,7 +215,6 @@ export interface PortfolioData {
   experiences: ExperienceItem[];
 }
 
-/** A Thai / English string pair for in-device demo copy. */
 export interface BilingualText {
   th: string;
   en: string;
@@ -244,7 +222,6 @@ export interface BilingualText {
 
 export type PintoMenuVisual = "noodles" | "salad" | "drink" | "dessert";
 
-/** A dish on the web menu shown inside the Pinto WebView demo. */
 export interface PintoMenuItem {
   id: string;
   name: BilingualText;

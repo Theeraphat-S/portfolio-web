@@ -4,20 +4,13 @@ import { getLenis } from "../lib/lenis";
 const FOCUSABLE =
   'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
-// Count of open dialogs, mirrored onto <html data-dialog-open> so fixed
-// chrome (e.g. the chapter menu) can hide itself while any dialog is up.
 let openDialogs = 0;
 
-/**
- * Modal dialog behaviour shared by every overlay: scroll lock, Escape to
- * close, Tab focus trap, initial focus, and focus restore on close.
- */
 export function useDialog(
   isOpen: boolean,
   containerRef: RefObject<HTMLElement | null>,
   onClose: () => void,
 ): void {
-  // Keep the latest onClose without re-running the effect on every render.
   const onCloseRef = useRef(onClose);
   useEffect(() => {
     onCloseRef.current = onClose;

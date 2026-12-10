@@ -1,11 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-/**
- * A boolean that switches on and turns itself off after `durationMs`.
- * Triggering again restarts the countdown instead of letting an earlier
- * timer switch it off early, and the timer is cleared on unmount.
- * `set` pins the flag to a value and cancels any pending countdown.
- */
 export const useTransientFlag = (
   durationMs: number,
 ): [boolean, () => void, (value: boolean) => void] => {

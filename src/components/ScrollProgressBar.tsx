@@ -8,8 +8,6 @@ interface ScrollProgressBarProps {
 export const ScrollProgressBar: React.FC<ScrollProgressBarProps> = ({
   className = "h-px bg-signal/70",
 }) => {
-  // Tracks the scroll directly, like the story rail and chapter pill:
-  // Lenis already smooths the scroll, so a spring would only add lag.
   const { scrollYProgress } = useScroll();
 
   return (

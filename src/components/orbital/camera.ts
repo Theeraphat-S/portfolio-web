@@ -1,25 +1,13 @@
-/**
- * The camera's one orbital pass, driven by Story Position (0–6, one unit
- * per chapter). Poses are tuned at 1440×900; screen offsets are in units
- * of the viewport height, so the scene keeps its place on wider screens.
- */
 import type { Vec3 } from "./geometry";
 
 export interface Pose {
-  /** Earth's direction from the view axis: right of center, degrees. */
   az: number;
-  /** Earth's direction from the view axis: below center, degrees. */
   el: number;
-  /** Camera distance from Earth's center, in Earth radii. */
   dist: number;
-  /** Camera orbit around Earth's axis, degrees; drifts the stars. */
   orbit: number;
-  /** The point on Earth that faces the camera. */
   lat: number;
   lon: number;
-  /** Screen angle of the lit side of the limb, degrees from +x, counterclockwise. */
   lit: number;
-  /** 0 when Earth is fully out of view, so it is not drawn. */
   earth: number;
 }
 
@@ -45,7 +33,6 @@ const DEEP: Pose = {
   lit: 60,
   earth: 0,
 };
-// Chiang Mai's pin lands near (1120, 570) at the end of the page.
 const CONTACT: Pose = {
   az: 22.5,
   el: 20,
@@ -57,8 +44,6 @@ const CONTACT: Pose = {
   earth: 1,
 };
 
-// Earth never reaches past 90° from the view axis, so no part of it ends
-// up behind the camera: angle to Earth's center plus its radius stays < 86°.
 const KEYS: Key[] = [
   [0, HERO],
   [0.2, HERO],
@@ -68,7 +53,6 @@ const KEYS: Key[] = [
   [6, CONTACT],
 ];
 
-/** Scene intensity per chapter (Intro … Contact), held mid-chapter. */
 const INTENSITY = [1, 0.5, 0.15, 0.35, 0.3, 1];
 const BLEND = 0.2;
 
@@ -95,15 +79,12 @@ export function intensityAt(position: number): number {
     if (position <= end || i === last) {
       const start = i + BLEND;
       if (i === 0 || position >= start) return INTENSITY[i];
-      // Blend from the previous chapter's value across the boundary.
       const t = (position - (i - BLEND)) / (2 * BLEND);
       return INTENSITY[i - 1] + (INTENSITY[i] - INTENSITY[i - 1]) * smooth(t);
     }
   }
   return INTENSITY[last];
 }
-
-/* ---- Column-major 4×4 matrices, just what the scene needs ---- */
 
 export type Mat4 = Float32Array;
 
@@ -183,7 +164,6 @@ const DEG = Math.PI / 180;
 export interface CameraFrame {
   viewProjection: Mat4;
   model: Mat4;
-  /** Camera position in world space (Earth sits at the origin). */
   eye: Vec3;
   limb: { center: Vec3; u: Vec3; v: Vec3; radius: number };
 }
@@ -193,7 +173,6 @@ export function cameraFor(pose: Pose, aspect: number): CameraFrame {
   const forward: Vec3 = [Math.sin(o), 0, Math.cos(o)];
   const eye: Vec3 = [forward[0] * pose.dist, 0, forward[2] * pose.dist];
 
-  // Look at Earth, then turn so Earth lands at (az, el) in the view.
   const look = multiply(rotateY(-o), translation(eye));
   const e: Vec3 = [
     Math.cos(pose.el * DEG) * Math.sin(pose.az * DEG),
@@ -210,8 +189,6 @@ export function cameraFor(pose: Pose, aspect: number): CameraFrame {
     multiply(rotateX(pose.lat * DEG), rotateY(-pose.lon * DEG)),
   );
 
-  // Silhouette circle: points p on the sphere with p · eye = 1. Its basis
-  // starts on the lit side, so the ring draws in from the light.
   const right: Vec3 = [view[0], view[4], view[8]];
   const up: Vec3 = [view[1], view[5], view[9]];
   const lit: Vec3 = [
@@ -244,7 +221,6 @@ function translation([x, y, z]: Vec3): Mat4 {
   return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -x, -y, -z, 1]);
 }
 
-/** How squarely a point on the unit sphere faces the camera (≤ 0: hidden). */
 export function facing(point: Vec3, eye: Vec3): number {
   const toEye: Vec3 = [eye[0] - point[0], eye[1] - point[1], eye[2] - point[2]];
   return (dot(point, eye) - 1) / Math.hypot(...toEye);

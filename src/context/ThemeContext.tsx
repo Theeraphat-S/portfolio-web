@@ -10,9 +10,7 @@ const getInitialTheme = (): Theme => {
   try {
     const saved = localStorage.getItem("portfolio-theme");
     if (saved === "light" || saved === "dark") return saved;
-  } catch {
-    // Ignore storage issues
-  }
+  } catch {}
   if (window.matchMedia) {
     return resolveTheme(window.matchMedia(COLOR_SCHEME_QUERY).matches);
   }
@@ -24,7 +22,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const [theme, setThemeState] = useState<Theme>(getInitialTheme);
 
-  // Sync with OS preference if user hasn't explicitly chosen or on system changes
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
 
@@ -57,9 +54,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     }
     try {
       localStorage.setItem("portfolio-theme", theme);
-    } catch {
-      // Ignore
-    }
+    } catch {}
   }, [theme]);
 
   const toggleTheme = () => {

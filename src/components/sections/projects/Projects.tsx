@@ -12,18 +12,13 @@ import { ChapterEyebrow } from "../../ChapterEyebrow";
 import { ChunkBoundary } from "../../ChunkBoundary";
 import { createChunk } from "../../../lib/lazyChunk";
 
-// The modal is only needed after a "View case study" click, so it ships in
-// its own chunk; hovering or focusing the button starts the download.
 const modalChunk = createChunk(() => import("./modal/ProjectModal"));
 
 export const Projects: React.FC = () => {
   const { t } = useLanguage();
   const [selectedModalProject, setSelectedModalProject] =
     useState<ProjectItem | null>(null);
-  // Stays mounted after the first open so the exit animation can run.
   const [modalLoaded, setModalLoaded] = useState(false);
-  // A failed chunk unmounts the modal; the next click retries with a
-  // fresh lazy component.
   const [ProjectModal, setProjectModal] = useState(modalChunk.create);
   const handleModalError = () => {
     setModalLoaded(false);
@@ -37,10 +32,8 @@ export const Projects: React.FC = () => {
 
   return (
     <section id="work" className="relative py-12 sm:py-24 border-b border-line">
-      {/* Anchor Alias for backwards compatibility */}
       <div id="projects" className="absolute -top-24 pointer-events-none" />
 
-      {/* Section Eyebrow & Headline */}
       <m.div
         initial="hidden"
         whileInView="visible"
@@ -69,9 +62,6 @@ export const Projects: React.FC = () => {
             />
           </div>
 
-          {/* Jump straight to one case study. Filtering would change the
-              page length under the pinned runways, so every project stays
-              on the page. Product names read the same in TH and EN. */}
           <nav
             aria-label={t("ข้ามไปยังโปรเจกต์", "Jump to a project")}
             className="flex flex-wrap items-center gap-2 self-start md:self-auto text-sm shrink-0"
@@ -94,7 +84,6 @@ export const Projects: React.FC = () => {
         </div>
       </m.div>
 
-      {/* Editorial Case Studies Stream */}
       <div className="space-y-12 sm:space-y-24">
         {portfolioData.projects.map((project: ProjectItem, index: number) => (
           <EditorialCaseStudy
@@ -107,7 +96,6 @@ export const Projects: React.FC = () => {
         ))}
       </div>
 
-      {/* Deep Architectural Modal */}
       {modalLoaded && (
         <ChunkBoundary onError={handleModalError}>
           <Suspense fallback={null}>

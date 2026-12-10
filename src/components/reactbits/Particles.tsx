@@ -63,7 +63,6 @@ export const Particles: React.FC<ParticlesProps> = ({
 
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Draw and update particles
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.x += p.vx;
@@ -81,7 +80,6 @@ export const Particles: React.FC<ParticlesProps> = ({
         ctx.fill();
       }
 
-      // 2. Connect nearby particles in a single batched stroke path
       ctx.strokeStyle = "#10b981";
       ctx.lineWidth = 0.5;
       ctx.globalAlpha = 0.12;
@@ -104,7 +102,6 @@ export const Particles: React.FC<ParticlesProps> = ({
       animationFrameId = requestAnimationFrame(render);
     };
 
-    // Pause animation when tab is inactive or not visible
     const handleVisibilityChange = () => {
       if (document.hidden) {
         isRunning = false;
@@ -119,7 +116,6 @@ export const Particles: React.FC<ParticlesProps> = ({
 
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
-    // Auto-pause when canvas is out of viewport using IntersectionObserver
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];

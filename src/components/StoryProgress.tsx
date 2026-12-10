@@ -10,23 +10,17 @@ export const StoryProgress: React.FC = () => {
   const { lang, t, toggleLang } = useLanguage();
   const { activeIndex, position } = useStoryScroll();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  // The capsule floats over the reading column on phones and tablets, so
-  // it steps aside while the reader scrolls down and returns on any scroll
-  // up (or keyboard focus): it never sits on top of text being read.
   const [isTucked, setIsTucked] = useState(false);
   const menuId = useId();
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
-  // The rail fills one segment per chapter; the capsule shows only the
-  // current chapter, since the top bar already tracks the whole page.
   const railFill = useTransform(position, [0, chapters.length], [0, 1]);
   const chapterFill = useTransform(position, (p) => {
     const index = Math.min(Math.floor(p), chapters.length - 1);
     return p - index;
   });
 
-  // Close the jump menu on Escape or a click outside it.
   useEffect(() => {
     if (!isMenuOpen) return;
 
@@ -77,8 +71,6 @@ export const StoryProgress: React.FC = () => {
   const jumpTo = (id: string) => {
     setIsMenuOpen(false);
     scrollToElement(id, CHAPTER_OFFSET);
-    // Move focus with the scroll, so the next Tab continues inside the
-    // chapter instead of from the menu item that just unmounted.
     const target = document.getElementById(id);
     if (target) {
       if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
@@ -144,8 +136,6 @@ export const StoryProgress: React.FC = () => {
               : ""
           }`}
         >
-          {/* The toggle comes first in the DOM so Tab moves from it into
-              the open menu; column-reverse keeps the menu drawn above. */}
           <button
             ref={toggleRef}
             type="button"

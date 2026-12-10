@@ -8,13 +8,6 @@ interface IconProps {
   animated?: boolean;
 }
 
-/**
- * Iconsax & Lordicon/LottieFlow Vector Suite
- * Inspired by Iconsax (Linear/Two-tone style with 1.5px stroke precision)
- * and Lordicon/LottieFlow animated micro-interactions.
- */
-
-// 1. Heart Pulse (NCDs Risk Screener)
 export const HeartPulseIcon: React.FC<IconProps> = ({
   className = "w-5 h-5",
   size = 24,
@@ -51,7 +44,6 @@ export const HeartPulseIcon: React.FC<IconProps> = ({
   );
 };
 
-// 2. Blood Glucose Drop (Lab Analysis)
 export const BloodGlucoseIcon: React.FC<IconProps> = ({
   className = "w-5 h-5",
   size = 24,
@@ -86,7 +78,6 @@ export const BloodGlucoseIcon: React.FC<IconProps> = ({
   );
 };
 
-// 3. Stethoscope / Blood Pressure
 export const BloodPressureIcon: React.FC<IconProps> = ({
   className = "w-5 h-5",
   size = 24,
@@ -129,7 +120,6 @@ export const BloodPressureIcon: React.FC<IconProps> = ({
   );
 };
 
-// 4. Routing / GPS Path (Pinto Logistics)
 export const RoutingIcon: React.FC<IconProps> = ({
   className = "w-5 h-5",
   size = 24,
@@ -182,7 +172,6 @@ export const RoutingIcon: React.FC<IconProps> = ({
   );
 };
 
-// 5. Flame Streak (Gamification)
 export const FlameStreakIcon: React.FC<IconProps> = ({
   className = "w-5 h-5",
   size = 24,
@@ -222,7 +211,6 @@ export const FlameStreakIcon: React.FC<IconProps> = ({
   );
 };
 
-// 6. Code Bridge / WebView (Pinto Bridge)
 export const CodeBridgeIcon: React.FC<IconProps> = ({
   className = "w-5 h-5",
   size = 24,
@@ -265,7 +253,6 @@ export const CodeBridgeIcon: React.FC<IconProps> = ({
   );
 };
 
-// 7. Shopping Bag (Orders / Cart)
 export const ShoppingBagIcon: React.FC<IconProps> = ({
   className = "w-5 h-5",
   size = 24,
@@ -313,7 +300,6 @@ export const ShoppingBagIcon: React.FC<IconProps> = ({
   );
 };
 
-// 8. POS Register / Point of Sale
 export const PosRegisterIcon: React.FC<IconProps> = ({
   className = "w-5 h-5",
   size = 24,
@@ -357,7 +343,6 @@ export const PosRegisterIcon: React.FC<IconProps> = ({
   );
 };
 
-// 9. Receipt Text (Instant Checkout)
 export const ReceiptTextIcon: React.FC<IconProps> = ({
   className = "w-5 h-5",
   size = 24,
@@ -398,7 +383,6 @@ export const ReceiptTextIcon: React.FC<IconProps> = ({
   );
 };
 
-// 10. Database Sync / SQLite
 export const DatabaseSyncIcon: React.FC<IconProps> = ({
   className = "w-5 h-5",
   size = 24,
@@ -453,7 +437,6 @@ export const DatabaseSyncIcon: React.FC<IconProps> = ({
   );
 };
 
-// 11. Wifi Offline / Network Fault Tolerance
 export const WifiOfflineIcon: React.FC<IconProps> = ({
   className = "w-5 h-5",
   size = 24,
@@ -502,7 +485,6 @@ export const WifiOfflineIcon: React.FC<IconProps> = ({
   );
 };
 
-// 12. Terminal & BLoC Stream Box
 export const TerminalBoxIcon: React.FC<IconProps> = ({
   className = "w-5 h-5",
   size = 24,

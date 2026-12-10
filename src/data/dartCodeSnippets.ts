@@ -2,7 +2,6 @@ export interface DartCodeSnippet {
   fileName: string;
   filePath: string;
   architectureLayer: string;
-  /** Storage story shown in the DevTools telemetry tab. */
   persistence: { label: string; detail: string };
   code: string;
   explanationTh: string;

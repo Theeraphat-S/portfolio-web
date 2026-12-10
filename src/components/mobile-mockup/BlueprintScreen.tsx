@@ -20,7 +20,6 @@ export const BlueprintScreen: React.FC<BlueprintScreenProps> = ({
 
   return (
     <div className="w-full h-full bg-zinc-950/98 text-cyan-400 p-5 flex flex-col justify-between font-mono select-none relative overflow-hidden border border-cyan-500/30">
-      {/* Blueprint Grid Overlay */}
       <div
         className="absolute inset-0 opacity-20 pointer-events-none"
         style={{
@@ -30,7 +29,6 @@ export const BlueprintScreen: React.FC<BlueprintScreenProps> = ({
         }}
       />
 
-      {/* Blueprint Header */}
       <div className="relative z-10 border-b border-cyan-500/40 pb-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5 text-xs font-bold text-cyan-300">
@@ -49,7 +47,6 @@ export const BlueprintScreen: React.FC<BlueprintScreenProps> = ({
         </p>
       </div>
 
-      {/* Architecture AST Tree */}
       <div className="relative z-10 my-auto space-y-3">
         <div className="p-3 rounded-lg bg-cyan-950/40 border border-cyan-500/30 text-[11px] space-y-2">
           <div className="flex items-center gap-2 text-cyan-300">
@@ -81,7 +78,6 @@ export const BlueprintScreen: React.FC<BlueprintScreenProps> = ({
         </div>
       </div>
 
-      {/* Frame Telemetry Bar */}
       <div className="relative z-10 border-t border-cyan-500/40 pt-3 flex items-center justify-between text-[10px]">
         <div className="flex items-center gap-1 text-sky-400 font-bold">
           <Zap className="w-3 h-3 text-amber-400" />

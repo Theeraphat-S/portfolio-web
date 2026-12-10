@@ -12,22 +12,13 @@ const LARGE = "(min-width: 64rem)";
 const REDUCED = "(prefers-reduced-motion: reduce)";
 const COASTLINE_URL = "/orbital/coastline-110m.bin";
 const STARS = 2400;
-/**
- * Below lg: stars only. A portrait phone sees a narrow slice of the sky,
- * so it keeps every star and lifts the faint ones.
- */
 const SMALL_STAR_SHARE = 1;
 const SMALL_STAR_BOOST = 2;
-/** Frames slower than this while scrolling step the scene down. */
 const SLOW_FRAME_MS = 20;
 const SAMPLE_FRAMES = 30;
 const ENTRANCE_MS = 500; // --dur-slow
 const LIMB_DELAY_MS = 150;
 const FLASH_HALF_LIFE_MS = 180;
-/**
- * Reduced motion keeps one still frame for the whole page, so it sits
- * behind every chapter; it stays at a middle-chapter level.
- */
 const STILL_INTENSITY = 0.35;
 
 const FALLBACK: Record<keyof Palette, string> = {
@@ -56,7 +47,6 @@ function readPalette(): Palette {
   };
 }
 
-/** The motion token's cubic-bezier, solved for y at progress x. */
 function easeOut(x: number): number {
   const [x1, y1, x2, y2] = EASE_OUT_EXPO;
   const t0 = Math.min(Math.max(x, 0), 1);
@@ -77,11 +67,6 @@ const { homeCity } = personalData;
 const PIN = lonLatToVec(homeCity.lon, homeCity.lat);
 const PIN_LABEL = `${homeCity.code} · ${homeCity.lat.toFixed(2)}°N ${homeCity.lon.toFixed(2)}°E`;
 
-/**
- * The Orbital Backdrop scene: stars and a hairline Earth whose camera
- * follows Story Position. Still when the page is still; it renders only
- * when the story moves, the window resizes or the entrance plays.
- */
 const OrbitalScene: React.FC = () => {
   const { position } = useStoryScroll();
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -104,7 +89,6 @@ const OrbitalScene: React.FC = () => {
     });
     const created = gl && createRenderer(gl, readPalette(), STARS);
     if (!created) {
-      // No WebGL: no canvas, and the page looks as it does without one.
       canvas.hidden = true;
       return;
     }
@@ -120,7 +104,6 @@ const OrbitalScene: React.FC = () => {
     let flash = 0;
     let scrolled = false;
     let samples: number[] = [];
-    // 0: full, 1: half the stars at DPR 1, 2: frozen still.
     let level = 0;
     let frozenAt = 0;
     let coastRequested = false;
@@ -151,9 +134,7 @@ const OrbitalScene: React.FC = () => {
           renderer.setCoastline(decodeCoastline(data));
           request();
         })
-        .catch(() => {
-          // Earth stays a graticule; nothing else depends on the coastline.
-        });
+        .catch(() => {});
     };
 
     const stepDown = () => {
@@ -177,7 +158,6 @@ const OrbitalScene: React.FC = () => {
       const intensity = still ? STILL_INTENSITY : intensityAt(p);
       const earth = large.matches && pose.earth > 0;
 
-      // Cyan catches the lit limb only while Earth comes into view.
       const dt = lastFrame ? Math.min(now - lastFrame, 100) : 16;
       if (!still && lastEarth >= 0 && pose.earth > lastEarth) {
         flash = Math.min(1, flash + (pose.earth - lastEarth) * 2.5);
@@ -187,7 +167,6 @@ const OrbitalScene: React.FC = () => {
       }
       lastEarth = pose.earth;
 
-      // The pin and its label belong to Contact.
       const contact = Math.min(Math.max((p - 4.8) / 0.5, 0), 1);
       const camera = cameraFor(pose, width / height);
       renderer.render({
@@ -204,7 +183,6 @@ const OrbitalScene: React.FC = () => {
         pinAlpha: contact * intensity * limbIn,
       });
 
-      // The data label rides beside the pin.
       let labelOpacity = 0;
       if (earth && contact > 0) {
         const world = transform(camera.model, PIN);
@@ -226,7 +204,6 @@ const OrbitalScene: React.FC = () => {
       }
       label.style.opacity = labelOpacity.toFixed(3);
 
-      // Only frames that scrolling drove, back to back, count toward speed.
       if (
         scrolled &&
         !still &&

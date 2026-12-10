@@ -1,10 +1,4 @@
 /// <reference types="vite/client" />
-/**
- * Hand-written WebGL for the Orbital Backdrop: one program for points
- * (stars, the pin), one for lines (graticule, coastline, Earth's body)
- * and one for the limb, a constant-width ring built on the GPU.
- * Output is premultiplied, over a transparent canvas.
- */
 import { buildGraticule, buildLimb, buildSphere, buildStars } from "./geometry";
 import type { Vec3 } from "./geometry";
 import type { CameraFrame } from "./camera";
@@ -22,21 +16,13 @@ export interface Palette {
 
 export interface FrameInput {
   camera: CameraFrame;
-  /** Chapter intensity times the entrance fade, for stars. */
   starAlpha: number;
-  /** Chapter intensity times the entrance fade, for Earth's lines. */
   lineAlpha: number;
-  /** How far the limb has drawn in, 0–1. */
   limbDraw: number;
-  /** Cyan catch on the lit side, 0–1. */
   flash: number;
-  /** Whether Earth is drawn at all. */
   earth: boolean;
-  /** Share of the stars drawn (1, or 0.5 when degraded). */
   starShare: number;
-  /** Lifts faint stars on small screens; no star passes 50% opacity. */
   starBoost: number;
-  /** Model-space pin position, or null for none. */
   pin: Vec3 | null;
   pinAlpha: number;
 }
@@ -283,7 +269,6 @@ export function createRenderer(
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
 
-      // Stars, in world space.
       gl.useProgram(points.program);
       gl.uniformMatrix4fv(
         points.u("uViewProjection"),
@@ -310,7 +295,6 @@ export function createRenderer(
       }
 
       if (input.earth) {
-        // The body hides the stars behind it; then the lines on its face.
         gl.useProgram(lines.program);
         gl.uniformMatrix4fv(
           lines.u("uViewProjection"),
@@ -327,7 +311,6 @@ export function createRenderer(
           1,
           false,
         );
-        // Thin lines read fainter at high DPR; lift them a little there.
         const thin = dpr >= 1.5 ? 1.35 : 1;
         drawLines(
           graticuleBuffer,

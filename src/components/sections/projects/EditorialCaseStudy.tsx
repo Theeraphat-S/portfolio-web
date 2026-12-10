@@ -27,8 +27,6 @@ import { BilingualStack } from "../../BilingualStack";
 import { ChunkBoundary } from "../../ChunkBoundary";
 import { createChunk } from "../../../lib/lazyChunk";
 
-// The drawer carries the Dart snippets; it loads on first open, and
-// hovering or focusing a dock button starts the download.
 const drawerChunk = createChunk(
   () => import("../../mobile-mockup/DevToolsDrawer"),
 );
@@ -37,11 +35,9 @@ interface EditorialCaseStudyProps {
   project: ProjectItem;
   index: number;
   onSelect: (project: ProjectItem) => void;
-  /** Starts loading the case-study modal before the click. */
   onPrefetch?: () => void;
 }
 
-// "Product — Feature" titles render as a title plus a feature subtitle.
 const splitTitle = (raw: string): [string, string] => {
   for (const sep of [" — ", " - "]) {
     if (raw.includes(sep)) {
@@ -65,7 +61,6 @@ const TECH_KEYWORDS = [
 ];
 const TECH_KEYWORD_REGEX = new RegExp(`(${TECH_KEYWORDS.join("|")})`, "gi");
 
-// Underline technical terms in a description.
 const highlightTerms = (text: string): React.ReactNode[] =>
   text.split(TECH_KEYWORD_REGEX).map((part, pIdx) =>
     TECH_KEYWORDS.some((kw) => kw.toLowerCase() === part.toLowerCase()) ? (
@@ -86,13 +81,6 @@ const SOURCE_BY_PROJECT: Record<string, string> = {
   "pos-system": "PosScreen",
 };
 
-// The event a beat emits carries that beat's on-screen state, so the
-// dock and DevTools log read the same values as the device.
-/**
- * A beat's payload as JSON, read as a diff against the beat before it: keys
- * that are new or changed are marked "+" in blue, the rest step back. The
- * first beat has nothing to compare with, so it shows plain.
- */
 const PayloadLines: React.FC<{
   payload: Record<string, unknown>;
   previous?: Record<string, unknown>;
@@ -153,19 +141,14 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
   const [posOnline, setPosOnline] = useState(true);
   const isDesktop = useMediaQuery("(min-width: 1024px)");
   const shouldReduceMotion = useReducedMotion();
-  // Pin the device only on desktop; small screens and reduced motion get
-  // the stacked layout, where nothing is held in place while scrolling.
   const isPinned = isDesktop && !shouldReduceMotion;
 
-  // Scale the pinned device down on short viewports so the whole stack
-  // (screen + event dock) fits inside 100vh minus the sticky offset.
   const deviceRef = useRef<HTMLDivElement>(null);
   const [deviceFit, setDeviceFit] = useState({ scale: 1, height: 0 });
   useEffect(() => {
     const el = deviceRef.current;
     if (!isPinned || !el) return;
     const measure = () => {
-      // offsetHeight ignores transforms, so this is the unscaled height.
       const height = el.offsetHeight;
       const available = window.innerHeight - 96;
       const scale = Math.max(0.68, Math.min(1, available / height));
@@ -181,10 +164,6 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
     };
   }, [isPinned]);
 
-  // Small screens: scale the device so the stage text, stepper and screen
-  // fit one viewport, and the text explaining a beat is on screen when the
-  // device changes. Height is read once per width, so the mobile URL bar
-  // showing and hiding never rescales it mid-scroll.
   const stageHeadRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const [frameFit, setFrameFit] = useState({ scale: 1, height: 0 });
@@ -195,7 +174,6 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
     let width = window.innerWidth;
     const measure = () => {
       const height = frame.offsetHeight;
-      // 24px for the gap between the stepper and the device, 16px to spare.
       const available = window.innerHeight - head.offsetHeight - 40;
       const scale = Math.max(0.68, Math.min(1, available / height));
       setFrameFit({ scale, height });
@@ -216,28 +194,17 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
     };
   }, [isDesktop]);
 
-  // Alternating Layout Rhythm (Project 1 Left, Project 2 Right, Project 3 Left)
   const isReversed = index % 2 === 1;
 
   const beats = useMemo(() => BEATS_BY_PROJECT[project.id] || [], [project.id]);
 
-  // Live BLoC Stream Events and DevTools Drawer. The log opens on the
-  // first beat's state, which is what the device shows on load.
   const [streamEvents, setStreamEvents] = useState<BLoCStreamEvent[]>(() =>
     beats[0] ? [beatEvent(project.id, beats[0], 0, "09:41:00.012")] : [],
   );
-  // The beat whose event was last emitted. The first scrub into the
-  // opening beat is not a change, so it emits nothing.
   const emittedBeatRef = useRef(0);
-  // The runway's one authored moment: each emitted beat change plays a
-  // single coordinated commit (frame edge light, screen sweep, beat rule,
-  // dock row) keyed to this. Null until the first real change.
   const [beatSignal, setBeatSignal] = useState<BeatSignal | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  // Stays mounted after the first open so the exit animation can run.
   const [drawerLoaded, setDrawerLoaded] = useState(false);
-  // A failed chunk unmounts the drawer; the next click retries with a
-  // fresh lazy component.
   const [DevToolsDrawer, setDevToolsDrawer] = useState(drawerChunk.create);
   const handleDrawerError = () => {
     setIsDrawerOpen(false);
@@ -254,7 +221,6 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
     setStreamEvents((prev) => [event, ...prev.slice(0, 24)]);
   };
 
-  // Synchronize Active Beat State & Dispatch Realtime Telemetry
   const applyBeat = useCallback(
     (bIdx: number) => {
       setActiveBeat(bIdx);
@@ -276,9 +242,6 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
     [beats, project.id],
   );
 
-  // Scroll drives the beats: the pinned runway scrubs across the beat list,
-  // the stacked layout across the stepper and device. Anything the reader
-  // taps on the device holds until the scroll crosses into another beat.
   const scrubTargetRef = useRef<HTMLElement | null>(null);
   const { segments, beatOpacity } = useBeatScrub({
     targetRef: scrubTargetRef,
@@ -297,10 +260,8 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
     enabled: !shouldReduceMotion,
     onBeat: applyBeat,
   });
-  // Reduced motion gets the state change alone, instantly.
   const commitSignal = shouldReduceMotion ? null : beatSignal;
 
-  // Land a beat just past the reading line so the scrub selects it.
   const scrollToBeat = (bIdx: number) => {
     const el = beatRefs.current[bIdx];
     if (el) scrollToElement(el, window.innerHeight * 0.5 - 48);
@@ -310,8 +271,6 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
     setPintoActiveTab(tab);
     const tabIdx = tab === "webview" ? 0 : tab === "streak" ? 1 : 2;
     setActiveBeat(tabIdx);
-    // The screen emits its own tap event; a later scroll back to the
-    // previous beat is then a change again.
     emittedBeatRef.current = tabIdx;
   };
 
@@ -332,14 +291,9 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
       )
     : "";
 
-  // Render Phone Simulator Device (Sticky Pin Anchor)
   const renderDeviceMockup = () => {
     return (
       <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[360px] flex flex-col items-center gap-3">
-        {/* Active stage label, in flow directly above the device so a
-            stage change shows next to the screen it changes. The rail
-            fills as the reader scrolls. Pinned layout only: the stacked
-            layout's stepper already shows the stage and its progress. */}
         {isPinned && (
           <div className="w-full px-3.5 py-1.5 rounded-lg bg-hud/90 border border-primary/25 backdrop-blur-md shadow-sm font-mono text-xs">
             <div className="flex items-center justify-between">
@@ -418,7 +372,6 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
           </DeviceFrame>
         </div>
 
-        {/* Live Reactive BLoC Event Dock directly under Chassis */}
         <LiveEventDock
           latestEvent={streamEvents[0] || null}
           animateEntry={!shouldReduceMotion}
@@ -439,8 +392,6 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
     );
   };
 
-  // Pinned runway: flat beat list scrubbed by scroll; a click scrolls to
-  // the beat so the scrub, not the click, selects it.
   const renderStoryBeats = () => {
     return (
       <div className="pt-2">
@@ -470,8 +421,6 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
                   isActive ? "border-primary/60" : "border-line"
                 }`}
               >
-                {/* Beat commit, part 3: a signal line draws across the
-                    newly active beat's rule, then hands it to blue. */}
                 {isActive && commitSignal && (
                   <m.span
                     key={commitSignal.key}
@@ -485,8 +434,6 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
                     }}
                   />
                 )}
-                {/* One real button covers the whole step, so the step stays
-                    clickable while its heading and text keep their semantics. */}
                 <button
                   type="button"
                   onClick={() => scrollToBeat(bIdx)}
@@ -518,8 +465,6 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
                 <p className="mt-3 font-mono text-xs text-zinc-400">
                   {beat.streamState}
                 </p>
-                {/* The event this beat emits, so the step shows what the
-                    dock will log instead of leaving the column empty. */}
                 <pre
                   aria-hidden="true"
                   className={`mt-2 whitespace-pre-wrap break-words rounded-lg border bg-void px-3 py-2.5 font-mono text-xs leading-relaxed text-zinc-300 transition-[border-color] duration-(--dur-base) ${
@@ -539,17 +484,11 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
     );
   };
 
-  // Stacked layout (small screens, or reduced motion): the device cannot
-  // pin, so the selected stage's story comes first and the 3-step selector
-  // sits flush against the top of the device. Each step fills as the
-  // reader scrolls past the device.
   const renderStageText = () => {
     const beat = beats[activeBeat];
     return (
       <>
         {beat && (
-          // Every stage's text shares one grid cell, so switching stage or
-          // language never changes the height above the device.
           <div aria-live="polite" className="grid">
             {beats.map((b, bIdx) => (
               <div
@@ -557,7 +496,6 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
                 aria-hidden={bIdx !== activeBeat}
                 className={`col-start-1 row-start-1 ${bIdx === activeBeat ? "" : "invisible"}`}
               >
-                {/* Only the shown stage is a heading in the outline. */}
                 <BilingualStack
                   as={bIdx === activeBeat ? "h4" : "div"}
                   className="text-base font-semibold text-white tracking-tight"
@@ -618,11 +556,9 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
     );
   };
 
-  // Render Project Narrative Header Block
   const renderProjectHeader = () => {
     return (
       <div className="space-y-6">
-        {/* Title block; tag and year sit in one quiet meta line */}
         <div className="space-y-1.5">
           <p className="flex gap-3 font-mono text-xs text-zinc-400">
             <span>{project.tag}</span>
@@ -648,14 +584,12 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
           />
         </div>
 
-        {/* Description */}
         <BilingualStack
           className="text-sm xl:text-base text-zinc-300/90 font-normal leading-relaxed max-w-xl"
           th={highlightTerms(project.descriptionTh)}
           en={highlightTerms(project.descriptionEn)}
         />
 
-        {/* Outcome metrics */}
         {project.metrics && project.metrics.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-3 border-y border-line sm:py-3.5 divide-y sm:divide-y-0 sm:divide-x divide-line">
             {project.metrics.map((metric, mIdx) => (
@@ -682,7 +616,6 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
           </div>
         )}
 
-        {/* Stack, architecture and repository notes live in the modal */}
         <div>
           <button
             type="button"
@@ -723,22 +656,15 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
       className="bezel [--bezel-radius:1.5rem] relative backdrop-blur-md"
     >
       <div className="bezel-core bg-deck/90 border border-line hover:border-signal/30 transition-[border-color] duration-(--dur-slow) p-[1.125rem] sm:p-[2.125rem] lg:p-[2.625rem]">
-        {/* Render exactly one layout tree: duplicated hidden markup would
-          steal the beat refs from the visible runway and duplicate ids. */}
         {isPinned ? (
           <div className="grid grid-cols-12 gap-10 xl:gap-14 items-start">
-            {/* DOM order follows visual order so keyboard focus matches the
-              alternating rhythm (device left on even, right on odd). */}
             {isReversed && storyColumn}
             <div className="col-span-5 self-start sticky top-16">
-              {/* Held still while pinned: the beat commit is the device's
-                only motion, so nothing drifts under it. */}
               <div
                 ref={deviceRef}
                 style={{
                   transform: `scale(${deviceFit.scale})`,
                   transformOrigin: "top center",
-                  // Reclaim the layout space the scale-down frees up.
                   marginBottom: deviceFit.height * (deviceFit.scale - 1),
                 }}
               >
@@ -748,8 +674,6 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
             {!isReversed && storyColumn}
           </div>
         ) : (
-          // One column on small screens; with reduced motion on desktop the
-          // stepper and device sit beside the header instead of pinning.
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 lg:items-start">
             <div className="lg:col-span-7">{renderProjectHeader()}</div>
             <div
@@ -770,7 +694,6 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
         )}
       </div>
 
-      {/* Flutter & BLoC DevTools Drawer */}
       {drawerLoaded && (
         <ChunkBoundary onError={handleDrawerError}>
           <Suspense fallback={null}>

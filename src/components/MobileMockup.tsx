@@ -31,10 +31,8 @@ export const MobileMockup: React.FC = () => {
 
   return (
     <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[370px]">
-      {/* Background Glow Orb */}
       <div className="absolute -inset-4 rounded-full bg-gradient-to-r from-cyan-500/20 via-sky-500/15 to-blue-600/20 blur-2xl -z-10 animate-pulse-subtle" />
 
-      {/* Floating Badges */}
       <m.div
         animate={{ y: [0, -8, 0] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -62,15 +60,11 @@ export const MobileMockup: React.FC = () => {
         </span>
       </m.div>
 
-      {/* Outer Phone Shell */}
       <div className="relative rounded-[44px] bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-900 p-[3px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8),0_0_40px_rgba(56,217,255,0.18)] ring-1 ring-white/10">
-        {/* Inner Bezel */}
         <div className="relative h-[660px] w-full overflow-hidden rounded-[41px] bg-zinc-950 flex flex-col justify-between border border-zinc-800/80">
-          {/* Top Status Bar & Dynamic Island */}
           <div className="relative z-30 pt-3 px-6 pb-2 flex items-center justify-between text-[11px] font-medium text-zinc-400">
             <span>09:41</span>
 
-            {/* Dynamic Island with Reactive State Pulse */}
             <m.div
               key={`island-${activeScreen}`}
               initial={{ scale: 0.92 }}
@@ -96,7 +90,6 @@ export const MobileMockup: React.FC = () => {
             </div>
           </div>
 
-          {/* App Switcher Tabs inside Phone Header */}
           <div className="px-4 py-2 bg-zinc-900/80 border-b border-zinc-800/80 backdrop-blur-md z-20">
             <div className="grid grid-cols-3 gap-1 p-1 bg-zinc-950 rounded-xl border border-zinc-800 text-[11px] font-medium">
               <button
@@ -135,7 +128,6 @@ export const MobileMockup: React.FC = () => {
             </div>
           </div>
 
-          {/* Interactive Screen Content with Norrly-style Lens Reveal */}
           <LensStage
             radius={85}
             label="FLUTTER ARCHITECTURE"
@@ -157,7 +149,6 @@ export const MobileMockup: React.FC = () => {
             </AnimatePresence>
           </LensStage>
 
-          {/* Bottom Home Indicator */}
           <div className="p-3 bg-zinc-950/90 border-t border-zinc-900 flex justify-center">
             <div className="w-28 h-1 rounded-full bg-zinc-700/80" />
           </div>

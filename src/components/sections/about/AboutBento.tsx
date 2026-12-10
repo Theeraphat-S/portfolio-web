@@ -16,16 +16,12 @@ const Headline: React.FC<{ copy: AboutHeadline }> = ({ copy }) => (
   </>
 );
 
-/** The Approach chapter: one statement, how it shows up in practice, and the
- * credentials behind it, kept short so the work arrives sooner. */
 export const AboutBento: React.FC = () => {
   const { t } = useLanguage();
   const about = aboutData;
 
   return (
     <section id="about" className="py-12 border-b border-line">
-      {/* Same in-view entrance as every chapter: it starts legible and
-          settles once, so a fast jump never lands on a blank opening. */}
       <m.div
         initial="hidden"
         whileInView="visible"

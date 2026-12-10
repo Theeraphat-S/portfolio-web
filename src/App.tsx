@@ -19,7 +19,6 @@ import { Preloader } from "./components/Preloader";
 import { willPlayPreloader } from "./lib/intro";
 
 export const App: React.FC = () => {
-  // Decided once per load: the opening plays only on a fresh visit (ADR 0009).
   const [playIntro] = useState(willPlayPreloader);
   const [heroReady, setHeroReady] = useState(!playIntro);
   const handleLift = useCallback(() => setHeroReady(true), []);
@@ -28,7 +27,6 @@ export const App: React.FC = () => {
     <LanguageProvider>
       <SmoothScroll>
         <StoryScrollProvider>
-          {/* Skip to Main Content Link for Keyboard Accessibility */}
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-signal focus:text-void focus:font-mono focus:text-xs focus:font-medium focus:rounded-lg focus:shadow-lg"
@@ -38,23 +36,17 @@ export const App: React.FC = () => {
 
           {playIntro && <Preloader onLift={handleLift} />}
 
-          {/* Whole-page progress below 2xl, where the chapter pill only
-              tracks the current chapter; at 2xl the story rail takes over. */}
           <ScrollProgressBar className="h-px bg-signal/70 2xl:hidden" />
 
           <div className="min-h-[100dvh] relative bg-void text-ink selection:bg-primary selection:text-void flex flex-col font-sans overflow-x-clip">
-            {/* Chapter lighting that shifts as the story scrolls */}
             <Atmosphere />
 
-            {/* Ultra-subtle Technical Grid Background Layer */}
             <div className="fixed inset-0 pointer-events-none technical-grid-bg opacity-12 z-0" />
 
-            {/* Stars and a hairline Earth; loads after first paint */}
             <OrbitalBackdrop />
 
             <StoryProgress />
 
-            {/* Main Content Sections with Generous Editorial Whitespace */}
             <main
               id="main-content"
               tabIndex={-1}
@@ -68,7 +60,6 @@ export const App: React.FC = () => {
               <ContactSection />
             </main>
 
-            {/* Minimalist Editorial Footer */}
             <Footer />
           </div>
         </StoryScrollProvider>

@@ -14,7 +14,6 @@ export const ProjectModalTechDetails: React.FC<
 
   return (
     <>
-      {/* Overview Description */}
       <div>
         <h4 className="text-xs font-mono text-primary mb-2 flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5" />
@@ -25,7 +24,6 @@ export const ProjectModalTechDetails: React.FC<
         </p>
       </div>
 
-      {/* Key Technical Highlights */}
       <div>
         <h4 className="text-xs font-mono text-primary mb-3 flex items-center gap-1.5">
           <CheckCircle2 className="w-3.5 h-3.5" />
@@ -49,7 +47,6 @@ export const ProjectModalTechDetails: React.FC<
         </div>
       </div>
 
-      {/* System Architecture */}
       <div>
         <h4 className="text-xs font-mono text-primary mb-2 flex items-center gap-1.5">
           <Layers className="w-3.5 h-3.5" />
@@ -60,7 +57,6 @@ export const ProjectModalTechDetails: React.FC<
         </div>
       </div>
 
-      {/* Tech Stack Badges */}
       <div>
         <h4 className="text-xs font-mono text-zinc-400 mb-2">
           {t("เทคโนโลยีและเครื่องมือที่ใช้", "Technologies & Tools")}

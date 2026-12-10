@@ -24,7 +24,6 @@ interface PosScreenProps {
   direction?: number;
   onDispatchEvent?: (event: BLoCStreamEvent) => void;
   activeBeat?: number;
-  /** Reports connectivity so the device status bar can mirror it. */
   onOnlineChange?: (online: boolean) => void;
 }
 
@@ -34,7 +33,6 @@ interface QueuedOrder {
   itemCount: number;
 }
 
-// Deep green accent of the POS app.
 const POS_GREEN = "#006c4c";
 
 export const PosScreen: React.FC<PosScreenProps> = ({
@@ -52,7 +50,6 @@ export const PosScreen: React.FC<PosScreenProps> = ({
     null,
   );
 
-  // Adjust state when activeBeat prop changes
   const [prevBeat, setPrevBeat] = useState(activeBeat);
   if (activeBeat !== prevBeat) {
     setPrevBeat(activeBeat);
@@ -66,7 +63,6 @@ export const PosScreen: React.FC<PosScreenProps> = ({
       setJustSynced(0);
       setPendingSyncCount((prev) => (prev === 0 ? 1 : prev));
     } else if (activeBeat === 2) {
-      // Reconnected: the queue replays and drains.
       setIsCompleted(false);
       setIsOnline(true);
       setJustSynced(Math.max(pendingSyncCount, 1));
@@ -85,7 +81,6 @@ export const PosScreen: React.FC<PosScreenProps> = ({
 
   const totalAmount = cartItems.reduce((acc, it) => acc + it.price * it.qty, 0);
   const itemTotal = cartItems.reduce((acc, it) => acc + it.qty, 0);
-  // Thai prices include 7% VAT; the summary shows the included share.
   const vatIncluded = (totalAmount * 7) / 107;
 
   const updateItemQty = (id: string, delta: number) => {
@@ -261,7 +256,6 @@ export const PosScreen: React.FC<PosScreenProps> = ({
         )
       : null;
 
-  // Snackbars dismiss themselves, as in Material.
   useEffect(() => {
     if (!snackbar) return;
     const id = window.setTimeout(() => setDismissedSnackbar(snackbar), 2600);
@@ -272,7 +266,6 @@ export const PosScreen: React.FC<PosScreenProps> = ({
 
   return (
     <div className="absolute inset-0 flex flex-col bg-pos-surface text-pos-on-surface font-sans select-none">
-      {/* App bar */}
       <header className={`${SAFE_TOP} bg-white shadow-app-bar`}>
         <div className="flex h-12 items-center gap-2 pl-4 pr-2">
           <div className="min-w-0 flex-1 leading-tight">
@@ -307,7 +300,6 @@ export const PosScreen: React.FC<PosScreenProps> = ({
         </div>
       </header>
 
-      {/* Offline banner */}
       <AnimatePresence initial={false}>
         {!isOnline && (
           <m.div
@@ -344,7 +336,6 @@ export const PosScreen: React.FC<PosScreenProps> = ({
         data-lenis-prevent
         className="flex-1 space-y-2.5 overflow-y-auto p-3 scrollbar-none"
       >
-        {/* Scan */}
         <button
           type="button"
           onClick={handleAddSampleItem}
@@ -358,7 +349,6 @@ export const PosScreen: React.FC<PosScreenProps> = ({
           {t("สแกนบาร์โค้ดหรือค้นหาสินค้า", "Scan barcode or search")}
         </button>
 
-        {/* Cart */}
         <ul className="overflow-hidden rounded-2xl bg-white shadow-app-card">
           {cartItems.length === 0 && (
             <li className="px-4 py-6 text-center text-[12px] text-pos-on-surface-variant">
@@ -410,7 +400,6 @@ export const PosScreen: React.FC<PosScreenProps> = ({
           ))}
         </ul>
 
-        {/* Summary */}
         <div className="rounded-2xl bg-white px-4 py-3 shadow-app-card">
           <div className="flex justify-between text-[12px] text-pos-on-surface-variant">
             <span>{t(`สินค้า ${itemTotal} ชิ้น`, `${itemTotal} items`)}</span>
@@ -434,7 +423,6 @@ export const PosScreen: React.FC<PosScreenProps> = ({
         </div>
       </div>
 
-      {/* Pay */}
       <div className="relative px-3 pb-2 pt-1">
         <AppSnackbar message={visibleSnackbar} />
         <m.button
@@ -454,7 +442,6 @@ export const PosScreen: React.FC<PosScreenProps> = ({
         </m.button>
       </div>
 
-      {/* Navigation bar */}
       <nav
         aria-label={t("เมนูแอป", "App navigation")}
         className={`${SAFE_BOTTOM} grid grid-cols-3 border-t border-pos-outline-soft bg-white pt-2`}

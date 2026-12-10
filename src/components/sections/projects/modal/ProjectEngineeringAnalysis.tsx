@@ -96,7 +96,6 @@ export const ProjectEngineeringAnalysis: React.FC<
         </div>
       )}
 
-      {/* 5. Measured Outcome & Business Impact */}
       {outcomeText && (
         <div className="p-3.5 rounded-lg bg-primary/[0.08] border border-primary space-y-1.5">
           <div className="flex items-center gap-1.5 text-xs font-mono font-semibold text-primary">

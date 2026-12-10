@@ -9,14 +9,8 @@ import {
 import { useLanguage } from "../context/LanguageContext";
 import { BilingualText } from "../types";
 
-/** Opacity of words the reader has not scrolled to yet. */
 const UNLIT_OPACITY = 0.28;
 
-/**
- * Splits text into words, each carrying the spaces and punctuation after
- * it. Intl.Segmenter knows Thai, which has no spaces between words;
- * without it the whole text lights as one piece.
- */
 const splitWords = (text: string, locale: string): string[] => {
   if (typeof Intl === "undefined" || !("Segmenter" in Intl)) return [text];
   const words: string[] = [];
@@ -42,11 +36,6 @@ interface ChapterBridgeProps {
   className?: string;
 }
 
-/**
- * A chapter's lead line, lit word by word as it scrolls into place. Both
- * languages share one grid cell, as in BilingualStack, so the language
- * toggle cannot shift the layout; only the visible one is split.
- */
 export const ChapterBridge: React.FC<ChapterBridgeProps> = ({
   bridge,
   className = "",
@@ -54,8 +43,6 @@ export const ChapterBridge: React.FC<ChapterBridgeProps> = ({
   const { lang } = useLanguage();
   const shouldReduceMotion = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  // Fully lit by the time the line's end is 80% down the viewport, so a
-  // chapter jump, which puts the heading near the top, lands on readable text.
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start 95%", "end 80%"],

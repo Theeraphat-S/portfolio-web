@@ -1,7 +1,5 @@
 import { BilingualText, StoryChapter } from "../types";
 
-/** The six chapters of the page, in the order they are read. Each bridge
- * replaces the chapter's old lead paragraph and keeps its facts. */
 export const STORY_CHAPTERS: StoryChapter[] = [
   { id: "intro", labelTh: "แนะนำตัว", labelEn: "Intro" },
   {
@@ -51,22 +49,18 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   },
 ];
 
-/** A chapter's place in the story as the two-digit number its eyebrow
- * shows, counted from the intro as 01, the same order the tracker reads. */
 export const chapterNumber = (id: string): string => {
   const index = STORY_CHAPTERS.findIndex((chapter) => chapter.id === id);
   if (index < 0) throw new Error(`Unknown chapter "${id}"`);
   return String(index + 1).padStart(2, "0");
 };
 
-/** The chapter record for a section id. */
 export const chapterFor = (id: string): StoryChapter => {
   const chapter = STORY_CHAPTERS.find((c) => c.id === id);
   if (!chapter) throw new Error(`Unknown chapter "${id}"`);
   return chapter;
 };
 
-/** The bridge line that opens a chapter. */
 export const bridgeFor = (id: string): BilingualText => {
   const bridge = STORY_CHAPTERS.find((chapter) => chapter.id === id)?.bridge;
   if (!bridge) throw new Error(`Chapter "${id}" has no bridge line`);

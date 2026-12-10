@@ -14,13 +14,9 @@ import { personalData, portfolioData } from "../../../data";
 import { BilingualStack } from "../../BilingualStack";
 import { telHref } from "../../../lib/utils";
 
-/** Seconds: STAGGER starts the third headline line at 0.17s and FADE_UP
- * has it nearly settled by here, so the commit reads as its landing. */
 const COMMIT_DELAY = 0.45;
 
 interface HeroProps {
-  /** False while the opening preloader covers the page; the headline and
-   * its commit wait for the horizon to lift. Defaults to true. */
   ready?: boolean;
 }
 
@@ -33,10 +29,6 @@ export const Hero: React.FC<HeroProps> = ({ ready = true }) => {
     offset: ["start start", "end start"],
   });
   const cardParallax = useTransform(scrollYProgress, [0, 1], [0, 28]);
-  // Hand-off to the next chapter: the display headline lifts and dims as
-  // the hero scrolls out. Name, contacts and CTAs stay fully opaque.
-  // The function form keeps opacity on the JS path: Motion's ScrollTimeline
-  // acceleration lost the fade near the end of this offset range.
   const headlineOpacity = useTransform(
     scrollYProgress,
     (p) => 1 - 0.85 * Math.min(1, Math.max(0, (p - 0.1) / 0.7)),
@@ -55,7 +47,6 @@ export const Hero: React.FC<HeroProps> = ({ ready = true }) => {
         animate={ready ? "visible" : "hidden"}
         className="space-y-6 sm:space-y-8"
       >
-        {/* Identity & Status Row: who this is and what role, before anything else */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <img
@@ -100,11 +91,7 @@ export const Hero: React.FC<HeroProps> = ({ ready = true }) => {
           </div>
         </div>
 
-        {/* Monumental Editorial Display Headline + Specs Card */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
-          {/* Each line is nowrap and sized to its container (14cqi below lg, where
-              the card stacks and the lines have room; 9.4cqi beside it), so EN and TH
-              always set as exactly three lines and the toggle never shifts layout. */}
           <m.div
             style={
               shouldReduceMotion
@@ -123,11 +110,6 @@ export const Hero: React.FC<HeroProps> = ({ ready = true }) => {
               <m.span variants={FADE_UP} className="block text-primary">
                 <span className="relative inline-block">
                   {lang === "th" ? "ด้วย Flutter" : "with Flutter"}
-                  {/* The page's opening commit: as this line lands, one
-                      signal line draws under it on the runway's beat-commit
-                      clock and fades, so the first motion on the page is
-                      the same commit the case studies use. Opacity and
-                      scale only; reduced motion skips it. */}
                   {ready && !shouldReduceMotion && (
                     <m.span
                       aria-hidden="true"
@@ -149,8 +131,6 @@ export const Hero: React.FC<HeroProps> = ({ ready = true }) => {
             </p>
           </m.div>
 
-          {/* One verified outcome per project, so a recruiter
-              sees proof in the first viewport instead of a spec list. */}
           <m.div
             style={{ y: shouldReduceMotion ? 0 : cardParallax }}
             className="lg:col-span-4 flex flex-col justify-end"
@@ -195,11 +175,7 @@ export const Hero: React.FC<HeroProps> = ({ ready = true }) => {
           </m.div>
         </div>
 
-        {/* Narrative & Action CTAs - Placed above the fold */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-1">
-          {/* Both languages occupy the same grid cell; the inactive one is
-              invisible, so the block always takes the taller height and the
-              language toggle cannot shift the CTAs below. */}
           <div className="lg:col-span-7 grid">
             <p
               lang="th"
@@ -229,9 +205,6 @@ export const Hero: React.FC<HeroProps> = ({ ready = true }) => {
             </p>
           </div>
 
-          {/* Fixed button widths: the row wraps identically in TH and EN.
-              Below lg it goes before the bio so a phone's first screen
-              holds the CTAs; the bio has no links, so tab order is unchanged. */}
           <div className="lg:col-span-5 grid grid-cols-2 gap-3 max-lg:order-first sm:flex sm:flex-wrap sm:items-center lg:justify-end">
             <a
               href="#work"
@@ -260,7 +233,6 @@ export const Hero: React.FC<HeroProps> = ({ ready = true }) => {
             >
               <FileText className="w-4 h-4 text-zinc-400 group-hover:text-signal transition-colors" />
               <span>{t("เปิด CV", "Resume / CV")}</span>
-              {/* No room for the circle beside the icon in the 2-up phone row. */}
               <span
                 aria-hidden="true"
                 className="cta-icon max-sm:hidden bg-white/[0.06]"
@@ -292,10 +264,7 @@ export const Hero: React.FC<HeroProps> = ({ ready = true }) => {
           </div>
         </div>
 
-        {/* Location & Modality Notice */}
         <p className="flex items-start gap-2 text-xs sm:text-sm text-zinc-400 pt-1 min-h-[1.5rem]">
-          {/* The pin stays on the first line; text and phone wrap together
-              beside it, so the phone lines up under the text. */}
           <MapPin
             className="w-3.5 h-3.5 shrink-0 mt-[0.2em] sm:mt-[0.25em]"
             aria-hidden="true"

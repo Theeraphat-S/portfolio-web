@@ -25,10 +25,8 @@ export const Skills: React.FC = () => {
       id="capabilities"
       className="relative py-12 sm:py-24 border-b border-line"
     >
-      {/* Anchor Alias for backwards compatibility */}
       <div id="skills" className="absolute -top-24 pointer-events-none" />
 
-      {/* Section Eyebrow */}
       <m.div
         initial="hidden"
         whileInView="visible"
@@ -42,7 +40,6 @@ export const Skills: React.FC = () => {
         </span>
       </m.div>
 
-      {/* Headline */}
       <m.div
         initial="hidden"
         whileInView="visible"
@@ -62,8 +59,6 @@ export const Skills: React.FC = () => {
         />
       </m.div>
 
-      {/* Mobile leads: it is the work this portfolio is for. The other
-          domains are plain lists, since a wall of equal boxes has no entry. */}
       {lead && (
         <m.div
           initial="hidden"
@@ -119,8 +114,6 @@ export const Skills: React.FC = () => {
         </m.div>
       )}
 
-      {/* Supporting domains stay one compact row of names each, so they
-          back up the mobile work without weighing as much as it does. */}
       <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-6">
         {rest.map((category: SkillCategory) => (
           <m.div

@@ -37,7 +37,6 @@ export const SmoothScroll: React.FC<SmoothScrollProps> = ({ children }) => {
 
     animationFrameId = requestAnimationFrame(raf);
 
-    // Make lenis available globally for smooth programmatic scrolling
     window.__lenis = lenis;
 
     return () => {
@@ -47,11 +46,6 @@ export const SmoothScroll: React.FC<SmoothScrollProps> = ({ children }) => {
     };
   }, []);
 
-  // `strict` makes any stray `motion.*` component throw, keeping the full
-  // renderer out of the bundle; every component must use `m.*` instead.
-  // domAnimation is bundled synchronously: sections start at opacity 0, so
-  // loading features async would leave content hidden until a chunk arrives.
-  // It has no `layout`/drag support; switch to domMax if those are needed.
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">{children}</MotionConfig>

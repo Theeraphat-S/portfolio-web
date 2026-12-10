@@ -57,10 +57,8 @@ export const ExperienceTimeline: React.FC = () => {
       id="timeline"
       className="relative py-12 sm:py-24 border-b border-line"
     >
-      {/* Anchor Alias for backwards compatibility */}
       <div id="experience" className="absolute -top-24 pointer-events-none" />
 
-      {/* Section Eyebrow */}
       <m.div
         initial="hidden"
         whileInView="visible"
@@ -74,7 +72,6 @@ export const ExperienceTimeline: React.FC = () => {
         </span>
       </m.div>
 
-      {/* Headline & Subtitle */}
       <m.div
         initial="hidden"
         whileInView="visible"
@@ -94,15 +91,12 @@ export const ExperienceTimeline: React.FC = () => {
         />
       </m.div>
 
-      {/* Connected Engineering Timeline */}
       <div ref={timelineRef} className="relative">
-        {/* Continuous Thin 1px Vertical Axis Track */}
         <div
           aria-hidden="true"
           className="absolute left-4 md:left-[24%] top-3 bottom-6 w-px bg-white/[0.06] pointer-events-none"
         />
 
-        {/* Scroll-Linked Dynamic Subtle Axis */}
         <m.div
           aria-hidden="true"
           style={{ scaleY: shouldReduceMotion ? 1 : smoothScaleY }}
@@ -126,9 +120,7 @@ export const ExperienceTimeline: React.FC = () => {
                 className="relative group pb-10 md:pb-16 border-b border-line last:border-b-0 last:pb-0"
               >
                 <div className="flex flex-col md:flex-row items-start">
-                  {/* Left Column: Chronology (~24% Desktop) */}
                   <div className="md:w-[24%] pl-12 md:pl-0 md:pr-8 shrink-0 mb-4 md:mb-0 space-y-1.5">
-                    {/* Year or year range: one format for every role */}
                     <BilingualStack
                       as="span"
                       className="text-lg sm:text-xl font-semibold font-mono tracking-tight block text-zinc-200"
@@ -136,7 +128,6 @@ export const ExperienceTimeline: React.FC = () => {
                       en={yearEn}
                     />
 
-                    {/* Months or semesters on the meta line */}
                     <BilingualStack
                       as="span"
                       className="text-xs font-mono text-zinc-400 block"
@@ -144,7 +135,6 @@ export const ExperienceTimeline: React.FC = () => {
                       en={exp.periodEn}
                     />
 
-                    {/* Quiet Status Badge */}
                     <div className="flex flex-wrap items-center gap-1.5 pt-1">
                       <span
                         className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-mono   whitespace-nowrap ${
@@ -157,9 +147,6 @@ export const ExperienceTimeline: React.FC = () => {
                       </span>
                     </div>
 
-                    {/* Location */}
-                    {/* Wraps instead of truncating; both languages share
-                        one cell so a wrap never shifts the layout. */}
                     <div className="text-xs text-zinc-400 font-mono flex items-start gap-1.5 pt-0.5">
                       <MapPin className="w-3 h-3 mt-0.5 text-zinc-400 shrink-0" />
                       <div className="min-w-0">
@@ -173,7 +160,6 @@ export const ExperienceTimeline: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Axis Node Indicator Marker */}
                   <div
                     aria-hidden="true"
                     className={`absolute left-4 md:left-[24%] -translate-x-1/2 top-1.5 md:top-1 z-10 w-7 h-7 rounded-full bg-void flex items-center justify-center transition-colors duration-(--dur-base) ${
@@ -185,17 +171,7 @@ export const ExperienceTimeline: React.FC = () => {
                     {getCategoryIcon(exp.type, isActive)}
                   </div>
 
-                  {/* Right Column: Experience Core Content (~76% Desktop)
-                      Priority Order:
-                      1. Role
-                      2. Company
-                      3. Engineering Impact
-                      4. Description
-                      5. Period / Context
-                      6. Tech Stack
-                  */}
                   <div className="md:w-[76%] pl-12 md:pl-10 flex-1 space-y-4">
-                    {/* 1. Role & 2. Company */}
                     <div className="space-y-0.5">
                       <BilingualStack
                         as="h3"
@@ -214,7 +190,6 @@ export const ExperienceTimeline: React.FC = () => {
                       />
                     </div>
 
-                    {/* 3. Key Contributions & Engineering Impact */}
                     <div className="space-y-2.5 pt-1">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-mono text-zinc-400 font-semibold">
@@ -279,14 +254,12 @@ export const ExperienceTimeline: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* 4. Engineering Narrative Description */}
                     <BilingualStack
                       className="text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed max-w-2xl pt-1"
                       th={exp.descriptionTh}
                       en={exp.descriptionEn}
                     />
 
-                    {/* 6. Minimal Technical Stack Inline Row */}
                     <div className="pt-2 border-t border-white/[0.04]">
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-zinc-400">
                         <span className="text-xs font-semibold text-zinc-400 mr-0.5">
@@ -310,7 +283,6 @@ export const ExperienceTimeline: React.FC = () => {
         </div>
       </div>
 
-      {/* Restyled Academic Reference Strip */}
       {personal.reference && (
         <m.div
           initial="hidden"

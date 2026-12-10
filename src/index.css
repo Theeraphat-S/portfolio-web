@@ -9,10 +9,6 @@
 @import "tailwindcss";
 @import "./styles/app-screens.css";
 
-/* Midnight Circuit — see DESIGN.md. Blue-black canvas, Primary Blue for
-   actions and key text, Electric Cyan only for motion, hover and live state.
-   The zinc / cyan / sky / blue ramps are re-tuned to the same blue-slate
-   family so existing utilities inherit the theme without per-class edits. */
 @theme {
   --color-void: #060a12;
   --color-surface: #0f192c;
@@ -22,8 +18,6 @@
   --color-ink: #f3f6fc;
   --color-muted: #94a1b9;
   --color-line: #2d3b57;
-  /* Hard edge (DESIGN.md Slab Rule): the drawn outline of cards and
-     buttons, and the solid blue-black slab their offset shadow casts. */
   --color-edge: #5a6d96;
   --color-slab: #2b4275;
 
@@ -63,13 +57,9 @@
   --color-blue-500: #5a86ff;
   --color-blue-600: #3a63e0;
 
-  /* Telemetry Emerald (DESIGN.md): live and verified state only. */
   --color-live: #10b981;
-  /* Near-black tinted toward the void, used only mixed down for shadows. */
   --color-shade: #01030a;
 
-  /* DevTools deck, event dock and HUD alias the two canvas steps: wells,
-     bars and floating strips sit on the void; panels sit on the surface. */
   --color-device-glass: #05060a;
   --color-deck-well: var(--color-void);
   --color-deck-bar: var(--color-void);
@@ -78,18 +68,15 @@
   --color-deck: var(--color-surface);
   --color-deck-head: var(--color-surface);
 
-  /* Device hardware: the aluminium band and keys. */
   --color-metal-lo: #1a1e28;
   --color-metal: #2b3140;
   --color-device-key: #3a4253;
   --color-device-key-hi: #596377;
   --color-metal-hi: #5b6476;
-  /* App screens need true white, not the tuned site white. */
   --color-true-white: #ffffff;
   --color-status-ink-dark: #1b1f27;
   --color-status-ink-light: #f7f8fa;
 
-  /* Offset slabs: no blur, the card sits on a solid block. */
   --shadow-hard-xs: 2px 2px 0 var(--color-slab);
   --shadow-hard-sm: 3px 3px 0 var(--color-slab);
 
@@ -101,9 +88,6 @@
   --shadow-device:
     0 30px 60px -20px rgb(0 0 0 / 0.9), 0 18px 36px -18px rgb(0 0 0 / 0.7);
 
-  /* Motion tokens (mirrored in src/lib/motion.ts). One curve for every
-     arrival; three durations: feedback, routine change, authored moment.
-     The defaults retune Tailwind's bare `transition` utilities to them. */
   --default-transition-duration: 160ms;
   --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -114,7 +98,6 @@
       "Outfit", "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont,
       sans-serif;
     --font-mono: "JetBrains Mono", monospace;
-    /* Mirror EASE_OUT_EXPO and DURATION in src/lib/motion.ts. */
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     --dur-fast: 160ms;
     --dur-base: 250ms;
@@ -142,8 +125,6 @@
     pointer-events: none;
   }
 
-  /* Clip, never hide: a hidden axis makes a scroll container and breaks
-     the sticky case-study runways. */
   html,
   body {
     overflow-x: clip;
@@ -159,10 +140,6 @@
     color: var(--color-ink);
   }
 
-  /* Thai glyphs read poorly when letter-spaced. Scope the reset to blocks
-     explicitly marked Thai (BilingualStack layers), not every element under
-     html[lang="th"]: a page-wide reset strips inherited tracking from
-     language-neutral text and changes its wrapping when TH/EN is toggled. */
   [lang="th"]:not(html),
   [lang="th"]:not(html) * {
     letter-spacing: normal;
@@ -178,8 +155,6 @@
     overflow-wrap: break-word;
   }
 
-  /* Tight tracking only reads well at display sizes; at card-title sizes
-     it crushes letterforms together. */
   h1,
   h2 {
     letter-spacing: -0.035em;
@@ -194,7 +169,6 @@
   }
 }
 
-/* Custom Minimalist Precision Scrollbar */
 ::-webkit-scrollbar {
   width: 5px;
 }
@@ -209,7 +183,6 @@
   background: var(--color-signal);
 }
 
-/* Ultra-Subtle Technical Grid */
 .technical-grid-bg {
   background-image:
     linear-gradient(
@@ -225,7 +198,6 @@
   background-size: 56px 56px;
 }
 
-/* Micro Dot Pattern */
 .dot-matrix-bg {
   background-image: radial-gradient(
     circle,
@@ -235,7 +207,6 @@
   background-size: 32px 32px;
 }
 
-/* High-End Editorial Section Eyebrow */
 .editorial-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -247,7 +218,6 @@
   color: var(--color-primary);
 }
 
-/* Editorial Dividing Rules */
 .editorial-rule {
   height: 1px;
   background: linear-gradient(
@@ -258,7 +228,6 @@
   );
 }
 
-/* Content card: hairline on a solid surface. Only controls carry a slab. */
 .editorial-card {
   position: relative;
   background: var(--color-surface);
@@ -272,7 +241,6 @@
   border-color: color-mix(in oklab, var(--color-signal) 35%, transparent);
 }
 
-/* Browser surfaces carry the palette too. */
 ::selection {
   background: color-mix(in oklab, var(--color-primary) 45%, transparent);
   color: var(--color-ink);
@@ -294,21 +262,15 @@
     text-decoration-thickness: 1px;
   }
 
-  /* One keyboard focus ring for every control that does not draw its own
-     (an explicit outline-none or focus-visible:ring utility wins). */
   :focus-visible {
     outline: 2px solid var(--color-signal);
     outline-offset: 2px;
   }
 
-  /* Chapters take focus when jumped to from the chapter menu; the scroll
-     already shows where the reader landed. */
   section[tabindex="-1"]:focus {
     outline: none;
   }
 
-  /* Inside the white app screens cyan washes out; the screen clips, so the
-     ring sits just inside the control. */
   [id^="screen-panel-"] :focus-visible {
     outline-color: var(--color-sky-600);
     outline-offset: -2px;
@@ -319,7 +281,6 @@
   position: relative;
 }
 
-/* Keep chapter anchors clear without reserving space for a fixed navbar. */
 section[id] {
   scroll-margin-top: 1.5rem;
 }
@@ -329,8 +290,6 @@ section[id] {
   }
 }
 
-/* The rail runs from the first dot's centre to the end cap, so each
-   chapter, the last included, owns one 1.5rem segment to fill. */
 .story-progress-line,
 .story-progress-fill {
   position: absolute;
@@ -379,9 +338,7 @@ section[id] {
   }
 }
 
-/* In the components layer so per-button utilities (px-4, h-12) win. */
 @layer components {
-  /* Editorial Button with Magnetic feel */
   .btn-editorial {
     position: relative;
     display: inline-flex;
@@ -391,7 +348,6 @@ section[id] {
     padding: 0.75rem 1.5rem;
     font-size: 0.875rem;
     font-weight: 500;
-    /* Fixed line box so the Thai fallback face cannot grow the button. */
     line-height: 1.25rem;
     font-weight: 600;
     border-radius: 0.5rem;
@@ -404,13 +360,11 @@ section[id] {
     overflow: hidden;
   }
 
-  /* Slab press: hover lifts off the block, press sinks into it. */
   .btn-editorial:hover:not(:disabled) {
     transform: translate(-1px, -1px);
     box-shadow: 4px 4px 0 var(--color-slab);
   }
 
-  /* Icons keep their size when a narrow button squeezes the label. */
   .btn-editorial > svg {
     flex-shrink: 0;
   }
@@ -435,7 +389,6 @@ section[id] {
     color: var(--color-signal);
   }
 
-  /* Tonal: a raised fill for secondary actions that sit inside a card. */
   .btn-editorial-tonal {
     background: var(--color-surface-raised);
     color: var(--color-ink);
@@ -446,7 +399,6 @@ section[id] {
     color: var(--color-signal);
   }
 
-  /* Compact size for footers and inline actions; keeps the 44px target. */
   .btn-sm {
     gap: 0.375rem;
     min-height: 2.75rem;
@@ -472,10 +424,6 @@ section[id] {
     }
   }
 
-  /* Double bezel: a machined tray (.bezel) holding the card (.bezel-core).
-     Set --bezel-radius on the tray; the core radius stays concentric
-     (tray radius minus 1px hairline and 6px padding). Key containers only,
-     and never a bezel inside a bezel. */
   .bezel {
     --bezel-radius: 0.875rem;
     padding: 0.375rem;
@@ -488,8 +436,6 @@ section[id] {
     border-radius: calc(var(--bezel-radius) - 0.375rem - 1px);
   }
 
-  /* Chip: a small slab for toggles, tags and jump links. Colour and
-     hover come from utilities; the chip only sets the shape. */
   .chip {
     display: inline-flex;
     align-items: center;
@@ -499,8 +445,6 @@ section[id] {
     box-shadow: var(--shadow-hard-xs);
   }
 
-  /* Status badge: an emerald outline on a faintly tinted fill. It is a status,
-     not a control, so no slab, and it stays quieter than the primary CTA. */
   .badge-live {
     display: inline-flex;
     align-items: center;
@@ -514,9 +458,6 @@ section[id] {
     font-weight: 600;
   }
 
-  /* Button-in-button: the trailing icon of a primary CTA sits in its own
-     circle, flush with the button's right padding. It nudges toward the
-     arrow on hover or keyboard focus; never under reduced motion. */
   .cta-icon {
     display: inline-flex;
     align-items: center;
@@ -547,9 +488,6 @@ section[id] {
   }
 }
 
-/* Lighter Lucide strokes for the site chrome. The in-phone app screens
-   keep Lucide's default so they still read like the real apps. Icons of
-   14px and under keep a little more weight so the line stays visible. */
 .lucide:not([data-app-screen] *) {
   stroke-width: 1.5;
 }
@@ -558,9 +496,6 @@ section[id] {
   stroke-width: 1.75;
 }
 
-/* One lift for custom pill buttons, matching .btn-editorial: up 1px on
-   hover, settle and shrink slightly while pressed. Uses the individual
-   translate/scale properties, which the bare `transition` utility covers. */
 @utility btn-lift {
   &:hover:not(:disabled) {
     translate: -1px -1px;
@@ -576,7 +511,6 @@ section[id] {
   }
 }
 
-/* Press only, for pills that should not lift (toggles, the chapter pill). */
 @utility btn-press {
   &:active:not(:disabled) {
     scale: 0.98;
@@ -594,12 +528,10 @@ section[id] {
   }
 }
 
-/* Fixed page chrome steps aside while any modal dialog is open. */
 html[data-dialog-open] .hide-when-dialog {
   display: none;
 }
 
-/* Horizontal chip rows that scroll by touch without showing a track */
 @utility scrollbar-none {
   scrollbar-width: none;
   &::-webkit-scrollbar {
@@ -607,8 +539,6 @@ html[data-dialog-open] .hide-when-dialog {
   }
 }
 
-/* Pressed state for every other control: a brief dip in opacity, so a tap
-   reads as received without moving anything the layout depends on. */
 @layer base {
   :where(button, a[href], [role="button"]):active:not(:disabled) {
     opacity: 0.8;

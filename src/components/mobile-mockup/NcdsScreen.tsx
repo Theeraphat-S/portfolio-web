@@ -27,9 +27,6 @@ interface NcdsScreenProps {
 
 type RiskLevel = "low" | "moderate" | "high";
 
-// Light Material 3 theme (purple baseline) of the field app used by
-// village health volunteers. Every risk-dependent style and label lives
-// here so the screen never branches on the level itself.
 const LEVEL_STYLE: Record<
   RiskLevel,
   {
@@ -84,8 +81,6 @@ export const NcdsScreen: React.FC<NcdsScreenProps> = ({
 }) => {
   const { t } = useLanguage();
 
-  // Beat 0 is intake (vitals entered, not yet evaluated), beat 1 shows
-  // the evaluated risk tier, beat 2 the submitted record.
   const vitalsForBeat = (beat: number | undefined) =>
     beat === 0
       ? { glucose: 98, systolic: 118 }
@@ -97,7 +92,6 @@ export const NcdsScreen: React.FC<NcdsScreenProps> = ({
   const [isEvaluated, setIsEvaluated] = useState(activeBeat !== 0);
   const [isExported, flashExported, setIsExported] = useTransientFlag(2400);
 
-  // Adjust state when activeBeat prop changes
   const [prevBeat, setPrevBeat] = useState(activeBeat);
   if (activeBeat !== prevBeat) {
     setPrevBeat(activeBeat);
@@ -108,8 +102,6 @@ export const NcdsScreen: React.FC<NcdsScreenProps> = ({
       setIsEvaluated(activeBeat === 1);
       setIsExported(false);
     } else if (activeBeat === 2) {
-      // A fast scroll or a step click can skip beat 1; land on its vitals
-      // anyway so the screen matches the payload shown beside it.
       if (prevBeat === 0) {
         const next = vitalsForBeat(activeBeat);
         setGlucose(next.glucose);
@@ -120,7 +112,6 @@ export const NcdsScreen: React.FC<NcdsScreenProps> = ({
     }
   }
 
-  // Client-side risk algorithm (same rules the BLoC evaluates on device)
   const calculateRisk = (gluc: number, sys: number) => {
     let score = 1; // base lifestyle score
     let diabetesRisk: RiskLevel = "low";
@@ -225,7 +216,6 @@ export const NcdsScreen: React.FC<NcdsScreenProps> = ({
 
   return (
     <div className="absolute inset-0 flex flex-col bg-m3-surface text-m3-on-surface font-sans select-none">
-      {/* App bar */}
       <header className={`${SAFE_TOP} bg-white shadow-app-bar`}>
         <div className="flex h-12 items-center gap-2 px-2">
           <span className="grid h-9 w-9 place-items-center rounded-full text-m3-on-surface-variant">
@@ -245,12 +235,10 @@ export const NcdsScreen: React.FC<NcdsScreenProps> = ({
         </div>
       </header>
 
-      {/* Body */}
       <div
         data-lenis-prevent
         className="flex-1 space-y-3 overflow-y-auto px-3 py-3 scrollbar-none"
       >
-        {/* Result */}
         <div
           className={`rounded-2xl p-4 transition-colors duration-(--dur-base) ${
             isEvaluated ? style.container : "bg-white shadow-app-card"
@@ -289,7 +277,6 @@ export const NcdsScreen: React.FC<NcdsScreenProps> = ({
           </div>
         </div>
 
-        {/* Vitals */}
         <section className="rounded-2xl bg-white p-4 shadow-app-card">
           <h3 className="text-[13px] font-semibold tracking-normal">
             {t("สัญญาณชีพ", "Vital signs")}
@@ -348,7 +335,6 @@ export const NcdsScreen: React.FC<NcdsScreenProps> = ({
           </label>
         </section>
 
-        {/* Per-disease results */}
         <section className="overflow-hidden rounded-2xl bg-white shadow-app-card">
           <h3 className="px-4 pt-3 pb-1 text-[13px] font-semibold tracking-normal">
             {t("ผลแยกรายโรค", "By condition")}
@@ -393,7 +379,6 @@ export const NcdsScreen: React.FC<NcdsScreenProps> = ({
         </section>
       </div>
 
-      {/* Primary action */}
       <div className="relative bg-m3-surface px-3 pb-2 pt-1">
         <AppSnackbar
           message={
@@ -413,7 +398,6 @@ export const NcdsScreen: React.FC<NcdsScreenProps> = ({
         </m.button>
       </div>
 
-      {/* Navigation bar */}
       <nav
         aria-label={t("เมนูแอป", "App navigation")}
         className={`${SAFE_BOTTOM} grid grid-cols-3 bg-m3-surface-container pt-2`}

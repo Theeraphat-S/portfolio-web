@@ -1,14 +1,6 @@
 /* eslint-disable react-refresh/only-export-components -- icons are created by a factory */
 import React from "react";
 
-/**
- * Icon set drawn by IconMCP (outline style, 16-unit grid).
- *
- * Export names match the previous lucide-react names so call sites only swap
- * their import path. Stroke width is expressed in 24px units like before
- * (default 1.5) and is scaled to the 16-unit grid here.
- */
-
 export interface IconProps extends Omit<
   React.SVGProps<SVGSVGElement>,
   "size" | "strokeWidth"
@@ -374,7 +366,6 @@ export const GitBranch = createIcon(
   </>,
 );
 
-/** IconMCP has no brand marks, so the GitHub mark is drawn here (filled). */
 export const Github: IconComponent = ({
   size = 24,
   strokeWidth: _strokeWidth,

@@ -44,7 +44,6 @@ export const Navbar: React.FC = () => {
     },
   ];
 
-  // Dynamic scroll offset calculation
   const getNavOffset = useCallback(() => {
     const navHeight = navContainerRef.current?.offsetHeight || 56;
     return navHeight + 20; // navbar height + comfortable editorial spacing
@@ -53,7 +52,6 @@ export const Navbar: React.FC = () => {
   const scrollToSection = useCallback(
     (sectionId: string, e?: React.MouseEvent) => {
       if (e) e.preventDefault();
-      // Support aliases: work <-> projects, capabilities <-> skills, timeline <-> experience
       const targetElement =
         document.getElementById(sectionId) ||
         (sectionId === "work" ? document.getElementById("projects") : null) ||
@@ -72,7 +70,6 @@ export const Navbar: React.FC = () => {
       setActiveSection(sectionId);
       setMobileMenuOpen(false);
 
-      // Update URL hash without causing an instant browser jump
       if (window.history.pushState) {
         window.history.pushState(null, "", `#${sectionId}`);
       }
@@ -84,7 +81,6 @@ export const Navbar: React.FC = () => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
 
-      // Bottom of page threshold: activate contact immediately if scrolled to the end
       if (
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 60
@@ -111,7 +107,6 @@ export const Navbar: React.FC = () => {
           if (el) break;
         }
         if (el) {
-          // Use absolute document position instead of offsetTop to be robust against relative parents
           const top = el.getBoundingClientRect().top + window.scrollY;
           if (scrollPos >= top) {
             setActiveSection(canonicalId);
@@ -124,7 +119,6 @@ export const Navbar: React.FC = () => {
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
-    // Initial hash scroll resolution on page load/mount
     if (window.location.hash) {
       const hashId = window.location.hash.replace("#", "");
       const timer = setTimeout(() => {
@@ -141,7 +135,6 @@ export const Navbar: React.FC = () => {
 
   const mobileMenuRef = useRef<HTMLElement>(null);
 
-  // Close mobile menu on resize to desktop
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 768) {
@@ -152,7 +145,6 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Close mobile menu on Escape key press
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && mobileMenuOpen) {
@@ -163,7 +155,6 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [mobileMenuOpen]);
 
-  // Close mobile menu on click outside
   useEffect(() => {
     if (!mobileMenuOpen) return;
     const handleClickOutside = (e: MouseEvent | TouchEvent) => {
@@ -197,7 +188,6 @@ export const Navbar: React.FC = () => {
             : "bg-void/60 backdrop-blur-md border border-line shadow-[0_6px_24px_rgba(0,0,0,0.25)] py-1.5 px-3 sm:px-4"
         }`}
       >
-        {/* Left: Brand Lockup */}
         <a
           href="#"
           onClick={(e) => {
@@ -231,7 +221,6 @@ export const Navbar: React.FC = () => {
           </div>
         </a>
 
-        {/* Center: Desktop Technical Navigation Menu */}
         <nav
           aria-label="Primary navigation"
           className="hidden md:flex items-center gap-0.5 lg:gap-1 bg-white/[0.03] p-1 rounded-full border border-line"
@@ -276,9 +265,7 @@ export const Navbar: React.FC = () => {
           })}
         </nav>
 
-        {/* Right: Secondary Utility Controls ([ LANGUAGE ] [ CV ]) */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {/* Language Switch: ◉ TH / EN */}
           <button
             type="button"
             onClick={toggleLang}
@@ -308,7 +295,6 @@ export const Navbar: React.FC = () => {
             </span>
           </button>
 
-          {/* CV Button: [ ↓ CV ] */}
           <a
             href="/resume.pdf"
             target="_blank"
@@ -321,7 +307,6 @@ export const Navbar: React.FC = () => {
             <span className="tracking-wider">CV</span>
           </a>
 
-          {/* Mobile Menu Button */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -340,7 +325,6 @@ export const Navbar: React.FC = () => {
         </div>
       </m.div>
 
-      {/* Mobile Navigation Dropdown */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <m.nav
@@ -353,7 +337,6 @@ export const Navbar: React.FC = () => {
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             className="pointer-events-auto md:hidden w-full max-w-sm mt-2 rounded-2xl bg-void/95 backdrop-blur-xl border border-white/10 p-3.5 shadow-[0_20px_40px_rgba(0,0,0,0.8)] space-y-3"
           >
-            {/* Nav list 01-05 */}
             <div className="flex flex-col space-y-0.5 text-xs font-mono tracking-wider">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;
@@ -384,9 +367,7 @@ export const Navbar: React.FC = () => {
               })}
             </div>
 
-            {/* Mobile Utility Footer (Language switch & CV) */}
             <div className="pt-2.5 border-t border-line flex items-center justify-between">
-              {/* Language Switch */}
               <button
                 type="button"
                 onClick={toggleLang}
@@ -411,7 +392,6 @@ export const Navbar: React.FC = () => {
                 </span>
               </button>
 
-              {/* CV Button */}
               <a
                 href="/resume.pdf"
                 target="_blank"

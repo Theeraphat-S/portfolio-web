@@ -1,8 +1,5 @@
 import { BilingualText, PintoMenuItem, PosDemoItem } from "../types/portfolio";
 
-// Illustrative content shown inside the in-browser device demos. Names,
-// posts and figures are sample data, not production records.
-
 export const ncdsDemo = {
   clientLabel: {
     th: "ผู้รับบริการ HN 0941 · อายุ 58",
@@ -11,11 +8,9 @@ export const ncdsDemo = {
 };
 
 export const pintoDemo = {
-  /** Illustrative store whose existing web menu loads in the WebView. */
   menu: {
     store: { th: "ครัวนิมมาน", en: "Nimman Kitchen" } satisfies BilingualText,
     path: "/menu/nimman-kitchen",
-    /** Badge on the browser chrome marking where the web content starts. */
     chromeLabel: "WebView",
     sections: {
       popular: { th: "เมนูแนะนำ", en: "Popular" },
@@ -46,10 +41,8 @@ export const pintoDemo = {
         visual: "dessert",
       },
     ] satisfies PintoMenuItem[],
-    /** Quantities already in the native cart when the menu opens. */
     startingCart: { m1: 1, m3: 1 } as Record<string, number>,
   },
-  /** Streak before today's check-in; claiming makes it day 8. */
   startingStreakDays: 7,
   streakRewardPoints: 50,
   startingPoints: 1450,

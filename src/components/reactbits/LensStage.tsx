@@ -64,10 +64,8 @@ export const LensStage: React.FC<LensStageProps> = ({
       onMouseLeave={handleMouseLeave}
       className={`relative overflow-hidden group select-none ${containerClassName}`}
     >
-      {/* 1. Base Layer (Normal UI) */}
       <div className={`w-full h-full ${className}`}>{children}</div>
 
-      {/* 2. Norrly-style Lens Reveal Layer with dynamic clip-path circle */}
       {!isTouchDevice && (
         <div
           className="absolute inset-0 pointer-events-none z-20 transition-opacity duration-300"
@@ -85,7 +83,6 @@ export const LensStage: React.FC<LensStageProps> = ({
         </div>
       )}
 
-      {/* 3. Norrly Precision Lens Ring & Telemetry Pill */}
       <AnimatePresence>
         {showLens && coords && (
           <m.div
@@ -104,12 +101,10 @@ export const LensStage: React.FC<LensStageProps> = ({
             }}
             className="absolute rounded-full pointer-events-none z-30 border-2 will-change-transform"
           >
-            {/* Center Precision Crosshair */}
             <div className="absolute top-1/2 left-1/2 w-2 h-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/90" />
             <div className="absolute top-1/2 left-1/2 w-6 h-[1px] -translate-x-1/2 -translate-y-1/2 bg-cyan-400/50" />
             <div className="absolute top-1/2 left-1/2 h-6 w-[1px] -translate-x-1/2 -translate-y-1/2 bg-cyan-400/50" />
 
-            {/* Floating Metadata Pill below or above */}
             <div className="absolute left-1/2 -bottom-7 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-zinc-950/95 border border-cyan-500/60 text-[9px] font-mono font-bold text-cyan-300 tracking-wider whitespace-nowrap shadow-xl flex items-center gap-1.5 backdrop-blur-md">
               <span className="w-1 h-1 rounded-full bg-cyan-400 animate-ping" />
               <span>{label}</span>

@@ -2,9 +2,6 @@ import { BLoCStreamEvent, CreateStreamEventParams } from "../types/stream";
 
 let eventSequence = 0;
 
-// The device status bar reads 9:41, so the event log clock starts at
-// 09:41:00.012 (the opening event) and advances with elapsed time,
-// rather than showing the visitor's own time of day.
 const SIM_CLOCK_START_MS = (9 * 3600 + 41 * 60) * 1000 + 12;
 const loadedAt = performance.now();
 

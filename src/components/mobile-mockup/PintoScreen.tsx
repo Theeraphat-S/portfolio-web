@@ -42,12 +42,8 @@ interface PintoScreenProps {
   onDispatchEvent?: (event: BLoCStreamEvent) => void;
 }
 
-// Pinto brand green, matched to the production app. Fills only: text
-// on white uses --color-pinto-green-text, text on this fill uses
-// --color-pinto-on-green, so both clear 4.5:1.
 const PINTO_GREEN = "#23b14d";
 
-// Illustrative dish tiles: menu items carry a visual key, not photos.
 const MENU_VISUAL: Record<
   PintoMenuVisual,
   { icon: IconComponent; tile: string }
@@ -113,8 +109,6 @@ export const PintoScreen: React.FC<PintoScreenProps> = ({
 
   const shouldReduceMotion = useReducedMotion();
   const [isProfileRefreshing, flashProfileRefreshing] = useTransientFlag(700);
-  // Beat 3 shows the streak already written to the profile, so a reader
-  // who lands there without tapping still sees the synced points.
   const [isStreaked, setIsStreaked] = useState(currentState === "profile");
   const [cart, setCart] = useState<Record<string, number>>(menu.startingCart);
   const streakCount = pintoDemo.startingStreakDays + (isStreaked ? 1 : 0);
@@ -122,9 +116,6 @@ export const PintoScreen: React.FC<PintoScreenProps> = ({
     pintoDemo.startingPoints + (isStreaked ? pintoDemo.streakRewardPoints : 0);
   const { count: cartCount, total: cartTotal } = cartSummary(cart);
 
-  // Adjust state when the screen changes: returning to the menu starts
-  // from the demo cart again; the streak screen starts unclaimed (day 7),
-  // matching its log line; reaching the profile applies today's streak.
   const [prevState, setPrevState] = useState(currentState);
   if (currentState !== prevState) {
     setPrevState(currentState);
@@ -137,8 +128,6 @@ export const PintoScreen: React.FC<PintoScreenProps> = ({
     }
   }
 
-  // Illustrative bridge call: the add button lives in the web menu, and a
-  // message over the JavaScript channel keeps the native cart in step.
   const addToCart = (item: PintoMenuItem) => {
     const qty = (cart[item.id] ?? 0) + 1;
     const next = { ...cart, [item.id]: qty };
@@ -174,7 +163,6 @@ export const PintoScreen: React.FC<PintoScreenProps> = ({
     const x = e ? e.clientX / window.innerWidth : 0.5;
     const y = e ? e.clientY / window.innerHeight : 0.5;
 
-    // Loaded on the first claim, not with the page.
     void import("canvas-confetti")
       .then(({ default: confetti }) =>
         confetti({
@@ -187,9 +175,7 @@ export const PintoScreen: React.FC<PintoScreenProps> = ({
           scalar: 0.85,
         }),
       )
-      .catch(() => {
-        // Confetti is decoration; a failed chunk just skips it.
-      });
+      .catch(() => {});
 
     onDispatchEvent?.(
       createStreamEvent({
@@ -231,7 +217,6 @@ export const PintoScreen: React.FC<PintoScreenProps> = ({
 
   return (
     <div className="absolute inset-0 flex flex-col bg-pinto-surface text-pinto-on-surface font-sans select-none">
-      {/* Native Flutter app bar */}
       <header className={`${SAFE_TOP} bg-white`}>
         {currentState === "webview" ? (
           <>
@@ -247,7 +232,6 @@ export const PintoScreen: React.FC<PintoScreenProps> = ({
               </span>
             </div>
 
-            {/* WebView chrome: where native ends and the web menu begins */}
             <div className="flex h-7 items-center gap-1.5 border-y border-pinto-outline bg-pinto-surface px-3 text-[10px] text-pinto-on-surface-variant">
               <span className="flex shrink-0 items-center gap-1 rounded-full bg-white px-1.5 py-px font-semibold text-pinto-icon">
                 <Globe className="h-3 w-3" aria-hidden="true" />
@@ -295,7 +279,6 @@ export const PintoScreen: React.FC<PintoScreenProps> = ({
               transition={TRANSITION_BASE}
               className="min-h-full bg-white px-4 pb-3 pt-3"
             >
-              {/* Web content inside the WebView: the store's existing menu */}
               <h3 className="text-[13px] font-bold">
                 {t(menu.sections.popular.th, menu.sections.popular.en)}
               </h3>
@@ -424,7 +407,6 @@ export const PintoScreen: React.FC<PintoScreenProps> = ({
                 </m.button>
               </div>
 
-              {/* Reward voucher */}
               <div className="flex items-center gap-3 rounded-2xl border border-dashed border-pinto-green-200 bg-white p-3">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-pinto-green-50">
                   <Ticket
@@ -545,8 +527,6 @@ export const PintoScreen: React.FC<PintoScreenProps> = ({
         </AnimatePresence>
       </div>
 
-      {/* Native Flutter cart, outside the WebView: it reads the same cart
-          state the web menu writes through the bridge. */}
       {currentState === "webview" && (
         <div className="border-t border-pinto-outline bg-white px-3 py-2">
           <div
@@ -578,7 +558,6 @@ export const PintoScreen: React.FC<PintoScreenProps> = ({
         </div>
       )}
 
-      {/* Bottom bar: home, clips, create, chats, profile */}
       <nav
         aria-label={t("เมนูแอป", "App navigation")}
         className={`${SAFE_BOTTOM} grid grid-cols-5 items-center bg-white pt-1.5 shadow-app-nav`}

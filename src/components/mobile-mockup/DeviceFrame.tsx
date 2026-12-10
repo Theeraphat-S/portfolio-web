@@ -4,8 +4,6 @@ import { BEAT_COMMIT } from "../../lib/motion";
 
 export type StatusBarTone = "dark" | "light";
 
-/** One beat commit: `key` changes per commit, `direction` follows the
- * scroll (1 = to a later beat, -1 = back to an earlier one). */
 export interface BeatSignal {
   key: number;
   direction: 1 | -1;
@@ -13,25 +11,13 @@ export interface BeatSignal {
 
 interface DeviceFrameProps {
   children: React.ReactNode;
-  /** Icon colour for the status bar; "dark" for apps with a light top bar. */
   tone?: StatusBarTone;
-  /** Shows the Wi-Fi glyph as disconnected. */
   offline?: boolean;
-  /** Accessible name for the screen region. */
   label: string;
-  /** id of the screen region, referenced by the project tabs. */
   screenId?: string;
-  /** Plays the beat-commit sweep; null (or reduced motion upstream)
-   * leaves the frame still. */
   signal?: BeatSignal | null;
 }
 
-/**
- * Android handset shell (Pixel-class proportions, 9:19.5) for the Flutter
- * demos. The status bar and gesture pill are drawn over the app, so each
- * screen pads its own top bar by SAFE_TOP and its bottom bar by SAFE_BOTTOM,
- * the same way a Flutter app extends under the system bars.
- */
 export const DeviceFrame: React.FC<DeviceFrameProps> = ({
   children,
   tone = "dark",
@@ -47,7 +33,6 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({
 
   return (
     <div className="relative w-full max-w-[318px] mx-auto">
-      {/* Hardware keys sit on the right edge, like a Pixel. */}
       <span
         aria-hidden="true"
         className="absolute -right-[3px] top-[19%] h-[9%] w-[3px] rounded-r-sm bg-gradient-to-b from-device-key via-device-key-hi to-device-key"
@@ -57,10 +42,7 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({
         className="absolute -right-[3px] top-[32%] h-[15%] w-[3px] rounded-r-sm bg-gradient-to-b from-device-key via-device-key-hi to-device-key"
       />
 
-      {/* Aluminium band, then the black glass bezel. */}
       <div className="relative rounded-[46px] p-[3px] bg-[linear-gradient(145deg,var(--color-metal-hi)_0%,var(--color-metal)_22%,var(--color-metal-lo)_50%,var(--color-metal)_78%,var(--color-metal-hi)_100%)] shadow-device">
-        {/* Beat commit, part 1: the band catches a cyan edge light that
-            rises and fades on the commit clock. Opacity only. */}
         {signal && (
           <m.span
             key={`edge-${signal.key}`}
@@ -78,7 +60,6 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({
             role="region"
             aria-label={label}
             className="relative isolate aspect-[9/19.5] w-full overflow-hidden rounded-[34px] bg-white"
-            // The site theme tints `white`; app screens need true white.
             style={
               {
                 "--color-white": "var(--color-true-white)",
@@ -87,10 +68,6 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({
           >
             {children}
 
-            {/* Beat commit, part 2: one signal line crosses the screen in
-                the scroll's direction, drawing the new state in. The band
-                is screen-sized with the line on its leading edge, so the
-                move is a single translate the screen clips. */}
             {signal && (
               <m.span
                 key={`sweep-${signal.key}`}
@@ -112,7 +89,6 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({
               />
             )}
 
-            {/* System status bar */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-8 items-center justify-between px-6 text-xs font-medium tabular-nums"
@@ -130,20 +106,17 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({
               </span>
             </div>
 
-            {/* Punch-hole camera */}
             <span
               aria-hidden="true"
               className="pointer-events-none absolute left-1/2 top-[9px] z-30 h-[13px] w-[13px] -translate-x-1/2 rounded-full bg-device-glass ring-1 ring-white/10"
             />
 
-            {/* Gesture navigation pill */}
             <span
               aria-hidden="true"
               className="pointer-events-none absolute bottom-[6px] left-1/2 z-20 h-[4px] w-[34%] -translate-x-1/2 rounded-full"
               style={{ backgroundColor: ink, opacity: 0.85 }}
             />
 
-            {/* Faint glass reflection */}
             <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 z-40 rounded-[34px] bg-[linear-gradient(115deg,color-mix(in_oklab,var(--color-true-white)_7%,transparent)_0%,transparent_32%)]"
@@ -155,9 +128,7 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({
   );
 };
 
-/** Top padding that clears the status bar. */
 export const SAFE_TOP = "pt-8";
-/** Bottom padding that clears the gesture pill. */
 export const SAFE_BOTTOM = "pb-4";
 
 const SignalGlyph: React.FC<{ color: string }> = ({ color }) => (

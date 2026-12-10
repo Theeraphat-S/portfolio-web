@@ -12,12 +12,6 @@ interface BilingualStackProps {
 
 const HEADINGS = new Set<StackTag>(["h2", "h3", "h4"]);
 
-/**
- * Renders both languages in the same grid cell and hides the inactive one,
- * so the block always reserves the taller height and toggling TH/EN can't
- * shift the layout below it. The hidden copy of a heading renders as a
- * div with the same classes, so the outline has one heading per title.
- */
 export const BilingualStack: React.FC<BilingualStackProps> = ({
   th,
   en,

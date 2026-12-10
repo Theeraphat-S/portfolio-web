@@ -2,7 +2,6 @@ import React, { Suspense, useEffect, useState } from "react";
 import { ChunkBoundary } from "../ChunkBoundary";
 import { createChunk } from "../../lib/lazyChunk";
 
-/** One flag turns the scene off; the page then looks as it does without it. */
 export const ORBITAL_BACKDROP_ENABLED = true;
 
 const sceneChunk = createChunk(() => import("./OrbitalScene"));
@@ -12,11 +11,6 @@ const prefersSaveData = () =>
   (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
     ?.saveData === true;
 
-/**
- * Loads the Orbital Backdrop after the page has loaded and gone idle, so
- * the first paint, the résumé and the contact links never wait on it.
- * Save-Data visitors never download it.
- */
 export const OrbitalBackdrop: React.FC = () => {
   const [ready, setReady] = useState(false);
 

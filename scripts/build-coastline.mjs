@@ -1,14 +1,3 @@
-// Converts Natural Earth's 110m coastline (public domain) into the small
-// binary the Orbital Backdrop draws. Run once; the output is committed.
-//
-//   node scripts/build-coastline.mjs <path/to/ne_110m_coastline.geojson>
-//
-// Source: https://github.com/nvkelso/natural-earth-vector (geojson/)
-//
-// Format, all unsigned LEB128 varints, signed values zigzag-encoded:
-//   lineCount
-//   per line: pointCount, then lon/lat pairs in 0.05° steps,
-//   the first pair absolute and the rest as deltas from the previous one.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { gzipSync } from "node:zlib";

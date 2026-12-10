@@ -26,8 +26,6 @@ import { portfolioData, bridgeFor } from "../../../data";
 import { ChapterEyebrow } from "../../ChapterEyebrow";
 import { telHref } from "../../../lib/utils";
 
-// Each coordinate tile is one link: the whole card is the target, and its
-// label and value together are the link's accessible name.
 const CONTACT_TILE =
   "group block min-h-11 p-3.5 rounded-lg bg-surface border-[1.5px] border-edge hover:border-signal btn-lift space-y-1 transition";
 const TILE_LABEL = "flex items-center gap-1.5 text-xs font-mono text-zinc-400 ";
@@ -61,7 +59,6 @@ const ERROR_TEXT: Record<Field, { th: string; en: string }> = {
   },
 };
 
-// 16px text on phones: iOS Safari zooms the page when a smaller input gets focus.
 const inputClass = (invalid: boolean) =>
   `w-full px-3.5 py-2.5 rounded-lg bg-void border-[1.5px] ${
     invalid
@@ -128,13 +125,10 @@ export const ContactSection: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const found = findErrors(formData);
-    // Render the error text before moving focus, so the field is announced
-    // together with the message its aria-describedby now points at.
     flushSync(() => setErrors(found));
     const firstInvalid = (["name", "message"] as Field[]).find(
       (field) => found[field],
     );
-    // One event per submit, valid or not, like each beat in the case studies.
     setLastEvent(
       createStreamEvent({
         projectId: "contact",
@@ -159,7 +153,6 @@ export const ContactSection: React.FC = () => {
     const body = encodeURIComponent(`Name: ${name}\n\nMessage:\n${message}`);
     window.location.href = `mailto:${personal.email}?subject=${subject}&body=${body}`;
     setDraftOpened(true);
-    // The success is the section's one lit moment; reduced motion skips it.
     if (!reduceMotion) {
       setSignal((prev) => ({ key: (prev?.key ?? 0) + 1, direction: 1 }));
     }
@@ -170,7 +163,6 @@ export const ContactSection: React.FC = () => {
       id="contact"
       className="pt-12 pb-12 sm:pt-24 sm:pb-16 border-b border-line"
     >
-      {/* Section Eyebrow */}
       <m.div
         initial="hidden"
         whileInView="visible"
@@ -184,9 +176,7 @@ export const ContactSection: React.FC = () => {
         </span>
       </m.div>
 
-      {/* Asymmetric 2-Column Editorial Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-14 items-start">
-        {/* Left Column (Monumental Headline, Availability, Primary Email CTA & Coordinates) */}
         <m.div
           initial="hidden"
           whileInView="visible"
@@ -194,7 +184,6 @@ export const ContactSection: React.FC = () => {
           variants={FADE_UP}
           className="lg:col-span-6 xl:col-span-7 space-y-6 sm:space-y-8"
         >
-          {/* Availability Status Badge */}
           <div className="badge-live px-3 py-1 min-h-[1.75rem]">
             <span className="w-1.5 h-1.5 rounded-full bg-live" />
             <span className="">
@@ -204,7 +193,6 @@ export const ContactSection: React.FC = () => {
             </span>
           </div>
 
-          {/* Monumental Headline */}
           <div className="space-y-1">
             <h2 className="text-4xl sm:text-6xl xl:text-7xl font-semibold tracking-tight leading-[1.2] text-white min-h-[3.6em] flex flex-col justify-end">
               <span className="block text-white">
@@ -219,13 +207,11 @@ export const ContactSection: React.FC = () => {
             </h2>
           </div>
 
-          {/* Value Proposition Narrative */}
           <ChapterBridge
             bridge={bridgeFor("contact")}
             className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed max-w-xl"
           />
 
-          {/* Prominent Primary Email CTA Card */}
           <div className="bezel">
             <div className="bezel-core p-3.5 sm:p-[1.125rem] bg-surface/80 border border-line hover:border-signal/30 transition space-y-3">
               <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
@@ -272,7 +258,6 @@ export const ContactSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Secondary Coordinates in Clean Hairline Blocks */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <a href={telHref(personal.phone)} className={CONTACT_TILE}>
               <span className={TILE_LABEL}>
@@ -322,9 +307,6 @@ export const ContactSection: React.FC = () => {
           </div>
         </m.div>
 
-        {/* Right Column: the story ends on the same phone the case studies
-            ran on. The draft is written on its screen, and opening it logs
-            one event below the device, like a beat commit. */}
         <m.div
           initial="hidden"
           whileInView="visible"
@@ -518,10 +500,6 @@ export const ContactSection: React.FC = () => {
   );
 };
 
-/**
- * One-row event log under the contact device, in the dock's style. It shows
- * only the latest event; a new one streams in on the beat-commit clock.
- */
 const DraftEventLine: React.FC<{
   event: BLoCStreamEvent | null;
   animate: boolean;

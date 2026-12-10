@@ -19,9 +19,6 @@ export const Footer: React.FC = () => {
   return (
     <footer className="relative z-10 border-t border-line bg-void text-zinc-400 text-xs py-12 transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-        {/* Left: Author. Location already sits in the hero and contact. */}
-        {/* Both languages share one cell, so the footer keeps the
-            taller height and toggling TH/EN never moves it. */}
         <BilingualStack
           as="span"
           className="font-mono font-semibold text-white tracking-tight min-w-[170px] text-center sm:text-left"
@@ -37,16 +34,12 @@ export const Footer: React.FC = () => {
           }
         />
 
-        {/* Center: a measured figure instead of a stack list, linked to
-            the ADR that shows how it was measured. */}
         <a
           href={footerLabels.frameTimeUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="group inline-flex items-center min-h-11 font-mono text-xs text-zinc-300 hover:text-signal transition-colors"
         >
-          {/* The arrow sits inside each language, so it hugs the shorter
-              Thai line instead of the reserved English width. */}
           <BilingualStack
             as="span"
             className="text-center"
@@ -71,7 +64,6 @@ export const Footer: React.FC = () => {
           </span>
         </a>
 
-        {/* Right: Social Links & Back to Top */}
         <div className="flex items-center gap-3">
           <a
             href={portfolioData.personal.github}
