@@ -4,9 +4,7 @@ import { m, AnimatePresence } from "motion/react";
 import { TRANSITION_BASE } from "../../../../lib/motion";
 import { ProjectItem } from "../../../../types";
 import { ProjectModalHeader } from "./ProjectModalHeader";
-import { ProjectModalMetrics } from "./ProjectModalMetrics";
-import { ProjectEngineeringAnalysis } from "./ProjectEngineeringAnalysis";
-import { ProjectModalTechDetails } from "./ProjectModalTechDetails";
+import { ProjectModalBody } from "./ProjectModalBody";
 import { ProjectModalFooter } from "./ProjectModalFooter";
 import { useDialog } from "../../../../hooks/useDialog";
 
@@ -63,17 +61,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             className="bezel relative w-full max-w-3xl shadow-modal max-h-[90vh] flex flex-col my-auto outline-none"
           >
             <div className="bezel-core relative flex min-h-0 flex-1 flex-col overflow-hidden bg-surface border border-line p-[1.0625rem] sm:p-[1.5625rem]">
-              <div className="absolute top-0 left-0 right-0 h-1 bg-primary" />
-
               <ProjectModalHeader project={project} onClose={onClose} />
 
               <div
                 data-lenis-prevent
-                className="flex-1 overflow-y-auto overscroll-contain py-6 space-y-6 pr-1 custom-scrollbar"
+                className="flex-1 overflow-y-auto overscroll-contain py-7 pr-1 custom-scrollbar"
               >
-                <ProjectModalTechDetails project={project} />
-                <ProjectModalMetrics metrics={project.metrics} />
-                <ProjectEngineeringAnalysis project={project} />
+                <ProjectModalBody project={project} />
               </div>
 
               <ProjectModalFooter project={project} onClose={onClose} />

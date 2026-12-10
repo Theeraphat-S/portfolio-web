@@ -87,6 +87,50 @@ export const projectsData: ProjectItem[] = [
       "Clean Architecture (Presentation Layer with Bloc, Domain Use Cases, Data Repository connecting to Backend REST API & MySQL)",
     architectureEn:
       "Clean Architecture (Presentation Layer with Bloc, Domain Use Cases, Data Repository connecting to Backend REST API & MySQL)",
+    layers: [
+      {
+        nameTh: "หน้าจอคัดกรอง",
+        nameEn: "Screening screens",
+        noteTh: "กรอกค่าสุขภาพด้วยแถบเลื่อนช่วงค่าที่มีสีบอกระดับความเสี่ยง",
+        noteEn: "Vitals entered on range sliders with colour-coded risk bands",
+        mine: true,
+      },
+      {
+        nameTh: "BLoC",
+        nameEn: "BLoC",
+        noteTh: "ตรวจค่าที่กรอกทันที โดยไม่ต้องเรียกเครือข่าย",
+        noteEn: "Checks each value as it is entered, without a network call",
+        mine: true,
+      },
+      {
+        nameTh: "Use case คิดคะแนนความเสี่ยง",
+        nameEn: "Risk-scoring use cases",
+        noteTh: "คิดคะแนน 4 กลุ่มโรคบนเครื่อง",
+        noteEn: "Scores four disease groups on the device",
+        mine: true,
+      },
+      {
+        nameTh: "Repository",
+        nameEn: "Repository",
+        noteTh: "ส่งผลคัดกรองที่เสร็จแล้วผ่าน REST API",
+        noteEn: "Sends finished screening records over the REST API",
+        mine: true,
+      },
+      {
+        nameTh: "REST API",
+        nameEn: "REST API",
+        noteTh: "รับผลคัดกรองเข้าระบบหลังบ้าน",
+        noteEn: "Receives screening records on the backend",
+        mine: false,
+      },
+      {
+        nameTh: "MySQL",
+        nameEn: "MySQL",
+        noteTh: "เก็บประวัติการคัดกรองของผู้ป่วย",
+        noteEn: "Stores patient screening records",
+        mine: true,
+      },
+    ],
     githubUrl: "https://github.com/Theeraphat-S",
     repositoryType: "private",
     repositoryNoticeTh: "ซอร์สโค้ดวิจัยและสาธารณสุขชุมชน (Private Codebase)",
@@ -167,6 +211,45 @@ export const projectsData: ProjectItem[] = [
       "Feature-Driven Flutter Architecture with Modular State Management and WebView Bridge Controller",
     architectureEn:
       "Feature-Driven Flutter Architecture with Modular State Management and WebView Bridge Controller",
+    layers: [
+      {
+        nameTh: "หน้าจอ Flutter",
+        nameEn: "Flutter screens",
+        noteTh: "หน้าจอ native ที่เชื่อมกับเมนู WebView",
+        noteEn: "Native screens that host the WebView menus",
+        mine: true,
+      },
+      {
+        nameTh: "State bridge controller",
+        nameEn: "State bridge controller",
+        noteTh: "ส่งข้อมูลผู้ใช้และตะกร้าระหว่าง Flutter กับ WebView",
+        noteEn: "Passes user and cart data between Flutter and the WebView",
+        mine: true,
+      },
+      {
+        nameTh: "Logic ของ Chat Streaks",
+        nameEn: "Chat Streaks logic",
+        noteTh: "นับวันที่แชทต่อเนื่อง และปลดล็อกรางวัลเมื่อเช็กอิน",
+        noteEn: "Counts consecutive chat days and unlocks rewards on check-in",
+        mine: true,
+      },
+      {
+        nameTh: "เมนูเว็บใน WebView",
+        nameEn: "WebView menus",
+        noteTh:
+          "เมนูเว็บเดิม อัปเดตจากเซิร์ฟเวอร์ได้โดยไม่ต้องออกแอปเวอร์ชันใหม่",
+        noteEn:
+          "The existing web menus, updated from the server without an app release",
+        mine: false,
+      },
+      {
+        nameTh: "Profile API",
+        nameEn: "Profile API",
+        noteTh: "บันทึกแต้มจาก Streak ไว้กับโปรไฟล์ผู้ใช้",
+        noteEn: "Saves streak points to the user profile",
+        mine: false,
+      },
+    ],
     githubUrl: "https://github.com/Theeraphat-S",
     repositoryType: "commercial",
     repositoryNoticeTh:
@@ -260,6 +343,43 @@ export const projectsData: ProjectItem[] = [
       "Modular Client Architecture with Optimistic UI updates and resilient API request retry logic",
     architectureEn:
       "Modular Client Architecture with Optimistic UI updates and resilient API request retry logic",
+    layers: [
+      {
+        nameTh: "หน้าจอคิดเงิน",
+        nameEn: "Checkout screen",
+        noteTh: "ตะกร้าที่อัปเดตทันทีเมื่อแคชเชียร์สแกนสินค้า",
+        noteEn: "A cart that updates as soon as the cashier scans",
+        mine: true,
+      },
+      {
+        nameTh: "State ของตะกร้าและออเดอร์",
+        nameEn: "Cart and order state",
+        noteTh: "คำนวณยอดรวม ภาษี และจำนวนชิ้นบนเครื่อง",
+        noteEn: "Recalculates totals, tax and item counts on the device",
+        mine: true,
+      },
+      {
+        nameTh: "คิว SQLite บนเครื่อง",
+        nameEn: "Local SQLite queue",
+        noteTh: "เก็บธุรกรรมไว้ระหว่างที่เน็ตหลุด",
+        noteEn: "Holds transactions while the network is down",
+        mine: true,
+      },
+      {
+        nameTh: "ส่งซ้ำด้วย Transaction UUID",
+        nameEn: "Retry with transaction UUIDs",
+        noteTh: "ส่งคิวอีกครั้งเมื่อกลับมาออนไลน์ โดยไม่คิดเงินซ้ำ",
+        noteEn: "Replays the queue on reconnect without double charges",
+        mine: true,
+      },
+      {
+        nameTh: "REST API หลังบ้าน",
+        nameEn: "Backend REST API",
+        noteTh: "รับธุรกรรม และตัดรายการที่ UUID ซ้ำทิ้ง",
+        noteEn: "Takes the transactions and drops any repeated UUID",
+        mine: false,
+      },
+    ],
     githubUrl: "https://github.com/Theeraphat-S",
     repositoryType: "commercial",
     repositoryNoticeTh: "งานช่วงฝึกงาน ซอร์สโค้ดของบริษัท (Private)",

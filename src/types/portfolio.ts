@@ -6,6 +6,14 @@ export interface ProjectMetric {
   valueEn?: string;
 }
 
+export interface ArchitectureLayer {
+  nameTh: string;
+  nameEn: string;
+  noteTh: string;
+  noteEn: string;
+  mine: boolean;
+}
+
 export type ProjectCategory = "mobile" | "system" | "featured";
 
 export interface ProjectItem {
@@ -37,6 +45,7 @@ export interface ProjectItem {
   metrics: ProjectMetric[];
   architectureTh: string;
   architectureEn: string;
+  layers?: ArchitectureLayer[];
   githubUrl?: string;
   repositoryType?: "public" | "private" | "commercial";
   repositoryNoticeTh?: string;

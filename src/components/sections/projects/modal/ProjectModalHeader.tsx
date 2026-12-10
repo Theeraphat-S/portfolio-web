@@ -21,14 +21,10 @@ export const ProjectModalHeader: React.FC<ProjectModalHeaderProps> = ({
   return (
     <div className="flex items-start justify-between gap-4 pb-4 border-b border-line shrink-0">
       <div>
-        <div className="flex items-center gap-2 flex-wrap mb-1.5">
-          <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-md bg-primary text-void border-[1.5px] border-sky-300">
-            {project.tag}
-          </span>
-          <span className="text-xs font-mono text-zinc-400">
-            {lang === "th" ? `ปี: ${displayYear}` : `Year: ${displayYear}`}
-          </span>
-        </div>
+        <p className="mb-1.5 flex gap-3 font-mono text-xs text-zinc-400">
+          <span>{project.tag}</span>
+          <span>{displayYear}</span>
+        </p>
         <h3
           id="project-modal-title"
           className="text-xl sm:text-2xl font-semibold text-white tracking-tight"
