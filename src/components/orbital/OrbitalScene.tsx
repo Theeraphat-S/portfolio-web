@@ -2,214 +2,156 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useStoryScroll } from "../../context/useStoryScroll";
 import { personalData } from "../../data";
-import { EASE_OUT_EXPO } from "../../lib/motion";
-import { cameraFor, facing, intensityAt, poseAt, transform } from "./camera";
-import { decodeCoastline, lonLatToVec } from "./geometry";
+import { lonLatToVec, paintLandMask } from "./geometry";
+import { BODIES, project, restAt, sceneAt } from "./journey";
 import { createRenderer } from "./renderer";
 import type { Palette, Renderer, Rgb } from "./renderer";
 
-const LARGE = "(min-width: 64rem)";
+const WIDE = "(min-width: 64rem)";
 const REDUCED = "(prefers-reduced-motion: reduce)";
 const COASTLINE_URL = "/orbital/coastline-110m.bin";
-const STARS = 2400;
-const SMALL_STAR_SHARE = 1;
-const SMALL_STAR_BOOST = 2;
+const STARS = 1800;
+const STARS_FULL_AREA = 1440 * 900;
 const SLOW_FRAME_MS = 20;
 const SAMPLE_FRAMES = 30;
-const ENTRANCE_MS = 500; // --dur-slow
-const LIMB_DELAY_MS = 150;
-const FLASH_HALF_LIFE_MS = 180;
-const STILL_INTENSITY = 0.35;
+const FADE_MS = 900;
+const SWING_MS = 4500;
+const DRIFT = 0.12;
 
-const FALLBACK: Record<keyof Palette, string> = {
-  ink: "#f3f6fc",
-  line: "#2d3b57",
-  muted: "#94a1b9",
-  primary: "#5a86ff",
-  signal: "#40dcff",
-  void: "#060a12",
-};
+const token = (name: keyof Palette) =>
+  name === "ink" || name === "void" ? `--color-${name}` : `--planet-${name}`;
 
 function readPalette(): Palette {
   const style = getComputedStyle(document.documentElement);
-  const rgb = (name: keyof Palette): Rgb => {
-    const raw = style.getPropertyValue(`--color-${name}`).trim();
-    const hex = /^#[0-9a-f]{6}$/i.test(raw) ? raw : FALLBACK[name];
-    return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as Rgb;
-  };
-  return {
-    ink: rgb("ink"),
-    line: rgb("line"),
-    muted: rgb("muted"),
-    primary: rgb("primary"),
-    signal: rgb("signal"),
-    void: rgb("void"),
-  };
+  const names = [...BODIES, "ink", "void"] as const;
+  return Object.fromEntries(
+    names.map((name) => {
+      const raw = style.getPropertyValue(token(name)).trim();
+      const hex = /^#[0-9a-f]{6}$/i.test(raw) ? raw : "#94a1b9";
+      const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+      return [name, rgb as Rgb];
+    }),
+  ) as Palette;
 }
 
-function easeOut(x: number): number {
-  const [x1, y1, x2, y2] = EASE_OUT_EXPO;
-  const t0 = Math.min(Math.max(x, 0), 1);
-  let t = t0;
-  for (let i = 0; i < 8; i++) {
-    const cx = 3 * (1 - t) ** 2 * t * x1 + 3 * (1 - t) * t * t * x2 + t ** 3;
-    const dx =
-      3 * (1 - t) ** 2 * x1 +
-      6 * (1 - t) * t * (x2 - x1) +
-      3 * t * t * (1 - x2);
-    if (Math.abs(dx) < 1e-6) break;
-    t = Math.min(Math.max(t - (cx - t0) / dx, 0), 1);
-  }
-  return 3 * (1 - t) ** 2 * t * y1 + 3 * (1 - t) * t * t * y2 + t ** 3;
-}
+const clamp01 = (t: number) => Math.min(Math.max(t, 0), 1);
+const easeOut = (t: number) => 1 - (1 - clamp01(t)) ** 4;
 
 const { homeCity } = personalData;
 const PIN = lonLatToVec(homeCity.lon, homeCity.lat);
 const PIN_LABEL = `${homeCity.code} · ${homeCity.lat.toFixed(2)}°N ${homeCity.lon.toFixed(2)}°E`;
 
-const OrbitalScene: React.FC = () => {
+const OrbitalScene: React.FC<{ ready: boolean }> = ({ ready }) => {
   const { position } = useStoryScroll();
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const labelRef = useRef<HTMLSpanElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
+  const readyRef = useRef(ready);
+  const requestRef = useRef<() => void>(() => {});
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
+    readyRef.current = ready;
+    requestRef.current();
+  }, [ready]);
+
+  useEffect(() => {
     const canvas = canvasRef.current;
-    const labelNode = labelRef.current;
-    if (!canvas || !labelNode) return;
-    const label: HTMLSpanElement = labelNode;
+    const pin = pinRef.current;
+    if (!canvas || !pin) return;
 
     const gl = canvas.getContext("webgl", {
       alpha: true,
       premultipliedAlpha: true,
-      antialias: true,
+      antialias: false,
       depth: false,
       stencil: false,
       powerPreference: "low-power",
     });
-    const created = gl && createRenderer(gl, readPalette(), STARS);
-    if (!created) {
+    if (!gl) {
       canvas.hidden = true;
       return;
     }
-    const renderer: Renderer = created;
+    let renderer: Renderer | null = null;
+    let cancelled = false;
 
-    const large = window.matchMedia(LARGE);
+    const wide = window.matchMedia(WIDE);
     const reduced = window.matchMedia(REDUCED);
     let raf = 0;
-    let frames = 0;
     let startedAt = -1;
     let lastFrame = 0;
-    let lastEarth = -1;
-    let flash = 0;
     let scrolled = false;
     let samples: number[] = [];
     let level = 0;
-    let frozenAt = 0;
-    let coastRequested = false;
+    let rest = -1;
     let width = 1;
     let height = 1;
+
+    // Reduced motion and slow devices cut between one still per chapter.
+    const isStill = () => reduced.matches || level >= 2;
 
     const request = () => {
       if (!raf) raf = requestAnimationFrame(frame);
     };
+    requestRef.current = request;
 
     const resize = () => {
       width = canvas.clientWidth || window.innerWidth;
       height = canvas.clientHeight || window.innerHeight;
       const dpr = level >= 1 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
-      renderer.resize(width, height, dpr);
+      renderer?.resize(width, height, dpr);
       request();
-    };
-
-    const loadCoastline = () => {
-      if (coastRequested || !large.matches) return;
-      coastRequested = true;
-      fetch(COASTLINE_URL)
-        .then((response) => {
-          if (!response.ok) throw new Error(String(response.status));
-          return response.arrayBuffer();
-        })
-        .then((data) => {
-          renderer.setCoastline(decodeCoastline(data));
-          request();
-        })
-        .catch(() => {});
     };
 
     const stepDown = () => {
       level += 1;
       samples = [];
-      if (level === 1) resize();
-      if (level >= 2) frozenAt = position.get();
+      resize();
     };
 
     function frame(now: number) {
       raf = 0;
-      frames += 1;
-      const still = reduced.matches;
+      if (!renderer || !pin || !readyRef.current) return;
       if (startedAt < 0) startedAt = now;
-      const elapsed = still ? Infinity : now - startedAt;
-      const starsIn = easeOut(elapsed / ENTRANCE_MS);
-      const limbIn = easeOut((elapsed - LIMB_DELAY_MS) / ENTRANCE_MS);
+      const still = isStill();
+      const elapsed = reduced.matches ? Infinity : now - startedAt;
 
-      const p = still ? 0 : level >= 2 ? frozenAt : position.get();
-      const pose = poseAt(p);
-      const intensity = still ? STILL_INTENSITY : intensityAt(p);
-      const earth = large.matches && pose.earth > 0;
-
-      const dt = lastFrame ? Math.min(now - lastFrame, 100) : 16;
-      if (!still && lastEarth >= 0 && pose.earth > lastEarth) {
-        flash = Math.min(1, flash + (pose.earth - lastEarth) * 2.5);
-      } else {
-        flash *= 0.5 ** (dt / FLASH_HALF_LIFE_MS);
-        if (flash < 0.01) flash = 0;
-      }
-      lastEarth = pose.earth;
-
-      const contact = Math.min(Math.max((p - 4.8) / 0.5, 0), 1);
-      const camera = cameraFor(pose, width / height);
+      const p = still ? restAt(position.get()) : position.get();
+      rest = still ? p : -1;
+      // A phone still sits under the copy for its whole chapter, so it stays faint.
+      const faint = still && p > 0 && !wide.matches ? 0.35 : 1;
+      const fadeIn = easeOut(elapsed / FADE_MS) * faint;
+      const scene = sceneAt({
+        position: p,
+        width,
+        height,
+        scrolled: window.scrollY,
+        wide: wide.matches,
+        fadeIn,
+        swing: 1 - easeOut(elapsed / SWING_MS),
+      });
       renderer.render({
-        camera,
-        starAlpha: intensity * starsIn,
-        lineAlpha: intensity * limbIn,
-        limbDraw: limbIn,
-        flash,
-        earth,
+        scene,
+        starAlpha: fadeIn / faint,
         starShare:
-          (large.matches ? 1 : SMALL_STAR_SHARE) * (level >= 1 ? 0.5 : 1),
-        starBoost: large.matches ? 1 : SMALL_STAR_BOOST,
-        pin: contact > 0 ? PIN : null,
-        pinAlpha: contact * intensity * limbIn,
+          Math.min(1, (width * height) / STARS_FULL_AREA) *
+          (level >= 1 ? 0.5 : 1),
+        drift: still ? 0 : (window.scrollY / height) * DRIFT,
       });
 
-      let labelOpacity = 0;
-      if (earth && contact > 0) {
-        const world = transform(camera.model, PIN);
-        const face = facing([world[0], world[1], world[2]], camera.eye);
-        const clip = transform(camera.viewProjection, [
-          world[0],
-          world[1],
-          world[2],
-        ]);
-        labelOpacity =
-          Math.min(Math.max(face / 0.12, 0), 1) * contact * intensity * limbIn;
-        if (clip[3] > 0.05 && labelOpacity > 0) {
-          const x = (clip[0] / clip[3] / 2 + 0.5) * width;
-          const y = (0.5 - clip[1] / clip[3] / 2) * height;
-          label.style.transform = `translate(${(x + 14).toFixed(1)}px, ${y.toFixed(1)}px) translateY(-50%)`;
-        } else {
-          labelOpacity = 0;
-        }
+      const earth = p > 4.5 && scene.front.find((b) => b.name === "earth");
+      if (earth && wide.matches) {
+        const [x, y, facing] = project(earth, PIN);
+        pin.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+        pin.style.opacity = (
+          clamp01(facing * 4) *
+          clamp01((p - 5.3) * 8) *
+          clamp01((5.9 - p) * 8)
+        ).toFixed(3);
+      } else {
+        pin.style.opacity = "0";
       }
-      label.style.opacity = labelOpacity.toFixed(3);
 
-      if (
-        scrolled &&
-        !still &&
-        level < 2 &&
-        elapsed > ENTRANCE_MS + LIMB_DELAY_MS
-      ) {
+      if (scrolled && !still && elapsed > FADE_MS) {
         if (lastFrame && now - lastFrame < 250) samples.push(now - lastFrame);
         if (samples.length >= SAMPLE_FRAMES) {
           const mean =
@@ -221,45 +163,57 @@ const OrbitalScene: React.FC = () => {
       scrolled = false;
       lastFrame = now;
 
-      if (starsIn < 1 || limbIn < 1 || flash > 0) request();
+      if (elapsed < FADE_MS || (elapsed < SWING_MS && p < 1 && !still)) {
+        request();
+      }
     }
 
     const onScroll = () => {
-      if (reduced.matches || level >= 2) return;
+      if (isStill() && rest > 0 && restAt(position.get()) === rest) return;
       scrolled = true;
-      request();
-    };
-    const onLarge = () => {
-      loadCoastline();
       request();
     };
     const onLost = () => setFailed(true);
 
     const unsubscribe = position.on("change", onScroll);
     window.addEventListener("resize", resize);
-    large.addEventListener("change", onLarge);
+    wide.addEventListener("change", request);
     reduced.addEventListener("change", request);
     canvas.addEventListener("webglcontextlost", onLost);
 
     if (import.meta.env.DEV) {
       (window as Window & { __orbital?: object }).__orbital = {
         level: () => level,
-        frames: () => frames,
-        stepDown: () => {
-          stepDown();
-          request();
-        },
+        stepDown,
       };
     }
 
-    resize();
-    loadCoastline();
+    const start = async () => {
+      const created = await createRenderer(gl, readPalette(), STARS);
+      if (cancelled) return;
+      if (!created) {
+        setFailed(true);
+        return;
+      }
+      renderer = created;
+      resize();
+      const response = await fetch(COASTLINE_URL);
+      if (!response.ok) return;
+      const data = await response.arrayBuffer();
+      const mask = cancelled ? null : paintLandMask(data);
+      if (!mask) return;
+      renderer.setLand(mask);
+      request();
+    };
+    // Without the coastline Earth falls back to noise continents.
+    start().catch(() => {});
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(raf);
       unsubscribe();
       window.removeEventListener("resize", resize);
-      large.removeEventListener("change", onLarge);
+      wide.removeEventListener("change", request);
       reduced.removeEventListener("change", request);
       canvas.removeEventListener("webglcontextlost", onLost);
     };
@@ -273,13 +227,16 @@ const OrbitalScene: React.FC = () => {
       className="fixed inset-0 z-0 overflow-hidden pointer-events-none"
     >
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
-      <span
-        ref={labelRef}
-        className="absolute left-0 top-0 hidden lg:block font-mono text-xs text-muted whitespace-nowrap will-change-transform"
+      <div
+        ref={pinRef}
+        className="absolute left-0 top-0 hidden lg:block will-change-transform"
         style={{ opacity: 0 }}
       >
-        {PIN_LABEL}
-      </span>
+        <span className="absolute -left-1 -top-1 size-2 rounded-full bg-signal ring-2 ring-void" />
+        <span className="absolute bottom-3 left-0 -translate-x-1/2 rounded bg-void/80 px-1.5 py-0.5 font-mono text-xs text-ink whitespace-nowrap">
+          {PIN_LABEL}
+        </span>
+      </div>
     </div>
   );
 };

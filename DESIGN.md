@@ -119,6 +119,7 @@ Primary Blue (`#5a86ff`) carries actions and key text, while Electric Cyan (`#40
 - **Telemetry Emerald** (`#10b981`): Availability status only — the "Open for Roles" pills in the hero and contact. It does not mark live streams, metrics or outcomes.
 - **Rose**: Form validation errors and failed actions only (the contact form, a failed copy). Destructive controls stay neutral.
 - **Categories** (e.g. the case study analysis cards) are told apart by label, icon and position, never by extra hues; there is no per-project accent color.
+- **Planets** (`--planet-*`): one color per body, for the Orbital Backdrop and `PlanetGlyph` only. Never on controls, text or cards.
 
 ### Neutral
 
@@ -135,7 +136,7 @@ Primary Blue (`#5a86ff`) carries actions and key text, while Electric Cyan (`#40
 
 **The 80 / 15 / 5 Rule.** Roughly 80% dark canvas and space, 15% surfaces and gray text, 5% blue and cyan. Accent color that spreads past that loses its pull.
 **The Blue Acts, Cyan Moves Rule.** Blue marks what is important or clickable at rest; cyan appears only when something moves, is hovered, or is live. Never set long body copy in either.
-**The No Glow Rule.** Nothing glows: no text-shadow, colored box-shadow or colored drop-shadow on headlines, buttons, dots or cards. Depth comes from the void, surface and surface-raised steps plus hairlines. The case-study beat commit is the one lit moment, and it lights with opacity, not a halo.
+**The No Glow Rule.** Nothing glows: no text-shadow, colored box-shadow or colored drop-shadow on headlines, buttons, dots or cards. Depth comes from the void, surface and surface-raised steps plus hairlines. The case-study beat commit is the one lit moment, and it lights with opacity, not a halo. The Orbital Backdrop canvas is the one exception: the Sun's corona and the thin air on Earth and Neptune.
 **The Telemetry Heartbeat Rule.** Emerald (`#10b981`) is reserved for the availability status, never decorative text, metrics or live streams (those are cyan).
 **The Zero-Shift Bilingual Rule.** All text containers supporting Thai and English apply balanced line-heights, flex alignment, and explicit min-heights so toggling languages causes no layout shift.
 **The Sticky Viewport Budget Rule.** Pinned demonstration viewports never exceed `calc(100vh - 6rem)`.
@@ -160,7 +161,7 @@ Weights stop at 600. Hierarchy comes from size and color, not from heavier weigh
 
 ### Named Rules
 
-**The Technical Eyebrow Rule.** Every chapter after the hero begins with a sentence-case monospace eyebrow, a muted number then the label in Primary Blue (`02 Approach` … `06 Contact`), rendered by `ChapterEyebrow`, which takes both number and label from `src/data/chapters.ts` so they match the StoryProgress tracker (Intro is 01). Sub-headings inside a chapter carry no number; only the 3 scrollytelling beats keep theirs (`01 Form & BLoC intake`), because the sequence is the story.  
+**The Technical Eyebrow Rule.** Every chapter after the hero begins with a sentence-case monospace eyebrow, a muted number then the label in Primary Blue (`02 Approach` … `06 Contact`), followed by its planet and distance from the Sun in `muted`, rendered by `ChapterEyebrow`, which takes both number and label from `src/data/chapters.ts` so they match the StoryProgress tracker (Intro is 01). Sub-headings inside a chapter carry no number; only the 3 scrollytelling beats keep theirs (`01 Form & BLoC intake`), because the sequence is the story.  
 **The Mono Is For Data Rule.** JetBrains Mono sets short tokens: eyebrows, labels, numbers, dates, code and event names, and form values such as the email address. Anything with a verb (descriptions, notices, helper text, subtitles) is set in Outfit, so mono keeps meaning "this came from the system".  
 **The Dual-Script Baseline Rule.** Thai and Latin typefaces must share proportional leading and word-break rules (`overflow-wrap: break-word`, `word-break: break-word`) to prevent jagged layout shifts when switching languages.
 
@@ -171,7 +172,6 @@ The spatial model employs an asymmetric 12-column responsive grid framed within 
 - **Maximum Content Width:** `max-w-5xl` (1024px) for reading sections, navigation, and bento grids; `max-w-6xl` (1152px) for the main application shell; `max-w-7xl` (1280px) for wide telemetry decks and editorial hero headers.
 - **Section Spacing Rhythm:** Standard vertical rhythm is `py-16` (64px) on mobile scaling to `py-24` (96px) on desktop viewports.
 - **Dividing Boundaries:** Sections are demarcated by a still `border-b border-line`.
-- **Grid Background:** Ultra-subtle 56px technical grid lines (`rgba(90, 134, 255, 0.05)`) provide depth behind transparent containers.
 
 ## Elevation & Depth
 
@@ -214,7 +214,7 @@ Surfaces rely on glassmorphism and edge reflection rather than deep opaque drop-
 
 ### Bezel Container (`.bezel` / `.bezel-core`)
 
-- **Use:** Key containers only: the hero "What I built" card, the contact email card and form panel, each case-study card and the project modal. Never a bezel inside a bezel, and never on ordinary bento cards or tiles.
+- **Use:** Key containers only: the contact email card and form panel, each case-study card and the project modal. Never a bezel inside a bezel, and never on ordinary bento cards or tiles.
 - **Structure:** The tray (`.bezel`) is a 1px `white/6%` hairline over a `white/2%` fill with 6px padding; the card inside (`.bezel-core`) keeps its `surface` fill and `line` border and adds a `white/6%` inset top highlight. Set the tray radius with `[--bezel-radius:1.5rem]` (default 1.25rem); the core radius follows it (tray minus 7px), so the curves stay concentric.
 - **Size:** The tray adds 7px per side, so trim the core's padding by about 6px to keep the container's footprint and the page length unchanged.
 
@@ -227,29 +227,28 @@ Surfaces rely on glassmorphism and edge reflection rather than deep opaque drop-
 
 ### Avionics Story Progress Indicator (`StoryProgress`)
 
-- **Desktop (2XL+):** Fixed vertical tracking rail at `fixed left-8 top-1/2 -translate-y-1/2 z-30`. Features vertical connecting rail (`story-progress-line`) and 6 illuminated progress dots (`story-progress-dot`):
-  - Inactive state: 6px muted zinc ring.
-  - Passed state (`is-passed`): illuminated cyan core.
-  - Active state (`is-active`): still cyan beacon, scaled 1.45×, no halo. It does not pulse; the dot eases between states on `--dur-fast`.
+- **Desktop (2XL+):** Fixed vertical tracking rail at `fixed left-8 top-1/2 -translate-y-1/2 z-30`. Features vertical connecting rail (`story-progress-line`) and 6 planet glyphs (`story-progress-dot`):
+  - Inactive state: the glyph in grey.
+  - Passed state (`is-passed`): the glyph in its planet colour.
+  - Active state (`is-active`): scaled to 1.6×, no halo. It does not pulse; states ease on `--dur-fast`.
   - Telemetry label readout: `01 / 06` chapter index and sentence-case monospace title (`Intro`, `Approach`, `Selected work`, `Capabilities`, `Experience`, `Contact`).
 - **Rail fill:** A `story-progress-fill` line over the rail fills one segment per chapter (dot to dot, with an end cap after the last), so it reads as chapter progress rather than a second whole-page bar.
 - **Top bar (<2XL only):** A 1px `signal/70` line across the top tracks the whole page with no spring, since below 2XL the pill shows only the current chapter. At 2XL+ it is hidden because the rail already covers the whole story.
 - **Mobile & Tablet (<2XL):** Floating pill capsule at `fixed bottom-4 right-4 z-30` with `bg-void/90`, `backdrop-blur`, and border `line`, hidden on the intro. It opens the chapter menu and carries a 1px signal line along its bottom that fills with the current chapter's progress.
 
-### Chapter Atmosphere (`Atmosphere`)
-
-- **Layer:** Fixed behind the content: one `surface`-tone lift layer whose opacity changes. No colored light: radial blue or cyan washes behind content are not used.
-- **Per-chapter lift:** Intro stays on the void; Approach lifts to 45%; Selected work 20%; Capabilities 50%; Experience 22%; Contact 75%. Each value holds through its chapter and blends across the boundary (±0.2 chapter).
-- **Restraint:** The lift tops out near `surface` (`#0f192c`), a tone step inside one neutral. Reduced motion holds the intro value.
-
 ### Orbital Backdrop (`OrbitalBackdrop`)
 
-- **Layer:** A fixed WebGL canvas above Atmosphere and the grid, below the content: seeded `ink` stars and a hairline Earth (graticule in `line`, Natural Earth 110m coastline in `muted`, body filled with `void`). Backdrop only; no card, type or copy changes with it.
-- **Limb:** One crisp line, about 1.2px, grading from `line` to `primary` on the lit side. No halo, no blur. It catches `signal` only while Earth comes into view, and fades back within about 200ms.
-- **Stars:** 1–1.75px, never above 50% opacity, most under 25%. No blue or cyan stars. Below LG the faint ones are lifted (still capped at 50%) because a portrait phone sees a narrow slice of the sky.
-- **Story:** One orbital pass on **Story Position**: the limb at the Hero's lower right, faint stars from Approach to Experience, and Earth back on the right in Contact with the Chiang Mai pin and one mono data label (`CNX · 18.79°N 98.99°E`, `muted`, LG+ only). Intensity per chapter: Intro 100%, Approach 50%, Selected work 15%, Capabilities 35%, Experience 30%, Contact 100%, blended ±0.2 chapter like Atmosphere.
-- **Motion:** Still when the page is still; it renders only on scroll, resize and its one entrance (stars fade in, the limb draws in, on `--dur-slow`). Reduced motion holds one frame at the opening pose at 35% intensity.
-- **Degrade ladder:** Below LG, stars only and no coastline download. Save-Data never loads it. No WebGL or a lost context leaves no canvas. Scroll frames averaging over 20ms step down to half the stars at DPR 1, then freeze. DPR is capped at 2. The `ORBITAL_BACKDROP_ENABLED` flag turns it off.
+- **Layer:** A fixed WebGL canvas on `void`, below the content: `ink` stars, over half of them gathered in a diagonal Milky Way, and a procedural solar system (ADR 0010).
+- **Story:** An inbound trip on **Story Position**. Hero: the Sun, eight planets and their orbits, scrolling with the copy and then zooming into Neptune. Approach: Neptune. Selected work: Saturn, which shrinks into the right margin beside the case studies. Capabilities: Jupiter. Experience: Mars. Contact: Earth, with the Chiang Mai pin and one mono label (`CNX · 18.79°N 98.99°E`, LG+ only).
+- **Light:** Planets sit at the right edge and are lit from the upper right, so copy crosses the night side. Check contrast in both languages when moving one; Thai headlines run longer.
+- **Orbits:** 1.1px `ink` lines, brightest just behind each planet, fading out before the Hero copy at LG+.
+- **Motion:** Still when the page is still; it renders on scroll, resize and one 4.5 s entrance in which the planets coast to rest. Reduced motion shows one still per chapter.
+- **Phones and tablets:** The same trip with smaller, fainter poses (`narrow` in `journey.ts`) and fewer stars.
+- **Degrade ladder:** Save-Data never loads it. No WebGL or a lost context leaves no canvas. Scroll frames averaging over 20ms step down to half the stars at DPR 1, then to one still per chapter. DPR is capped at 2. The `ORBITAL_BACKDROP_ENABLED` flag turns it off.
+
+### Planet Glyph (`PlanetGlyph`)
+
+- **Use:** A 10px lit disc in the chapter's planet colour (Saturn adds a ring), in the chapter eyebrow, the story rail and the chapter menu. Decorative and `aria-hidden`; the label beside it carries the meaning.
 
 ### Chapter Bridge (`ChapterBridge`)
 
@@ -295,7 +294,7 @@ Surfaces rely on glassmorphism and edge reflection rather than deep opaque drop-
 
 - **Tokens:** One curve, `--ease-out-expo` (`cubic-bezier(0.16, 1, 0.3, 1)`, `EASE_OUT_EXPO` in JS). Three durations: `--dur-fast` 160ms (hover, press, feedback), `--dur-base` 250ms (screen swaps, snackbars, routine state), `--dur-slow` 500ms (section entrances). Tailwind's bare `transition` utilities default to 160ms on the same curve; longer ones use `duration-(--dur-base)` / `duration-(--dur-slow)`. Exits run faster than entrances (`EXIT_FADE`).
 - **Entrances:** Every section uses `FADE_UP` with `IN_VIEW` (`once`, `-60px`), and the hero's load sequence uses `STAGGER` around it. `FADE_UP` starts at 20% opacity and 18px down, so a fast jump never lands on a blank chapter. No scroll-linked entrances.
-- **Scroll layers, in order of voice:** the case-study runway (beat scrub, beat commit) leads; Atmosphere (chapter light), the Orbital Backdrop (camera on the story) and ChapterBridge (word lighting) stay quiet underneath; progress belongs to one family: the story rail at 2XL+, the chapter pill and the 1px top bar below it. Nothing else moves with the scroll.
+- **Scroll layers, in order of voice:** the case-study runway (beat scrub, beat commit) leads; the Orbital Backdrop (the trip inward) and ChapterBridge (word lighting) stay underneath; progress belongs to one family: the story rail at 2XL+, the chapter pill and the 1px top bar below it. Nothing else moves with the scroll.
 - **Hover and press:** Buttons lift 1px on hover and settle with `scale(0.98)` when pressed (`.btn-editorial`, `btn-lift` for custom pills, `btn-press` for toggles that do not lift). Arrow icons nudge only on link CTAs. Cards change their border only. Other controls dim to 80% while pressed.
 - **Reduced motion:** No travel, no pinning, no beat commit, no scrub; states change instantly and meaningful colour/opacity changes remain.
 

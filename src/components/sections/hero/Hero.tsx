@@ -28,7 +28,6 @@ export const Hero: React.FC<HeroProps> = ({ ready = true }) => {
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const cardParallax = useTransform(scrollYProgress, [0, 1], [0, 28]);
   const headlineOpacity = useTransform(
     scrollYProgress,
     (p) => 1 - 0.85 * Math.min(1, Math.max(0, (p - 0.1) / 0.7)),
@@ -45,7 +44,7 @@ export const Hero: React.FC<HeroProps> = ({ ready = true }) => {
         variants={STAGGER}
         initial="hidden"
         animate={ready ? "visible" : "hidden"}
-        className="space-y-6 sm:space-y-8"
+        className="space-y-6 sm:space-y-8 short:space-y-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
@@ -91,14 +90,14 @@ export const Hero: React.FC<HeroProps> = ({ ready = true }) => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
+        <div className="flex flex-col gap-6 lg:gap-7 short:gap-5">
           <m.div
             style={
               shouldReduceMotion
                 ? undefined
                 : { opacity: headlineOpacity, y: headlineY }
             }
-            className="lg:col-span-8 @container flex flex-col justify-end"
+            className="@container max-w-3xl lg:pt-4 short:pt-0"
           >
             <p className="text-[clamp(2.5rem,14cqi,4.85rem)] lg:text-[clamp(1.75rem,9.4cqi,4.85rem)] font-semibold tracking-[-0.035em] leading-[1.2] text-white whitespace-nowrap">
               <m.span variants={FADE_UP} className="block text-white">
@@ -131,52 +130,7 @@ export const Hero: React.FC<HeroProps> = ({ ready = true }) => {
             </p>
           </m.div>
 
-          <m.div
-            style={{ y: shouldReduceMotion ? 0 : cardParallax }}
-            className="lg:col-span-4 flex flex-col justify-end"
-          >
-            <div className="bezel backdrop-blur-[20px]">
-              <div className="bezel-core p-2.5 sm:p-3.5 bg-surface/80 border border-line">
-                <BilingualStack
-                  as="span"
-                  className="block font-mono text-xs text-zinc-400"
-                  th="ผลงานที่ทำ"
-                  en="What I built"
-                />
-                <ul className="mt-3 divide-y divide-line">
-                  {portfolioData.projects.map((project) => (
-                    <li
-                      key={project.id}
-                      className="py-2.5 first:pt-0 last:pb-0"
-                    >
-                      <a
-                        href={`#case-${project.id}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          scrollToElement(`case-${project.id}`, CHAPTER_OFFSET);
-                        }}
-                        className="group block rounded"
-                      >
-                        <span className="block text-sm font-semibold text-white group-hover:text-signal transition-colors">
-                          {project.shortName ?? project.titleEn}
-                        </span>
-                        <BilingualStack
-                          as="span"
-                          className="mt-0.5 block text-sm leading-snug text-zinc-300"
-                          th={project.proofTh ?? project.descriptionTh}
-                          en={project.proofEn ?? project.descriptionEn}
-                        />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </m.div>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-1">
-          <div className="lg:col-span-7 grid">
+          <div className="grid max-w-xl max-lg:order-1">
             <p
               lang="th"
               aria-hidden={lang !== "th"}
@@ -205,7 +159,7 @@ export const Hero: React.FC<HeroProps> = ({ ready = true }) => {
             </p>
           </div>
 
-          <div className="lg:col-span-5 grid grid-cols-2 gap-3 max-lg:order-first sm:flex sm:flex-wrap sm:items-center lg:justify-end">
+          <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
             <a
               href="#work"
               onClick={(e) => {
@@ -243,7 +197,7 @@ export const Hero: React.FC<HeroProps> = ({ ready = true }) => {
 
             <a
               href={`mailto:${personalData.email}`}
-              className="inline-flex h-12 items-center px-3 text-sm text-zinc-300 hover:text-signal underline underline-offset-4 transition-colors sm:w-36 justify-center sm:justify-start"
+              className="inline-flex h-12 items-center px-3 text-sm text-zinc-300 hover:text-signal underline underline-offset-4 transition-colors justify-center"
             >
               {t("ติดต่อทางอีเมล", "Email me")}
             </a>
@@ -253,7 +207,7 @@ export const Hero: React.FC<HeroProps> = ({ ready = true }) => {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor-text="GITHUB"
-              className="group inline-flex h-12 items-center gap-1.5 px-3 text-sm text-zinc-300 hover:text-signal underline underline-offset-4 transition-colors sm:w-36 justify-center sm:justify-start"
+              className="group inline-flex h-12 items-center gap-1.5 px-3 text-sm text-zinc-300 hover:text-signal underline underline-offset-4 transition-colors justify-center"
             >
               <Github
                 className="w-4 h-4 text-zinc-400 group-hover:text-signal transition-colors"
@@ -262,6 +216,34 @@ export const Hero: React.FC<HeroProps> = ({ ready = true }) => {
               GitHub
             </a>
           </div>
+
+          <ul
+            aria-label={t("ผลงานที่ทำ", "What I built")}
+            className="grid gap-x-8 gap-y-1 sm:grid-cols-3 lg:pt-6"
+          >
+            {portfolioData.projects.map((project) => (
+              <li key={project.id} className="border-t border-line">
+                <a
+                  href={`#case-${project.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToElement(`case-${project.id}`, CHAPTER_OFFSET);
+                  }}
+                  className="group block py-3"
+                >
+                  <span className="block text-base font-semibold text-white group-hover:text-signal transition-colors">
+                    {project.shortName ?? project.titleEn}
+                  </span>
+                  <BilingualStack
+                    as="span"
+                    className="mt-0.5 block text-sm leading-snug text-zinc-300"
+                    th={project.proofTh ?? project.descriptionTh}
+                    en={project.proofEn ?? project.descriptionEn}
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <p className="flex items-start gap-2 text-xs sm:text-sm text-zinc-400 pt-1 min-h-[1.5rem]">

@@ -11,19 +11,19 @@ A fixed vertical avionics chapter tracker (`StoryProgress.tsx`) located on the l
 _Avoid_: Generic fixed navbar dock that occupies persistent vertical reading space, unanchored floating menus, a second whole-page progress bar.
 
 **Story Position**:
-The continuous place of the reader in the story, from `StoryScrollProvider`: the integer part is the chapter under the **Reading Line**, the fraction is how far through it the reader is (2.5 = halfway through `Selected work`). It drives the **Chapter Atmosphere** and the **Story Progress Tracker**, and the active chapter is mirrored into the URL hash with `replaceState`.
+The continuous place of the reader in the story, from `StoryScrollProvider`: the integer part is the chapter under the **Reading Line**, the fraction is how far through it the reader is (2.5 = halfway through `Selected work`). It drives the **Orbital Backdrop** and the **Story Progress Tracker**, and the active chapter is mirrored into the URL hash with `replaceState`.
 _Avoid_: Per-component `IntersectionObserver`s that each decide the active chapter.
 
 **Reading Line**:
 The horizontal line in the viewport where content counts as being read: 40% down for chapters, 50% for the pinned runway, 60% for the stacked runway.
 
-**Chapter Atmosphere**:
-Fixed backdrop behind the page (`Atmosphere.tsx`): a neutral lift from `void` toward the `surface` tone, one value per chapter, blended across chapter boundaries by **Story Position**. Opacity only, no colored light; reduced motion holds the intro value.
-_Avoid_: Animating gradients or colours directly, per-chapter accent hues outside the palette.
-
 **Orbital Backdrop**:
-Fixed WebGL layer above the **Chapter Atmosphere** (`src/components/orbital/`): seeded stars and a hairline Earth whose camera follows **Story Position** through one orbital pass, ending on a Chiang Mai pin in Contact. Hand-written WebGL, lazy-loaded after load; it steps down or stays away on small screens, reduced motion, Save-Data, missing WebGL and slow frames (ADR 0008).
-_Avoid_: "Space theme" (the reverted, switchable photo theme), glow or halo around Earth, a visitor theme switch.
+Fixed WebGL layer behind the page (`src/components/orbital/`): stars and a procedural solar system. `journey.ts` maps **Story Position** to poses, `renderer.ts` draws them. Hand-written WebGL, lazy-loaded after load; reduced motion and slow frames get one still per chapter, Save-Data and missing WebGL get none (ADR 0010).
+_Avoid_: Photo textures, a visitor theme switch, idle animation, planets whose lit side sits under copy.
+
+**World**:
+The planet a chapter belongs to (`world` in `src/data/chapters.ts`), ordered inbound: Sun, Neptune, Saturn, Jupiter, Mars, Earth. Shown by `PlanetGlyph` in the eyebrow, rail and menu. The chapter label stays the name people navigate by.
+_Avoid_: Replacing chapter labels with planet names, planet colours on controls.
 
 **Chapter Bridge**:
 The lead line under a chapter heading (`ChapterBridge.tsx`, copy in `src/data/chapters.ts`) that picks up from the chapter before it, lit word by word as it scrolls in. Thai is segmented with `Intl.Segmenter`. A chapter jump always lands on a fully lit bridge.

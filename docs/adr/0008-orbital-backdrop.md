@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted. Amends the WebGL rejection in ADR 0004 and ADR 0005 under the conditions below.
+Accepted; decisions 1 and 4 are superseded by [ADR 0010](0010-solar-system-journey.md). Amends the WebGL rejection in ADR 0004 and ADR 0005 under the conditions below.
 
 ## Context
 

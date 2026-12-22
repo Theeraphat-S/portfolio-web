@@ -203,8 +203,17 @@ export interface StoryBeat {
   highlightSpecs: string[];
 }
 
+export interface ChapterWorld {
+  body: "sun" | "neptune" | "saturn" | "jupiter" | "mars" | "earth";
+  nameTh: string;
+  nameEn: string;
+  /** Mean distance from the Sun in astronomical units. */
+  au: number;
+}
+
 export interface StoryChapter {
   id: string;
+  world: ChapterWorld;
   labelTh: string;
   labelEn: string;
   bridge?: BilingualText;

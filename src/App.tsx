@@ -2,7 +2,6 @@ import React, { useCallback, useState } from "react";
 import { LanguageProvider } from "./context/LanguageContext";
 import { StoryScrollProvider } from "./context/StoryScrollContext";
 import { SmoothScroll } from "./components/SmoothScroll";
-import { Atmosphere } from "./components/Atmosphere";
 import { OrbitalBackdrop } from "./components/orbital/OrbitalBackdrop";
 import { ScrollProgressBar } from "./components/ScrollProgressBar";
 import { StoryProgress } from "./components/StoryProgress";
@@ -39,18 +38,14 @@ export const App: React.FC = () => {
           <ScrollProgressBar className="h-px bg-signal/70 2xl:hidden" />
 
           <div className="min-h-[100dvh] relative bg-void text-ink selection:bg-primary selection:text-void flex flex-col font-sans overflow-x-clip">
-            <Atmosphere />
-
-            <div className="fixed inset-0 pointer-events-none technical-grid-bg opacity-12 z-0" />
-
-            <OrbitalBackdrop />
+            <OrbitalBackdrop ready={heroReady} />
 
             <StoryProgress />
 
             <main
               id="main-content"
               tabIndex={-1}
-              className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16 pb-20 sm:pb-32 outline-none"
+              className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16 short:pt-6 pb-20 sm:pb-32 outline-none"
             >
               <Hero ready={heroReady} />
               <AboutBento />

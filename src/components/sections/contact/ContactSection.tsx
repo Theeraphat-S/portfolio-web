@@ -171,9 +171,6 @@ export const ContactSection: React.FC = () => {
         className="flex items-center justify-between pb-6 mb-8 sm:mb-12 border-b border-line"
       >
         <ChapterEyebrow id="contact" />
-        <span className="text-xs font-mono text-zinc-400 hidden sm:inline">
-          {t("ช่องทางติดต่อ", "Get in touch")}
-        </span>
       </m.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-14 items-start">

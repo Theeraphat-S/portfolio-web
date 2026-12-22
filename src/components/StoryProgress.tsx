@@ -4,6 +4,7 @@ import { FileText, Languages, Mail, Menu, X } from "./icons/Icons";
 import { useLanguage } from "../context/LanguageContext";
 import { useStoryScroll } from "../context/useStoryScroll";
 import { CHAPTER_OFFSET, scrollToElement } from "../lib/lenis";
+import { PlanetGlyph } from "./PlanetGlyph";
 import { personalData, STORY_CHAPTERS as chapters } from "../data";
 
 export const StoryProgress: React.FC = () => {
@@ -104,8 +105,9 @@ export const StoryProgress: React.FC = () => {
                     }
                     className="group flex h-6 w-6 items-center justify-center rounded-full cursor-pointer"
                   >
-                    <span
-                      className={`story-progress-dot group-hover:border-signal ${index <= activeIndex ? "is-passed" : ""} ${c.id === activeChapter ? "is-active" : ""}`}
+                    <PlanetGlyph
+                      body={c.world.body}
+                      className={`story-progress-dot ${index <= activeIndex ? "is-passed" : ""} ${c.id === activeChapter ? "is-active" : ""}`}
                     />
                   </button>
                 </li>
@@ -153,6 +155,7 @@ export const StoryProgress: React.FC = () => {
             ) : (
               <Menu className="h-4 w-4 text-zinc-400" aria-hidden />
             )}
+            <PlanetGlyph body={chapter.world.body} />
             <span aria-hidden="true" className="hidden sm:inline">
               {labelOf(chapter)}
             </span>
@@ -178,12 +181,13 @@ export const StoryProgress: React.FC = () => {
                         aria-current={
                           c.id === activeChapter ? "location" : undefined
                         }
-                        className={`flex min-h-11 w-full items-center rounded-lg px-3 text-left text-sm transition-colors cursor-pointer ${
+                        className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm transition-colors cursor-pointer ${
                           c.id === activeChapter
                             ? "bg-primary/10 text-primary"
                             : "text-zinc-300 hover:bg-white/[0.04] hover:text-white"
                         }`}
                       >
+                        <PlanetGlyph body={c.world.body} />
                         {labelOf(c)}
                       </button>
                     </li>

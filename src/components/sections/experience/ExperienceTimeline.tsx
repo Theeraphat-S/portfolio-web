@@ -18,7 +18,7 @@ import { ChapterEyebrow } from "../../ChapterEyebrow";
 import { telHref } from "../../../lib/utils";
 
 export const ExperienceTimeline: React.FC = () => {
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const { experiences, personal } = portfolioData;
   const shouldReduceMotion = useReducedMotion();
 
@@ -67,9 +67,6 @@ export const ExperienceTimeline: React.FC = () => {
         className="flex items-center justify-between pb-6 mb-8 sm:mb-12 border-b border-line"
       >
         <ChapterEyebrow id="timeline" />
-        <span className="text-xs font-mono text-zinc-400 hidden sm:inline">
-          {t("ฝึกงานและการสอน", "Internship & teaching")}
-        </span>
       </m.div>
 
       <m.div

@@ -53,8 +53,8 @@ src/
 │   │   ├── skills/               # Interactive competency matrix
 │   │   ├── experience/           # Work history, internships, and TA credentials
 │   │   └── contact/              # Direct contact reach-out with canvas confetti
-│   ├── orbital/                  # Orbital Backdrop: lazy WebGL stars and hairline Earth (ADR 0008)
-│   ├── Atmosphere.tsx            # Per-chapter backdrop tone driven by story position
+│   ├── orbital/                  # Orbital Backdrop: lazy WebGL solar system, one planet per chapter (ADR 0010)
+│   ├── PlanetGlyph.tsx           # Small planet marker used by eyebrows, rail and menu
 │   ├── ChapterBridge.tsx         # Chapter lead line lit word by word on scroll
 │   ├── StoryProgress.tsx         # Fixed vertical avionics chapter tracker
 │   ├── ScrollProgressBar.tsx     # Top reading progress bar (hidden at 2xl, where StoryProgress shows)

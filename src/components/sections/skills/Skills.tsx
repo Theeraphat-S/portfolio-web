@@ -35,9 +35,6 @@ export const Skills: React.FC = () => {
         className="flex items-center justify-between pb-6 mb-8 sm:mb-12 border-b border-line"
       >
         <ChapterEyebrow id="capabilities" />
-        <span className="text-xs font-mono text-zinc-400 hidden sm:inline">
-          {t("ทักษะแยกตามหมวด", "Skills by domain")}
-        </span>
       </m.div>
 
       <m.div

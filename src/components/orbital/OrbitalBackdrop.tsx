@@ -11,8 +11,8 @@ const prefersSaveData = () =>
   (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
     ?.saveData === true;
 
-export const OrbitalBackdrop: React.FC = () => {
-  const [ready, setReady] = useState(false);
+export const OrbitalBackdrop: React.FC<{ ready: boolean }> = ({ ready }) => {
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     if (!ORBITAL_BACKDROP_ENABLED || prefersSaveData()) return;
@@ -20,11 +20,11 @@ export const OrbitalBackdrop: React.FC = () => {
     let timer = 0;
     const start = () => {
       if (typeof window.requestIdleCallback === "function") {
-        idle = window.requestIdleCallback(() => setReady(true), {
+        idle = window.requestIdleCallback(() => setMounted(true), {
           timeout: 2000,
         });
       } else {
-        timer = window.setTimeout(() => setReady(true), 200);
+        timer = window.setTimeout(() => setMounted(true), 200);
       }
     };
     if (document.readyState === "complete") start();
@@ -36,11 +36,11 @@ export const OrbitalBackdrop: React.FC = () => {
     };
   }, []);
 
-  if (!ready) return null;
+  if (!mounted) return null;
   return (
     <ChunkBoundary>
       <Suspense fallback={null}>
-        <OrbitalScene />
+        <OrbitalScene ready={ready} />
       </Suspense>
     </ChunkBoundary>
   );

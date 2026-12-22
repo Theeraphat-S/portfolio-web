@@ -43,9 +43,6 @@ export const Projects: React.FC = () => {
       >
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-line">
           <ChapterEyebrow id="work" />
-          <span className="text-xs font-mono text-zinc-400 hidden sm:inline">
-            {t("กรณีศึกษา", "Case studies")}
-          </span>
         </div>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
