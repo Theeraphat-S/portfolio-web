@@ -119,17 +119,11 @@ export interface PersonalInfo {
   taglineEn: string;
   email: string;
   phone: string;
-  expectedSalaryTh?: string;
-  expectedSalaryEn?: string;
-  addressTh?: string;
-  addressEn?: string;
   github: string;
   githubUsername: string;
   resumeUrl: string;
   resumeLabel: BilingualText;
   resumeLinkLabel: BilingualText;
-  locationTh: string;
-  locationEn: string;
   heroLocationTh: string;
   heroLocationEn: string;
   education: EducationInfo;
