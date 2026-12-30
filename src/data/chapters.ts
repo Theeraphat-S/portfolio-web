@@ -3,13 +3,13 @@ import { BilingualText, StoryChapter } from "../types";
 export const STORY_CHAPTERS: StoryChapter[] = [
   {
     id: "intro",
-    world: { body: "sun", nameTh: "ดวงอาทิตย์", nameEn: "Sun", au: 0 },
+    world: { body: "sun", nameTh: "ดวงอาทิตย์", nameEn: "Sun" },
     labelTh: "แนะนำตัว",
     labelEn: "Intro",
   },
   {
     id: "about",
-    world: { body: "neptune", nameTh: "เนปจูน", nameEn: "Neptune", au: 30.1 },
+    world: { body: "neptune", nameTh: "เนปจูน", nameEn: "Neptune" },
     labelTh: "แนวคิด",
     labelEn: "Approach",
     bridge: {
@@ -19,7 +19,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   },
   {
     id: "work",
-    world: { body: "saturn", nameTh: "เสาร์", nameEn: "Saturn", au: 9.6 },
+    world: { body: "saturn", nameTh: "เสาร์", nameEn: "Saturn" },
     labelTh: "ผลงานเด่น",
     labelEn: "Selected work",
     bridge: {
@@ -29,7 +29,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   },
   {
     id: "capabilities",
-    world: { body: "jupiter", nameTh: "พฤหัสบดี", nameEn: "Jupiter", au: 5.2 },
+    world: { body: "jupiter", nameTh: "พฤหัสบดี", nameEn: "Jupiter" },
     labelTh: "ความสามารถ",
     labelEn: "Capabilities",
     bridge: {
@@ -39,7 +39,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   },
   {
     id: "timeline",
-    world: { body: "mars", nameTh: "อังคาร", nameEn: "Mars", au: 1.5 },
+    world: { body: "mars", nameTh: "อังคาร", nameEn: "Mars" },
     labelTh: "ประสบการณ์",
     labelEn: "Experience",
     bridge: {
@@ -49,7 +49,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   },
   {
     id: "contact",
-    world: { body: "earth", nameTh: "โลก", nameEn: "Earth", au: 1 },
+    world: { body: "earth", nameTh: "โลก", nameEn: "Earth" },
     labelTh: "ติดต่อ",
     labelEn: "Contact",
     bridge: {

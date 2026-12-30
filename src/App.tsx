@@ -37,7 +37,7 @@ export const App: React.FC = () => {
 
           {playIntro && <Preloader onLift={handleLift} />}
 
-          <ScrollProgressBar className="h-px bg-signal/70 2xl:hidden" />
+          <ScrollProgressBar className="h-px bg-signal/70 min-[90rem]:hidden" />
 
           <div className="min-h-[100dvh] relative bg-void text-ink selection:bg-primary selection:text-void flex flex-col font-sans overflow-x-clip">
             <OrbitalBackdrop

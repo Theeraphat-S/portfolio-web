@@ -1,4 +1,9 @@
-import { BilingualText, PintoMenuItem, PosDemoItem } from "../types/portfolio";
+import {
+  BilingualText,
+  PintoMenuItem,
+  PosDemoItem,
+  QueuedOrder,
+} from "../types/portfolio";
 
 export const ncdsDemo = {
   clientLabel: {
@@ -86,4 +91,10 @@ export const posDemo = {
     price: 80,
     qty: 1,
   } satisfies PosDemoItem,
+  /** The sale waiting in the queue when the story reaches the offline step. */
+  queuedOrder: {
+    id: "uuid_tx_k7m2qd",
+    total: 420,
+    itemCount: 2,
+  } satisfies QueuedOrder,
 };

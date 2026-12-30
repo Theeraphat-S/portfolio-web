@@ -2,12 +2,29 @@ import React, { useState, useEffect } from "react";
 import { LanguageContext } from "./LanguageContextInstance";
 import { Language } from "./types";
 
+const STORAGE_KEY = "portfolio_lang";
+
+// Browsers that block site data throw on any localStorage access.
+const readSavedLang = (): Language | null => {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved === "th" || saved === "en" ? saved : null;
+  } catch {
+    return null;
+  }
+};
+
+const saveLang = (lang: Language) => {
+  try {
+    localStorage.setItem(STORAGE_KEY, lang);
+  } catch {}
+};
+
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const [lang, setLangState] = useState<Language>(() => {
-    const saved = localStorage.getItem("portfolio_lang");
-    return saved === "th" || saved === "en" ? saved : "en";
+    return readSavedLang() ?? "en";
   });
 
   useEffect(() => {
@@ -16,13 +33,11 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const setLang = (newLang: Language) => {
     setLangState(newLang);
-    localStorage.setItem("portfolio_lang", newLang);
+    saveLang(newLang);
   };
 
   const toggleLang = () => {
-    const nextLang = lang === "th" ? "en" : "th";
-    setLangState(nextLang);
-    localStorage.setItem("portfolio_lang", nextLang);
+    setLang(lang === "th" ? "en" : "th");
   };
 
   const t = (thText: string, enText: string) => {

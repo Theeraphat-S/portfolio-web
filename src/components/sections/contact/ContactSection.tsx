@@ -69,7 +69,7 @@ const inputClass = (invalid: boolean) =>
 export const ContactSection: React.FC = () => {
   const { lang, t } = useLanguage();
   const { personal } = portfolioData;
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<"email" | "message" | null>(null);
   const [draftOpened, setDraftOpened] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -96,13 +96,14 @@ export const ContactSection: React.FC = () => {
     };
   }, []);
 
-  const copyEmail = async () => {
+  const copy = async (what: "email" | "message") => {
+    const text = what === "email" ? personal.email : formData.message.trim();
     try {
       if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(personal.email);
+        await navigator.clipboard.writeText(text);
       } else {
         const textArea = document.createElement("textarea");
-        textArea.value = personal.email;
+        textArea.value = text;
         textArea.style.position = "fixed";
         textArea.style.left = "-999999px";
         textArea.style.top = "-999999px";
@@ -112,13 +113,15 @@ export const ContactSection: React.FC = () => {
         document.execCommand("copy");
         document.body.removeChild(textArea);
       }
-      setCopied(true);
+      setCopied(what);
       if (copyTimerRef.current !== null) {
         clearTimeout(copyTimerRef.current);
       }
-      copyTimerRef.current = window.setTimeout(() => setCopied(false), 2000);
+      copyTimerRef.current = window.setTimeout(() => setCopied(null), 2000);
     } catch {
-      window.location.href = `mailto:${personal.email}`;
+      // Back to the form, where the message can be selected by hand.
+      if (what === "message") setDraftOpened(false);
+      else window.location.href = `mailto:${personal.email}`;
     }
   };
 
@@ -220,11 +223,10 @@ export const ContactSection: React.FC = () => {
                 </a>
                 <button
                   type="button"
-                  onClick={copyEmail}
-                  data-cursor-text="COPY"
+                  onClick={() => copy("email")}
                   aria-live="polite"
                   aria-label={
-                    copied
+                    copied === "email"
                       ? t(
                           "คัดลอกอีเมลเรียบร้อยแล้ว",
                           "Email address copied to clipboard",
@@ -236,7 +238,7 @@ export const ContactSection: React.FC = () => {
                   }
                   className="inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-lg bg-surface text-primary hover:text-signal border-[1.5px] border-primary hover:border-signal shadow-hard-xs btn-lift text-sm font-semibold cursor-pointer transition self-start sm:self-auto shrink-0"
                 >
-                  {copied ? (
+                  {copied === "email" ? (
                     <>
                       <Check className="w-3.5 h-3.5" />
                       <span>{t("คัดลอกแล้ว", "Copied")}</span>
@@ -265,7 +267,6 @@ export const ContactSection: React.FC = () => {
               href={personal.github}
               target="_blank"
               rel="noopener noreferrer"
-              data-cursor-text="VISIT"
               className={CONTACT_TILE}
             >
               <span className={TILE_LABEL}>
@@ -279,10 +280,9 @@ export const ContactSection: React.FC = () => {
             </a>
 
             <a
-              href={personal.resumeUrl}
+              href={personal.resumeUrl[lang]}
               target="_blank"
               rel="noopener noreferrer"
-              data-cursor-text="RESUME"
               className={`${CONTACT_TILE} sm:col-span-2`}
             >
               <span className={TILE_LABEL}>
@@ -343,16 +343,25 @@ export const ContactSection: React.FC = () => {
                   </span>
                   <span className="text-sm text-zinc-300 leading-relaxed">
                     {lang === "th"
-                      ? "หากแอปอีเมลเปิดขึ้น กรุณากดส่งจากแอปนั้น หากไม่เปิด ให้คัดลอกที่อยู่อีเมลไปเขียนข้อความเอง"
-                      : "If your email app opened, send the draft there. If it did not, copy my email address and write the message yourself."}
+                      ? "หากแอปอีเมลเปิดขึ้น กรุณากดส่งจากแอปนั้น หากไม่เปิด ให้คัดลอกข้อความและที่อยู่อีเมลไปส่งเอง"
+                      : "If your email app opened, send the draft there. If it did not, copy your message and my email address and send it yourself."}
                   </span>
                   <div className="flex flex-wrap items-center gap-3 pt-1">
                     <button
                       type="button"
-                      onClick={copyEmail}
+                      onClick={() => copy("message")}
                       className="btn-editorial btn-editorial-tonal btn-sm cursor-pointer"
                     >
-                      {copied
+                      {copied === "message"
+                        ? t("คัดลอกแล้ว", "Copied")
+                        : t("คัดลอกข้อความ", "Copy message")}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => copy("email")}
+                      className="btn-editorial btn-editorial-tonal btn-sm cursor-pointer"
+                    >
+                      {copied === "email"
                         ? t("คัดลอกแล้ว", "Copied")
                         : t("คัดลอกอีเมล", "Copy email address")}
                     </button>
@@ -467,7 +476,6 @@ export const ContactSection: React.FC = () => {
 
                   <button
                     type="submit"
-                    data-cursor-text="DISPATCH"
                     className="btn-editorial btn-editorial-primary w-full min-h-11 px-12 cursor-pointer shrink-0"
                   >
                     <span>

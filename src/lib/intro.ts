@@ -1,3 +1,5 @@
+import { CASE_PARAM } from "./caseParam";
+
 export const PRELOADER_SEEN_KEY = "portfolio_preloader_seen";
 
 export const willPlayPreloader = (): boolean => {
@@ -11,5 +13,6 @@ export const willPlayPreloader = (): boolean => {
   const connection = (navigator as { connection?: { saveData?: boolean } })
     .connection;
   if (connection?.saveData) return false;
-  return window.location.hash.length <= 1;
+  const { hash, search } = window.location;
+  return hash.length <= 1 && !new URLSearchParams(search).has(CASE_PARAM);
 };

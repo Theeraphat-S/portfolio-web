@@ -69,7 +69,6 @@ export const Footer: React.FC = () => {
             href={portfolioData.personal.github}
             target="_blank"
             rel="noopener noreferrer"
-            data-cursor-text="GITHUB"
             className="chip btn-lift justify-center size-11 text-zinc-400 hover:text-signal hover:border-signal transition"
             aria-label={t(footerLabels.github.th, footerLabels.github.en)}
           >
@@ -78,7 +77,6 @@ export const Footer: React.FC = () => {
 
           <a
             href={`mailto:${portfolioData.personal.email}`}
-            data-cursor-text="EMAIL"
             className="chip btn-lift justify-center size-11 text-zinc-400 hover:text-signal hover:border-signal transition"
             aria-label={t(footerLabels.email.th, footerLabels.email.en)}
           >
@@ -88,7 +86,6 @@ export const Footer: React.FC = () => {
           <button
             type="button"
             onClick={scrollToTop}
-            data-cursor-text="TOP"
             className="inline-flex items-center gap-1.5 px-4 min-h-11 text-xs font-mono font-medium text-zinc-400 hover:text-signal chip btn-lift hover:border-signal transition cursor-pointer group"
             aria-label={t(footerLabels.backToTop.th, footerLabels.backToTop.en)}
           >

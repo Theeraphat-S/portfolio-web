@@ -1,4 +1,4 @@
-import { ProjectItem } from "../types";
+import { MoreProject, ProjectItem } from "../types";
 
 const NCDS_OFFLINE_REPO =
   "https://github.com/Theeraphat-S/ncd-screening-mobile";
@@ -10,7 +10,6 @@ export const projectsData: ProjectItem[] = [
     titleEn: "NCDs Risk Screening Mobile Application",
     subtitleTh: "โปรเจกต์จบปีสุดท้าย มหาวิทยาลัยแม่โจ้",
     subtitleEn: "Final-year capstone project at Maejo University",
-    category: "mobile",
     year: "2568",
     yearTh: "2568",
     yearEn: "2025",
@@ -19,7 +18,6 @@ export const projectsData: ProjectItem[] = [
     origin: "capstone",
     proofTh: "ลดเวลาคัดกรองจาก 10–15 เหลือ 3–5 นาที ทดสอบภาคสนามกับ อสม.",
     proofEn: "Screening cut from 10–15 to 3–5 min, field-tested with VHVs",
-    color: "#5a86ff",
     descriptionTh:
       "แอปพลิเคชันมือถือสำหรับตรวจคัดกรองและประเมินความเสี่ยงโรคไม่ติดต่อเรื้อรัง (NCDs) ได้แก่ โรคเบาหวาน, ความดันโลหิตสูง, โรคหัวใจ และโรคอ้วน ออกแบบ UI/UX ให้ใช้งานง่ายและตอบโจทย์ทั้งบุคลากรทางการแพทย์ เจ้าหน้าที่ อสม. และประชาชนทั่วไป",
     descriptionEn:
@@ -157,6 +155,27 @@ export const projectsData: ProjectItem[] = [
         noteEn:
           "Keeps every record in SQLite on the device, so it works without a connection. It runs on demo data for now, with no server or sync yet, while I prepare a pilot.",
         repoUrl: NCDS_OFFLINE_REPO,
+        screens: [
+          {
+            src: "/ncds/form.jpg",
+            altTh:
+              "แบบฟอร์มคัดกรองที่ อสม. กรอกน้ำหนัก ความดัน และน้ำตาลในเลือด",
+            altEn:
+              "Screening form where a volunteer enters weight, blood pressure and blood sugar",
+          },
+          {
+            src: "/ncds/result.jpg",
+            altTh: "ผลประเมินความเสี่ยง 4 โรค พร้อมคะแนนและระดับความเสี่ยง",
+            altEn:
+              "Risk result for four diseases, each with a score and a level",
+          },
+          {
+            src: "/ncds/dashboard.jpg",
+            altTh: "หน้าภาพรวมของพยาบาล แสดงจำนวนผู้ป่วยและรายการที่รอตรวจ",
+            altEn:
+              "Nurse overview with patient counts and records waiting for review",
+          },
+        ],
       },
     ],
     githubUrl: NCDS_OFFLINE_REPO,
@@ -172,8 +191,7 @@ export const projectsData: ProjectItem[] = [
     titleEn: "Pinto Application — WebView & Gamified Chat Streaks",
     subtitleTh:
       "ฝึกงาน ณ บริษัท ฝากด้วย โลจิสติกส์ แอนด์ ดิจิทัล แพลตฟอร์ม จำกัด",
-    subtitleEn: "Internship at Fakduay Logistics & Digital Platform",
-    category: "mobile",
+    subtitleEn: "Internship at Fakduai Logistics and Digital Platform",
     year: "2569",
     yearTh: "2569",
     yearEn: "2026",
@@ -182,7 +200,6 @@ export const projectsData: ProjectItem[] = [
     origin: "internship",
     proofTh: "ส่งมอบเมนู WebView และ Chat Streaks ขึ้นแอปที่ใช้งานจริง",
     proofEn: "WebView menus and Chat Streaks shipped to the production app",
-    color: "#5a86ff",
     descriptionTh:
       "ร่วมพัฒนาและอัปเดตฟีเจอร์บนแอปพลิเคชัน Pinto ที่ใช้งานจริง ดูแล State Management เพื่อรองรับการแสดงผลเมนู WebView และพัฒนาระบบสะสมแต้มแชท (Chat Streaks) พร้อมเชื่อมต่อ Profile API",
     descriptionEn:
@@ -280,6 +297,16 @@ export const projectsData: ProjectItem[] = [
         mine: false,
       },
     ],
+    storeLinks: [
+      {
+        store: "App Store",
+        url: "https://apps.apple.com/th/app/pinto-social-media/id6754710078",
+      },
+      {
+        store: "Google Play",
+        url: "https://play.google.com/store/apps/details?id=com.pintoapp.superapp",
+      },
+    ],
     githubUrl: "https://github.com/Theeraphat-S",
     repositoryType: "commercial",
     repositoryNoticeTh:
@@ -292,8 +319,7 @@ export const projectsData: ProjectItem[] = [
     titleEn: "Point of Sale (POS) & Store Management System",
     subtitleTh:
       "ฝึกงาน ณ บริษัท ฝากด้วย โลจิสติกส์ แอนด์ ดิจิทัล แพลตฟอร์ม จำกัด",
-    subtitleEn: "Internship at Fakduay Logistics & Digital Platform",
-    category: "system",
+    subtitleEn: "Internship at Fakduai Logistics and Digital Platform",
     year: "2569",
     yearTh: "2569",
     yearEn: "2026",
@@ -302,7 +328,6 @@ export const projectsData: ProjectItem[] = [
     origin: "internship",
     proofTh: "คิดเงินต่อได้แม้เน็ตหลุด และไม่คิดเงินซ้ำเมื่อส่งคำขอซ้ำ",
     proofEn: "Checkout keeps working offline, with no double charges on retry",
-    color: "#5a86ff",
     descriptionTh:
       "พัฒนาฟีเจอร์ชำระเงินของโมดูลระบบ ณ จุดขาย (POS) และเชื่อมต่อกับ REST API เพื่อให้รายการขายตรงกับระบบหลังบ้าน",
     descriptionEn:
@@ -364,9 +389,9 @@ export const projectsData: ProjectItem[] = [
       {
         labelTh: "พัฒนาที่",
         labelEn: "Built at",
-        value: "Fakduay internship",
+        value: "Fakduai internship",
         valueTh: "ฝึกงานที่ฝากด้วย",
-        valueEn: "Fakduay internship",
+        valueEn: "Fakduai internship",
       },
     ],
     architectureTh:
@@ -414,5 +439,22 @@ export const projectsData: ProjectItem[] = [
     repositoryType: "commercial",
     repositoryNoticeTh: "งานช่วงฝึกงาน ซอร์สโค้ดของบริษัท (Private)",
     repositoryNoticeEn: "Internship work, company private codebase",
+  },
+];
+
+export const moreProjectsData: MoreProject[] = [
+  {
+    name: "WorkXP",
+    descTh: "เปลี่ยนงานและนิสัยประจำวันให้เป็นการสู้บอสแบบเกม RPG 16 บิต",
+    descEn: "Turns daily tasks and habits into 16-bit RPG boss battles.",
+    tech: "Flutter, BLoC, Drift SQLite",
+    url: "https://github.com/Theeraphat-S/workxp-mobile",
+  },
+  {
+    name: "LevelUp Money Life",
+    descTh: "แอปบันทึกรายรับรายจ่ายและงบประมาณ ที่มีเลเวลและเควสต์รายวัน",
+    descEn: "Expense and budget tracker with levels and daily quests.",
+    tech: "Flutter, BLoC, Drift SQLite",
+    url: "https://github.com/Theeraphat-S/levelup-money-life-mobile",
   },
 ];

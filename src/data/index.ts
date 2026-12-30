@@ -1,13 +1,11 @@
 import { PortfolioData } from "../types";
 import { personalData } from "./personal";
-import { statsData } from "./stats";
-import { projectsData } from "./projects";
+import { moreProjectsData, projectsData } from "./projects";
 import { skillCategoriesData } from "./skills";
 import { experiencesData } from "./experiences";
 
 export const portfolioData: PortfolioData = {
   personal: personalData,
-  stats: statsData,
   projects: projectsData,
   skillCategories: skillCategoriesData,
   experiences: experiencesData,
@@ -15,8 +13,8 @@ export const portfolioData: PortfolioData = {
 
 export {
   personalData,
-  statsData,
   projectsData,
+  moreProjectsData,
   skillCategoriesData,
   experiencesData,
 };

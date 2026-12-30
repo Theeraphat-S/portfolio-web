@@ -7,14 +7,15 @@ export const personalData: PersonalInfo = {
   titleTh: "Junior Mobile Developer",
   titleEn: "Junior Mobile Developer",
   specialty: "Flutter & Dart",
+  mainStack: "Flutter, Dart & BLoC",
   taglineTh:
-    "บัณฑิตจบใหม่ สาขาเทคโนโลยีสารสนเทศ มหาวิทยาลัยแม่โจ้ นักพัฒนาโมบายระดับ Junior ที่ใช้ Flutter & Dart เป็นหลัก พัฒนาแอปคัดกรองโรค NCDs เป็นโปรเจกต์จบ และได้ร่วมพัฒนาฟีเจอร์บนแอป Pinto และระบบ POS ระหว่างฝึกงาน",
+    "บัณฑิต IT มหาวิทยาลัยแม่โจ้ นักพัฒนาโมบายระดับ Junior ที่ใช้ Flutter, Dart & BLoC เป็นหลัก พัฒนาแอปคัดกรองโรค NCDs เป็นโปรเจกต์จบ และได้ร่วมพัฒนาฟีเจอร์บนแอป Pinto และระบบ POS ระหว่างฝึกงาน",
   taglineEn:
-    "Recent IT graduate from Maejo University and junior mobile developer working mainly with Flutter & Dart. Built an NCDs health-screening app as a capstone project and contributed features to the Pinto app and a POS system during an internship.",
+    "Maejo University IT graduate and junior mobile developer working with Flutter, Dart & BLoC. I built an NCDs risk-screening app for my capstone and shipped features to the Pinto app and a retail POS system during my internship.",
   email: "theeraphat.sm@gmail.com",
   phone: "064-770-0893",
   github: "https://github.com/Theeraphat-S",
-  resumeUrl: "/resume.pdf",
+  resumeUrl: { th: "/resume.pdf", en: "/resume-en.pdf" },
   resumeLabel: { th: "เรซูเม่", en: "Resume" },
   resumeLinkLabel: { th: "เปิด CV (PDF)", en: "Open CV (PDF)" },
   githubUsername: "Theeraphat-S",

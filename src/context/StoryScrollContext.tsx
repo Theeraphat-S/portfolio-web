@@ -6,6 +6,17 @@ import { CHAPTER_OFFSET, scrollToElement } from "../lib/lenis";
 
 const READING_LINE = 0.4;
 
+const hashTarget = (): HTMLElement | null => {
+  try {
+    return document.getElementById(
+      decodeURIComponent(window.location.hash.slice(1)),
+    );
+  } catch {
+    // A link cut off in the middle of a %-code cannot be decoded.
+    return null;
+  }
+};
+
 export const StoryScrollProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
@@ -57,9 +68,7 @@ export const StoryScrollProvider: React.FC<{ children: React.ReactNode }> = ({
   }, [update]);
 
   useEffect(() => {
-    const target = document.getElementById(
-      decodeURIComponent(window.location.hash.slice(1)),
-    );
+    const target = hashTarget();
     if (!target) {
       hashReadyRef.current = true;
       return;

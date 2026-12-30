@@ -7,7 +7,7 @@ Personal showcase and professional identity platform for Theeraphat Srimontha (O
 ### Visual & Architecture Concepts
 
 **Story Progress Tracker**:
-A fixed vertical avionics chapter tracker (`StoryProgress.tsx`) located on the left flank on 2XL+ screens and as a bottom-right floating capsule on mobile/tablet devices, mapping out the 6 continuous story chapters (`INTRO`, `APPROACH`, `SELECTED WORK`, `CAPABILITIES`, `EXPERIENCE`, `CONTACT`). The rail fills one segment per chapter and the capsule shows the current chapter's progress; whole-page progress belongs to the top bar.
+A fixed vertical avionics chapter tracker (`StoryProgress.tsx`) located on the left flank from 1440px, with every chapter named, and as a bottom-right menu button on narrower screens (always visible from `lg`), mapping out the 6 continuous story chapters (`INTRO`, `APPROACH`, `SELECTED WORK`, `CAPABILITIES`, `EXPERIENCE`, `CONTACT`). The rail fills one segment per chapter and the capsule shows the current chapter's progress; whole-page progress belongs to the top bar.
 _Avoid_: Generic fixed navbar dock that occupies persistent vertical reading space, unanchored floating menus, a second whole-page progress bar.
 
 **Story Position**:
@@ -65,21 +65,9 @@ _Avoid_: Plain text download link.
 A physics-driven animation framework utilizing Motion spring physics, 3D card tilt gestures, and hardware-accelerated transforms, balancing visceral tactile feedback with high-performance 60–120 FPS responsiveness.
 _Avoid_: Jarring linear ease, heavy 3D canvas libraries, distracting continuous wiggle loops.
 
-**Kinetic Telemetry Counters**:
-Numerical readouts that animate smoothly from zero to target values upon entering the viewport with simulated real-time telemetry jitter, reinforcing the engineering persona.
-_Avoid_: Static frozen metric numbers, abrupt value swaps.
-
 **Mobile Gesture Simulation**:
 Micro-interaction behaviors within the Interactive Showcase Frame that mimic native mobile OS experiences (spring-tab transitions, simulated haptics/burst on streak click, dynamic island active pulse).
 _Avoid_: Plain web tab switching without transitional motion.
-
-**Fluid Ambient Mesh & Specular Border Beams**:
-Multi-layered breathing gradient lighting and dynamic conic border rays, producing organic cyan-to-electric-blue atmospheric illumination and specular card edge glints on hover while preserving 60–120 FPS hardware acceleration.
-_Avoid_: Flat borders, heavy WebGL canvas instances that cause mobile frame drops.
-
-**Kinetic UI Suite**:
-A triad of micro-interaction components comprising metallic shimmer gradient sweeps on key editorial headings (`ShinyText`), flip-rotating engineering role pills (`RotatingRoleBadge`), and luminous interactive action cards (`SpotlightCard`).
-_Avoid_: Static monotone text, generic flat button hover states.
 
 **Telemetry Deck**:
 A persistent or section-level engineering metrics display reflecting live local time (Chiang Mai, Thailand), system pulse, tech stack ribbons, and availability status.
@@ -97,13 +85,13 @@ _Avoid_: Monochromatic green defaults, generic purple gradients.
 
 ### Retired / Legacy Concepts
 
-The following concepts and components from earlier iterations are formally deprecated in the active architecture:
+These concepts from earlier iterations were retired, and their code was deleted. Git history keeps it:
 
-- **[Legacy] Floating Navigation Dock (`Navbar.tsx`)**:
+- **[Legacy] Floating Navigation Dock**:
   Retired in favor of the **Story Progress Tracker** (`StoryProgress.tsx`) and the integrated Hero eyebrow control deck, providing an unobstructed scroll-led reading flow.
-- **[Legacy] The Lens Stage (`LensStage.tsx` / `MobileMockup.tsx`)**:
+- **[Legacy] The Lens Stage**:
   Retired in favor of the **Sticky Scrollytelling Runway** and **DevTools Drawer**, replacing circular cursor spotlight masks with direct, continuous scrollytelling and developer drawer inspection.
 - **[Legacy] Project Origin Filter (`Projects.tsx`)**:
   Retired in favor of the project jump nav (`#case-<id>` links), because filtering changed the page length under the pinned runways (ADR 0006).
-- **[Legacy] ProjectCard Grid (`ProjectCard.tsx`)**:
+- **[Legacy] ProjectCard Grid**:
   Retired in favor of full-width **Editorial Case Studies** (`EditorialCaseStudy.tsx`) supporting multi-beat runways.

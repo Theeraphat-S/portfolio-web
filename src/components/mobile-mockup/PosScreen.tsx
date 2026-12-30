@@ -18,19 +18,12 @@ import { createStreamEvent } from "../../lib/streamUtils";
 import { SAFE_BOTTOM, SAFE_TOP } from "./DeviceFrame";
 import { AppSnackbar } from "./AppSnackbar";
 import { posDemo } from "../../data/deviceDemos";
-import { PosDemoItem } from "../../types/portfolio";
+import { PosDemoItem, QueuedOrder } from "../../types/portfolio";
 
 interface PosScreenProps {
-  direction?: number;
   onDispatchEvent?: (event: BLoCStreamEvent) => void;
   activeBeat?: number;
   onOnlineChange?: (online: boolean) => void;
-}
-
-interface QueuedOrder {
-  id: string;
-  total: number;
-  itemCount: number;
 }
 
 const POS_GREEN = "#006c4c";
@@ -43,8 +36,8 @@ export const PosScreen: React.FC<PosScreenProps> = ({
   const { t } = useLanguage();
   const [isCompleted, setIsCompleted] = useState(false);
   const [isOnline, setIsOnline] = useState(true);
-  const [pendingSyncCount, setPendingSyncCount] = useState(0);
   const [queuedOrders, setQueuedOrders] = useState<QueuedOrder[]>([]);
+  const pendingSyncCount = queuedOrders.length;
   const [justSynced, setJustSynced] = useState(0);
   const [dismissedSnackbar, setDismissedSnackbar] = useState<string | null>(
     null,
@@ -57,16 +50,16 @@ export const PosScreen: React.FC<PosScreenProps> = ({
       setIsOnline(true);
       setIsCompleted(false);
       setJustSynced(0);
+      setQueuedOrders([]);
     } else if (activeBeat === 1) {
       setIsOnline(false);
       setIsCompleted(false);
       setJustSynced(0);
-      setPendingSyncCount((prev) => (prev === 0 ? 1 : prev));
+      setQueuedOrders((prev) => (prev.length ? prev : [posDemo.queuedOrder]));
     } else if (activeBeat === 2) {
       setIsCompleted(false);
       setIsOnline(true);
       setJustSynced(Math.max(pendingSyncCount, 1));
-      setPendingSyncCount(0);
       setQueuedOrders([]);
     }
   }
@@ -108,7 +101,6 @@ export const PosScreen: React.FC<PosScreenProps> = ({
           itemsCount: updated.reduce((acc, i) => acc + i.qty, 0),
           totalAmount: newTotal,
         },
-        latencyMs: 0.5,
       }),
     );
   };
@@ -136,7 +128,6 @@ export const PosScreen: React.FC<PosScreenProps> = ({
           sku: scanned.sku,
           price: scanned.price,
         },
-        latencyMs: 0.3,
       }),
     );
   };
@@ -144,8 +135,6 @@ export const PosScreen: React.FC<PosScreenProps> = ({
   const handleFlushQueue = () => {
     setIsOnline(true);
     const count = pendingSyncCount;
-    const ordersToSync = [...queuedOrders];
-    setPendingSyncCount(0);
     setQueuedOrders([]);
     setJustSynced(count);
     setDismissedSnackbar(null);
@@ -161,10 +150,9 @@ export const PosScreen: React.FC<PosScreenProps> = ({
         details: `Replayed ${count} queued transactions; the server drops duplicate UUIDs.`,
         payload: {
           flushedCount: count,
-          syncedOrders: ordersToSync,
+          syncedOrders: queuedOrders,
           strategy: "IDEMPOTENT_REPLAY",
         },
-        latencyMs: 12.4,
       }),
     );
   };
@@ -191,7 +179,6 @@ export const PosScreen: React.FC<PosScreenProps> = ({
           isOnline: nextState,
           storage: "sqlite_queue",
         },
-        latencyMs: 0.6,
       }),
     );
 
@@ -213,7 +200,6 @@ export const PosScreen: React.FC<PosScreenProps> = ({
         { id: txId, total: totalAmount, itemCount: itemTotal },
       ];
       setQueuedOrders(nextQueue);
-      setPendingSyncCount((prev) => prev + 1);
     }
 
     onDispatchEvent?.(
@@ -228,16 +214,13 @@ export const PosScreen: React.FC<PosScreenProps> = ({
           : "OfflineEnqueuedState",
         details: isOnline
           ? `Idempotency UUID: ${txId} ➔ 200 OK via REST API (฿${totalAmount})`
-          : `No connection. Enqueued in SQLite queue (Pending Sync: ${
-              pendingSyncCount + 1
-            })`,
+          : `No connection. Enqueued in SQLite queue (Pending Sync: ${nextQueue.length})`,
         payload: {
           idempotencyKey: txId,
           total: totalAmount,
           itemCount: itemTotal,
           queuedOrders: isOnline ? undefined : nextQueue,
         },
-        latencyMs: isOnline ? 1.8 : 0.4,
       }),
     );
   };
@@ -377,12 +360,12 @@ export const PosScreen: React.FC<PosScreenProps> = ({
                 <span className="text-[13px] font-semibold tabular-nums">
                   ฿{item.price * item.qty}
                 </span>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => updateItemQty(item.id, -1)}
                     aria-label={`Decrease quantity of ${item.name}`}
-                    className="grid h-6 w-6 cursor-pointer place-items-center rounded-full border border-pos-outline text-pos-icon"
+                    className="relative grid h-6 w-6 cursor-pointer place-items-center rounded-full border border-pos-outline text-pos-icon before:absolute before:-inset-1"
                   >
                     <Minus className="h-3 w-3" aria-hidden="true" />
                   </button>
@@ -390,7 +373,7 @@ export const PosScreen: React.FC<PosScreenProps> = ({
                     type="button"
                     onClick={() => updateItemQty(item.id, 1)}
                     aria-label={`Increase quantity of ${item.name}`}
-                    className="grid h-6 w-6 cursor-pointer place-items-center rounded-full border border-pos-outline text-pos-icon"
+                    className="relative grid h-6 w-6 cursor-pointer place-items-center rounded-full border border-pos-outline text-pos-icon before:absolute before:-inset-1"
                   >
                     <Plus className="h-3 w-3" aria-hidden="true" />
                   </button>
@@ -429,7 +412,7 @@ export const PosScreen: React.FC<PosScreenProps> = ({
           type="button"
           whileTap={{ scale: 0.98 }}
           onClick={handleCommitCheckout}
-          disabled={cartItems.length === 0}
+          disabled={cartItems.length === 0 || isCompleted}
           className="flex h-12 w-full cursor-pointer items-center justify-between rounded-full px-5 text-white transition-opacity disabled:cursor-default disabled:opacity-40"
           style={{ backgroundColor: POS_GREEN }}
         >

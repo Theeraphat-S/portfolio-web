@@ -21,8 +21,8 @@ The product is the professional portfolio and interactive engineering showcase f
 Unlike generic entry-level portfolios filled with static screenshots or tutorial clones, this platform demonstrates production-proven Flutter engineering through a **scroll-led interactive case study story**:
 
 - **NCDs Risk Screening App**: Client-side BLoC risk scoring (no network round-trip) with records submitted to MySQL via REST API, for medical screening (reducing screening time by >60% and removing hand-added scores) through deterministic BLoC calculation.
-- **Pinto Logistics App** (Fakduay internship): Hybrid WebView menus in a Flutter shell, gamified Chat Streaks, and Profile API sync.
-- **Retail POS Module** (Fakduay internship): Checkout that keeps working offline via a local SQLite queue, replayed with idempotent retries on reconnect.
+- **Pinto Logistics App** (Fakduai internship): Hybrid WebView menus in a Flutter shell, gamified Chat Streaks, and Profile API sync.
+- **Retail POS Module** (Fakduai internship): Checkout that keeps working offline via a local SQLite queue, replayed with idempotent retries on reconnect.
 
 It highlights architectural reasoning (BLoC state machines, clean architecture, real usability field testing) backed by academic mentorship (TA for 4 semesters) and community tech leadership.
 
@@ -36,8 +36,8 @@ It highlights architectural reasoning (BLoC state machines, clean architecture, 
 
 - **Dual Language**: Seamless Thai and English localization covering all personal facts, metrics, project case studies, and career history with zero layout shift.
 - **3-Beat Sticky Scrollytelling Runway**: Pinned interactive mobile simulator synchronized with sticky architectural beat cards as the recruiter scrolls, exposing concrete engineering decisions step-by-step.
-- **In-Browser BLoC DevTools & Telemetry Dock**: Integrated developer drawer streaming live BLoC state events, widget hierarchy trees, and FPS telemetry in response to user gestures.
-- **Avionics Story Progress**: Vertical chapter progress tracker on 2XL+ viewports and responsive pill capsule on mobile/tablet providing continuous reading orientation.
+- **In-Browser BLoC DevTools & Telemetry Dock**: Integrated developer drawer showing simulated BLoC state events and labelled Dart samples in response to user gestures.
+- **Avionics Story Progress**: Named chapter rail from 1440px and a menu button on narrower screens, providing continuous reading orientation.
 - **Technical Constraints**: 60–120 FPS fluid momentum scrolling (Lenis), lightweight bundle size, responsive across all viewports, and strict adherence to `prefers-reduced-motion`.
 
 ## Brand Commitments
@@ -45,7 +45,7 @@ It highlights architectural reasoning (BLoC state machines, clean architecture, 
 - **Subject**: Theeraphat Srimontha (Nickname: Oven).
 - **Target Role**: Junior Mobile Developer (Flutter & Dart). Copy speaks as an early-career developer: what was built or contributed, never "expert", "architected", or "enterprise-grade".
 - **Tone & Voice**: Authoritative, precise, engineering-driven, humble yet confident; speaks in terms of architectural decisions, trade-offs, and quantified user outcomes rather than buzzwords.
-- **Factual Honesty**: Transparent representation of degree completion (2022–2026, Maejo University), internship role at Fakduay Logistics, and verified academic references.
+- **Factual Honesty**: Transparent representation of degree completion (2022–2026, Maejo University), internship role at Fakduai Logistics, and verified academic references.
 
 ## Evidence on Hand (The 3-Beat Architectural Model)
 
@@ -59,14 +59,14 @@ Every flagship project is structured around 3 canonical architectural beats that
 - **Verified Outcome**: Screening time reduced from 10–15 min down to 3–5 min per patient; risk scores calculated automatically on the device; 4 disease groups supported.
 - **Two versions**: Everything above describes the field-tested 2025 version, whose code is private. The 2026 offline version ([`ncd-screening-mobile`](https://github.com/Theeraphat-S/ncd-screening-mobile), public) keeps records in on-device SQLite, with no server or sync and demo data only. Never credit the field test or the 3–5 min figure to the offline version.
 
-### 2. Pinto Logistics Commercial App (Internship at Fakduay Logistics, 2026)
+### 2. Pinto Logistics Commercial App (Internship at Fakduai Logistics, 2026)
 
 - **Beat 1 — Presentation & Intake**: Existing web menus embedded in a WebView inside the Flutter app, with state management keeping the native cart in step.
 - **Beat 2 — Deterministic Engine**: Chat Streaks logic counting consecutive chat days and unlocking rewards on check-in.
 - **Beat 3 — Persistence & Infrastructure**: Streak points written through the Profile API; a state bridge passes user data between Flutter and the WebView.
 - **Outcome**: Features shipped to the production Pinto app. Courier GPS / WebSocket tracking was not part of this work and must not be claimed.
 
-### 3. Retail POS Module (Internship at Fakduay Logistics, 2026)
+### 3. Retail POS Module (Internship at Fakduai Logistics, 2026)
 
 - **Beat 1 — Presentation & Intake**: Reactive cart state recalculating totals, tax and item counts without waiting on the server.
 - **Beat 2 — Deterministic Engine**: When the network drops, transactions are written to a local SQLite queue so checkout continues.
@@ -75,7 +75,7 @@ Every flagship project is structured around 3 canonical architectural beats that
 
 ### Work & Leadership History
 
-- **Mobile Developer Intern** at Fakduay Logistics & Digital Platform Co., Ltd.
+- **Mobile Developer Intern** at Fakduai Logistics and Digital Platform Co., Ltd.
 - **Undergraduate Teaching Assistant (TA)** for 4 semesters, 2023–2025 (Client-side Web, Database Systems, Logic & Programming).
 - **Keynote Instructor** for "Smart AI for Education & Ethical Programming" workshop at Jakkhumkhanathorn School.
 - **Verified Academic Reference**: Dr. Jakkrit Techo (`src/data/personal.ts`).

@@ -1,4 +1,4 @@
-import { StoryBeat } from "../types/portfolio";
+import type { StoryBeat } from "../types/portfolio";
 
 export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
   "ncds-screening": [
@@ -8,8 +8,6 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
       badgeEn: "01 Form & BLoC intake",
       titleTh: "การรับข้อมูล Vitals & การตรวจสอบฝั่ง Client",
       titleEn: "Client-side vitals intake & validation",
-      subtitleTh: "ตรวจค่าบนเครื่อง ไม่ต้องรอเครือข่าย",
-      subtitleEn: "Validated on the device, no network wait",
       descriptionTh:
         "Presentation Layer ที่ใช้ BLoC รับค่า Vitals (ระดับน้ำตาล, ความดัน) และตรวจความถูกต้องตามเกณฑ์ทันทีที่กรอก โดยไม่ต้องเรียกเครือข่าย",
       descriptionEn:
@@ -24,7 +22,6 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
         diastolic: 80,
         evaluated: false,
       },
-      highlightSpecs: ["Flutter 3.x", "BLoC Pattern", "Form Validation"],
     },
     {
       id: "scoring-algorithm",
@@ -32,8 +29,6 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
       badgeEn: "02 Risk algorithm",
       titleTh: "คำนวณความเสี่ยงโรคเรื้อรังอัตโนมัติ",
       titleEn: "Automatic risk scoring",
-      subtitleTh: "ใส่ค่าเดิม ได้คะแนนเดิมทุกครั้ง",
-      subtitleEn: "Same inputs, same score, every time",
       descriptionTh:
         "Business Logic ประเมินความเสี่ยงโรคเบาหวาน ความดันโลหิต หัวใจ และโรคอ้วน แยก Tier (Low, Moderate, High) ทันทีบนอุปกรณ์ ไม่มีขั้นตอนที่คนต้องคิดคะแนนเอง",
       descriptionEn:
@@ -49,11 +44,6 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
         tier: "MODERATE",
         evaluatedOn: "client",
       },
-      highlightSpecs: [
-        "Risk Scoring Engine",
-        "Clean Architecture",
-        "Domain Logic",
-      ],
     },
     {
       id: "record-submission",
@@ -61,8 +51,6 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
       badgeEn: "03 Persistence & report",
       titleTh: "บันทึกผลผ่าน REST API & ออกรายงาน",
       titleEn: "REST API record submission & report export",
-      subtitleTh: "ข้อมูลผู้ป่วยรวมศูนย์ใน MySQL",
-      subtitleEn: "Patient records kept centrally in MySQL",
       descriptionTh:
         "เมื่อประเมินเสร็จ ผลคัดกรองที่ผ่านการตรวจสอบแล้วจะถูกส่งผ่าน REST API ไปเก็บในฐานข้อมูล MySQL ส่วนกลาง พร้อมออกรายงานผลการตรวจ PDF ให้ผู้รับการคัดกรองได้ทันที",
       descriptionEn:
@@ -78,7 +66,6 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
         saved: true,
         pdfReady: true,
       },
-      highlightSpecs: ["REST API", "MySQL", "PDF Export Engine"],
     },
   ],
   "pinto-app": [
@@ -88,8 +75,6 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
       badgeEn: "01 Hybrid WebView menu",
       titleTh: "เมนู WebView ภายในแอป Flutter",
       titleEn: "Hybrid WebView menu in a native shell",
-      subtitleTh: "อัปเดตเมนูจากฝั่ง Server ได้โดยไม่ต้องออกเวอร์ชันใหม่",
-      subtitleEn: "Server-driven menus without app releases",
       descriptionTh:
         "นำหน้าเมนูร้านค้าแบบเว็บเดิมมาแสดงใน WebView ภายในแอป Flutter และจัดการ State ให้ตะกร้าสินค้าฝั่ง Native ตรงกับเมนูบนเว็บ",
       descriptionEn:
@@ -103,7 +88,6 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
         cartItems: 2,
         cartTotal: 109,
       },
-      highlightSpecs: ["WebView", "State Management", "Native Cart"],
     },
     {
       id: "chat-streaks",
@@ -111,8 +95,6 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
       badgeEn: "02 Gamified retention",
       titleTh: "ระบบสะสมแต้มแชทต่อเนื่อง (Chat Streaks)",
       titleEn: "Gamified Chat Streaks",
-      subtitleTh: "กระตุ้นให้ผู้ใช้กลับมาใช้งานทุกวัน",
-      subtitleEn: "A daily reason to come back",
       descriptionTh:
         "กลไกนับวันแชทต่อเนื่องและให้รางวัลเมื่อเช็คอินครบตามเงื่อนไข เพื่อกระตุ้นการใช้งานรายวัน",
       descriptionEn:
@@ -125,7 +107,6 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
         checkedInToday: false,
         rewardPoints: 50,
       },
-      highlightSpecs: ["Gamification", "BLoC", "Rewards"],
     },
     {
       id: "profile-sync",
@@ -133,8 +114,6 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
       badgeEn: "03 Profile API sync",
       titleTh: "ซิงค์แต้มและสถานะผ่าน Profile API",
       titleEn: "Profile API sync & state bridge",
-      subtitleTh: "ยอดเดียวกันทั้งหน้า Native และ WebView",
-      subtitleEn: "One balance across native and web screens",
       descriptionTh:
         "บันทึกแต้มจาก Chat Streaks ผ่าน Profile API และใช้ State Bridge ส่งข้อมูลผู้ใช้ระหว่าง Flutter กับ WebView ให้ทุกหน้าจอแสดงข้อมูลเดียวกัน",
       descriptionEn:
@@ -148,7 +127,6 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
         streakDays: 8,
         pointsToNextTier: 500,
       },
-      highlightSpecs: ["Profile API", "REST", "State Bridge"],
     },
   ],
   "pos-system": [
@@ -158,8 +136,6 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
       badgeEn: "01 Reactive cart",
       titleTh: "ตะกร้าสินค้าแบบ Reactive",
       titleEn: "Reactive cart state",
-      subtitleTh: "ยอดรวมอัปเดตทันทีทุกครั้งที่สแกน",
-      subtitleEn: "Totals update on every scan",
       descriptionTh:
         "State ของตะกร้าสินค้าคำนวณยอดรวม ภาษี และจำนวนชิ้นใหม่ทันทีที่เพิ่มหรือลดสินค้า โดยไม่ต้องรอ Server",
       descriptionEn:
@@ -175,7 +151,6 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
         vatIncluded: 27.48,
         online: true,
       },
-      highlightSpecs: ["Reactive Cart", "Optimistic UI", "BLoC"],
     },
     {
       id: "offline-queue",
@@ -183,8 +158,6 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
       badgeEn: "02 Offline queue",
       titleTh: "ขายต่อได้เมื่อเน็ตหลุด ด้วยคิวใน SQLite",
       titleEn: "Offline checkout with a SQLite queue",
-      subtitleTh: "หน้าเคาน์เตอร์ไม่ต้องหยุดรอเครือข่าย",
-      subtitleEn: "The counter keeps selling when the network drops",
       descriptionTh:
         "เมื่อการเชื่อมต่อขาด ธุรกรรมจะถูกบันทึกลงคิวใน SQLite บนเครื่องก่อน แคชเชียร์จึงคิดเงินต่อได้ตามปกติ",
       descriptionEn:
@@ -197,7 +170,6 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
         queuedOrders: 1,
         storage: "sqlite",
       },
-      highlightSpecs: ["SQLite", "Offline Queue", "Optimistic UI"],
     },
     {
       id: "idempotent-sync",
@@ -205,8 +177,6 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
       badgeEn: "03 Idempotent sync",
       titleTh: "ส่งคิวซ้ำอย่างปลอดภัยด้วย Idempotency Key",
       titleEn: "Idempotent retry on reconnect",
-      subtitleTh: "ไม่มีการคิดเงินซ้ำ แม้ส่งคำขอซ้ำ",
-      subtitleEn: "Retries never double-charge",
       descriptionTh:
         "เมื่อกลับมาออนไลน์ คิวจะถูกส่งขึ้น REST API อีกครั้ง โดยแต่ละธุรกรรมมี Transaction UUID ที่สร้างจากฝั่ง Client ทำให้ Server ตัดรายการซ้ำได้",
       descriptionEn:
@@ -221,7 +191,6 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
         queuedOrders: 0,
         dedupeKey: "clientUuid",
       },
-      highlightSpecs: ["Idempotency UUID", "Retry Queue", "REST API"],
     },
   ],
 };

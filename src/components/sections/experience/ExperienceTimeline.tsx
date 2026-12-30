@@ -100,7 +100,7 @@ export const ExperienceTimeline: React.FC = () => {
           className="absolute left-4 md:left-[24%] top-3 bottom-6 w-px bg-gradient-to-b from-signal/70 to-transparent origin-top pointer-events-none"
         />
 
-        <div className="space-y-10 md:space-y-16">
+        <div className="space-y-10">
           {experiences.map((exp: ExperienceItem, idx: number) => {
             const isActive = idx === 0;
 
@@ -114,7 +114,7 @@ export const ExperienceTimeline: React.FC = () => {
                 whileInView="visible"
                 viewport={IN_VIEW}
                 variants={FADE_UP}
-                className="relative group pb-10 md:pb-16 border-b border-line last:border-b-0 last:pb-0"
+                className="relative group pb-10 border-b border-line last:border-b-0 last:pb-0"
               >
                 <div className="flex flex-col md:flex-row items-start">
                   <div className="md:w-[24%] pl-12 md:pl-0 md:pr-8 shrink-0 mb-4 md:mb-0 space-y-1.5">
@@ -187,75 +187,42 @@ export const ExperienceTimeline: React.FC = () => {
                       />
                     </div>
 
-                    <div className="space-y-2.5 pt-1">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-mono text-zinc-400 font-semibold">
-                          <span>
-                            {lang === "th"
-                              ? "ผลงานสำคัญและผลกระทบเชิงวิศวกรรม"
-                              : "Key contributions & impact"}
-                          </span>
-                        </span>
-                        <div className="h-px flex-1 bg-white/[0.06] max-w-[120px]" />
-                      </div>
-
-                      <div className="space-y-2.5 max-w-2xl">
-                        {exp.contributions
-                          ? exp.contributions.map((contrib, cIdx) => (
-                              <div
-                                key={cIdx}
-                                className="grid grid-cols-[auto_1fr] gap-x-3 items-start group/item"
-                              >
-                                <span
-                                  aria-hidden="true"
-                                  className={`mt-2 sm:mt-2.5 h-px w-3 ${
-                                    isActive
-                                      ? "bg-primary"
-                                      : "bg-zinc-500 group-hover:bg-zinc-300"
-                                  } transition-colors`}
-                                />
-                                <div>
-                                  <span className="text-sm font-semibold text-white/95">
-                                    {lang === "th"
-                                      ? contrib.labelTh
-                                      : contrib.labelEn}
-                                  </span>
-                                  <BilingualStack
-                                    className="text-xs sm:text-sm text-zinc-400 leading-relaxed font-normal mt-0.5"
-                                    th={contrib.descTh}
-                                    en={contrib.descEn}
-                                  />
-                                </div>
-                              </div>
-                            ))
-                          : exp.bulletsEn.map((bulletEn, bIdx) => (
-                              <div
-                                key={bIdx}
-                                className="grid grid-cols-[auto_1fr] gap-x-3 items-start"
-                              >
-                                <span
-                                  aria-hidden="true"
-                                  className={`mt-[0.6rem] sm:mt-[0.7rem] h-px w-3 ${
-                                    isActive
-                                      ? "bg-primary"
-                                      : "bg-zinc-500 group-hover:bg-zinc-300"
-                                  } transition-colors`}
-                                />
-                                <BilingualStack
-                                  className="text-xs sm:text-sm text-zinc-400 leading-relaxed font-normal"
-                                  th={exp.bulletsTh[bIdx] ?? bulletEn}
-                                  en={bulletEn}
-                                />
-                              </div>
-                            ))}
-                      </div>
-                    </div>
-
                     <BilingualStack
-                      className="text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed max-w-2xl pt-1"
+                      className="text-sm text-zinc-300 font-normal leading-relaxed max-w-2xl"
                       th={exp.descriptionTh}
                       en={exp.descriptionEn}
                     />
+
+                    {exp.contributions && (
+                      <ul
+                        aria-label={lang === "th" ? "สิ่งที่ทำ" : "What I did"}
+                        className="space-y-2.5 max-w-2xl"
+                      >
+                        {exp.contributions.map((contrib) => (
+                          <li
+                            key={contrib.labelEn}
+                            className="grid grid-cols-[auto_1fr] gap-x-3 items-start"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="mt-2.5 h-px w-3 bg-primary"
+                            />
+                            <div>
+                              <span className="text-sm font-semibold text-white/95">
+                                {lang === "th"
+                                  ? contrib.labelTh
+                                  : contrib.labelEn}
+                              </span>
+                              <BilingualStack
+                                className="text-sm text-zinc-400 leading-relaxed font-normal mt-0.5"
+                                th={contrib.descTh}
+                                en={contrib.descEn}
+                              />
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
 
                     <div className="pt-2 border-t border-white/[0.04]">
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-zinc-400">

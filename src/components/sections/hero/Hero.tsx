@@ -18,6 +18,19 @@ import { telHref } from "../../../lib/utils";
 
 const COMMIT_DELAY = 0.45;
 
+const Intro: React.FC<{ text: string }> = ({ text }) => {
+  const [before, after] = text.split(personalData.mainStack);
+  return (
+    <>
+      {before}
+      <strong className="text-white font-medium underline decoration-primary/40 decoration-1 underline-offset-4">
+        {personalData.mainStack}
+      </strong>
+      {after}
+    </>
+  );
+};
+
 interface HeroProps {
   ready?: boolean;
   skyMoves: boolean;
@@ -157,33 +170,12 @@ export const Hero: React.FC<HeroProps> = ({
             </p>
           </m.div>
 
-          <div className="grid max-w-xl max-lg:order-1">
-            <p
-              lang="th"
-              aria-hidden={lang !== "th"}
-              className={`col-start-1 row-start-1 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed ${lang === "th" ? "" : "invisible"}`}
-            >
-              บัณฑิต IT มหาวิทยาลัยแม่โจ้ นักพัฒนาโมบายระดับ Junior ที่ใช้{" "}
-              <strong className="text-white font-medium underline decoration-primary/40 decoration-1 underline-offset-4">
-                Flutter, Dart & BLoC
-              </strong>{" "}
-              เป็นหลัก พัฒนาแอปคัดกรองโรค NCDs เป็นโปรเจกต์จบ
-              และได้ร่วมพัฒนาฟีเจอร์บนแอป Pinto และระบบ POS ระหว่างฝึกงาน
-            </p>
-            <p
-              lang="en"
-              aria-hidden={lang !== "en"}
-              className={`col-start-1 row-start-1 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed ${lang === "en" ? "" : "invisible"}`}
-            >
-              Maejo University IT graduate and junior mobile developer working
-              with{" "}
-              <strong className="text-white font-medium underline decoration-primary/40 decoration-1 underline-offset-4">
-                Flutter, Dart & BLoC
-              </strong>
-              . I built an NCDs risk-screening app for my capstone and shipped
-              features to the Pinto app and a retail POS system during my
-              internship.
-            </p>
+          <div className="max-w-xl max-lg:order-1">
+            <BilingualStack
+              className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed"
+              th={<Intro text={personalData.taglineTh} />}
+              en={<Intro text={personalData.taglineEn} />}
+            />
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
@@ -193,7 +185,6 @@ export const Hero: React.FC<HeroProps> = ({
                 e.preventDefault();
                 scrollToElement("work", CHAPTER_OFFSET);
               }}
-              data-cursor-text="EXPLORE"
               className="btn-editorial btn-editorial-primary group h-12 pl-3.5 pr-1.5 max-sm:gap-1.5 sm:pl-4 sm:pr-2 sm:w-48 justify-center whitespace-nowrap"
             >
               <span>{t("ดูผลงาน", "Explore work")}</span>
@@ -206,10 +197,9 @@ export const Hero: React.FC<HeroProps> = ({
             </a>
 
             <a
-              href={personalData.resumeUrl}
+              href={personalData.resumeUrl[lang]}
               target="_blank"
               rel="noopener noreferrer"
-              data-cursor-text="RESUME"
               className="btn-editorial btn-editorial-outline group h-12 px-4 sm:pr-2 sm:w-48 justify-center whitespace-nowrap"
             >
               <FileText className="w-4 h-4 text-zinc-400 group-hover:text-signal transition-colors" />
@@ -233,7 +223,6 @@ export const Hero: React.FC<HeroProps> = ({
               href={personalData.github}
               target="_blank"
               rel="noopener noreferrer"
-              data-cursor-text="GITHUB"
               className="group inline-flex h-12 items-center gap-1.5 px-3 text-sm text-zinc-300 hover:text-signal underline underline-offset-4 transition-colors justify-center"
             >
               <Github

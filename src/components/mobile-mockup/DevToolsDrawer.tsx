@@ -2,15 +2,7 @@ import React, { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { m, AnimatePresence } from "motion/react";
 import { EASE_OUT_EXPO } from "../../lib/motion";
-import {
-  X,
-  Copy,
-  Check,
-  Terminal,
-  Code2,
-  Activity,
-  Trash2,
-} from "../icons/Icons";
+import { X, Copy, Check, Terminal, Code2, Trash2 } from "../icons/Icons";
 import { BLoCStreamEvent } from "../../types/stream";
 import {
   DART_SNIPPETS,
@@ -24,7 +16,7 @@ import { useTransientFlag } from "../../hooks/useTransientFlag";
 interface DevToolsDrawerProps {
   isOpen: boolean;
   onClose: () => void;
-  initialTab?: "stream" | "code" | "telemetry";
+  initialTab?: "stream" | "code";
   projectId: string;
   events: BLoCStreamEvent[];
   onClearEvents: () => void;
@@ -39,9 +31,9 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
   onClearEvents,
 }) => {
   const { lang, t } = useLanguage();
-  const [tabOverride, setTabOverride] = useState<
-    "stream" | "code" | "telemetry" | null
-  >(null);
+  const [tabOverride, setTabOverride] = useState<"stream" | "code" | null>(
+    null,
+  );
   const activeTab = tabOverride ?? initialTab;
   const [isCopied, flashCopied] = useTransientFlag(2000);
   const [copyFailed, flashCopyFailed] = useTransientFlag(3000);
@@ -144,19 +136,6 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
                 >
                   <Code2 className="w-3.5 h-3.5 shrink-0" />
                   <span>{t("โค้ด Dart ตัวอย่าง", "Dart sample")}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setTabOverride("telemetry")}
-                  className={`px-3 py-1.5 min-h-11 lg:min-h-0 pointer-coarse:min-h-11 rounded-lg whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer ${
-                    activeTab === "telemetry"
-                      ? "bg-primary/15 text-primary border-[1.5px] border-primary shadow-hard-xs font-semibold"
-                      : "border-[1.5px] border-transparent text-zinc-400 hover:text-zinc-200"
-                  }`}
-                >
-                  <Activity className="w-3.5 h-3.5 shrink-0" />
-                  <span>{t("ประสิทธิภาพระบบ", "Engine Specs")}</span>
                 </button>
               </div>
 
@@ -288,65 +267,6 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
                     <pre>
                       <code>{snippet.code}</code>
                     </pre>
-                  </div>
-                </div>
-              )}
-
-              {activeTab === "telemetry" && (
-                <div className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="p-4 rounded-xl bg-white/[0.02] border border-line space-y-1">
-                      <span className="text-xs text-zinc-400 block">
-                        FRAME BUDGET
-                      </span>
-                      <span className="text-xl font-semibold text-primary block font-mono">
-                        16.6ms / 60 FPS
-                      </span>
-                      <span className="text-xs text-zinc-400 block">
-                        Zero Jank & Isolated Rebuilds
-                      </span>
-                    </div>
-
-                    <div className="p-4 rounded-xl bg-white/[0.02] border border-line space-y-1">
-                      <span className="text-xs text-zinc-400 block">
-                        STATE DISCIPLINE
-                      </span>
-                      <span className="text-xl font-semibold text-primary block font-mono">
-                        BLoC / Equatable
-                      </span>
-                      <span className="text-xs text-zinc-400 block">
-                        Deterministic Event-to-State
-                      </span>
-                    </div>
-
-                    <div className="p-4 rounded-xl bg-white/[0.02] border border-line space-y-1">
-                      <span className="text-xs text-zinc-400 block">
-                        DATA PERSISTENCE
-                      </span>
-                      <span className="text-xl font-semibold text-primary block font-mono">
-                        {snippet.persistence.label}
-                      </span>
-                      <span className="text-xs text-zinc-400 block">
-                        {snippet.persistence.detail}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-surface border border-line space-y-2 text-xs">
-                    <h4 className="text-white font-semibold flex items-center gap-2">
-                      <Activity className="w-4 h-4 text-primary" />
-                      <span>
-                        {t(
-                          "หลักการควบคุม Rebuild Boundary ใน Flutter",
-                          "Flutter Rebuild Boundary Strategy",
-                        )}
-                      </span>
-                    </h4>
-                    <p className="text-zinc-300 font-sans leading-relaxed text-xs">
-                      {lang === "th"
-                        ? "เพื่อรักษาความเร็ว 60-120 FPS โมบายแอปพลิเคชันจะแยก BlocBuilder ให้ครอบคลุมเฉพาะ Widget ที่ต้องแสดงผลค่าใหม่เท่านั้น (เช่น เฉพาะตัวแสดงผลคะแนนหรือปุ่มตะกร้า) ป้องกันการ Rebuild ทั้งหน้าจอ และใช้ const constructor ตลอดทั้ง Widget Tree"
-                        : "To sustain 60-120 FPS execution, BlocBuilders are strictly scoped around micro-widgets that genuinely depend on state mutations (e.g. Risk score badge or Cart counter), avoiding whole-tree redraws while enforcing const constructors everywhere."}
-                    </p>
                   </div>
                 </div>
               )}

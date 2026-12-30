@@ -10,15 +10,15 @@ This document provides instructions, operational standards, and context for AI c
 
 ### Issue Tracker
 
-GitHub Issues is used for tracking issues, enhancements, and specifications. See [`docs/agents/issue-tracker.md`](file:///c:/Work/portfolio-Web/docs/agents/issue-tracker.md).
+GitHub Issues is used for tracking issues, enhancements, and specifications. See [`docs/agents/issue-tracker.md`](docs/agents/issue-tracker.md).
 
 ### Triage Labels
 
-Canonical 5-role triage label vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See [`docs/agents/triage-labels.md`](file:///c:/Work/portfolio-Web/docs/agents/triage-labels.md).
+Canonical 5-role triage label vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See [`docs/agents/triage-labels.md`](docs/agents/triage-labels.md).
 
 ### Domain Docs
 
-Single-context repository layout using [`CONTEXT.md`](file:///c:/Work/portfolio-Web/CONTEXT.md), [`DESIGN.md`](file:///c:/Work/portfolio-Web/DESIGN.md), [`PRODUCT.md`](file:///c:/Work/portfolio-Web/PRODUCT.md), and [`docs/adr/`](file:///c:/Work/portfolio-Web/docs/adr/). See [`docs/agents/domain.md`](file:///c:/Work/portfolio-Web/docs/agents/domain.md).
+Single-context repository layout using [`CONTEXT.md`](CONTEXT.md), [`DESIGN.md`](DESIGN.md), [`PRODUCT.md`](PRODUCT.md), and [`docs/adr/`](docs/adr/). See [`docs/agents/domain.md`](docs/agents/domain.md).
 
 ---
 
@@ -38,7 +38,7 @@ Single-context repository layout using [`CONTEXT.md`](file:///c:/Work/portfolio-
 src/
 ├── components/
 │   ├── mobile-mockup/            # In-browser mobile device shell & devtools
-│   │   ├── DevToolsDrawer.tsx    # Live BLoC state stream, code viewer, widget tree
+│   │   ├── DevToolsDrawer.tsx    # Simulated BLoC event log and Dart samples
 │   │   ├── LiveEventDock.tsx     # Reactive event telemetry dock below device frame
 │   │   ├── NcdsScreen.tsx        # Simulated NCDs medical screening interface
 │   │   ├── PintoScreen.tsx       # Simulated Pinto logistics & chat streak interface
@@ -57,7 +57,7 @@ src/
 │   ├── PlanetGlyph.tsx           # Small planet marker used by eyebrows, rail and menu
 │   ├── ChapterBridge.tsx         # Chapter lead line lit word by word on scroll
 │   ├── StoryProgress.tsx         # Fixed vertical avionics chapter tracker
-│   ├── ScrollProgressBar.tsx     # Top reading progress bar (hidden at 2xl, where StoryProgress shows)
+│   ├── ScrollProgressBar.tsx     # Top reading progress bar (hidden from 1440px, where the StoryProgress rail shows)
 │   ├── SmoothScroll.tsx          # Lenis smooth scroll provider
 │   └── Footer.tsx                # Minimalist editorial footer
 ├── context/
@@ -85,8 +85,8 @@ src/
 ### 1. Data-First Single Source of Truth
 
 - **Never** hardcode project descriptions, personal details, contact addresses, or metric numbers directly within JSX/TSX presentation components.
-- All copy, stats, and achievements must originate from the centralized datasets in [`src/data/`](file:///c:/Work/portfolio-Web/src/data/).
-- When adding or modifying project content, update both [`src/data/projects.ts`](file:///c:/Work/portfolio-Web/src/data/projects.ts) and [`src/data/scrollytellingBeats.ts`](file:///c:/Work/portfolio-Web/src/data/scrollytellingBeats.ts).
+- All copy, stats, and achievements must originate from the centralized datasets in [`src/data/`](src/data/).
+- When adding or modifying project content, update both [`src/data/projects.ts`](src/data/projects.ts) and [`src/data/scrollytellingBeats.ts`](src/data/scrollytellingBeats.ts). If the change touches projects, jobs, dates or contact details, update both files in [`docs/resume/`](docs/resume/README.md) and rebuild the PDFs too.
 
 ### 2. The Zero-Shift Bilingual Rule
 
@@ -95,26 +95,26 @@ src/
 
 ### 3. The 3-Beat Scrollytelling Pattern
 
-- Flagship projects in [`EditorialCaseStudy.tsx`](file:///c:/Work/portfolio-Web/src/components/sections/projects/EditorialCaseStudy.tsx) rely on a standardized 3-beat progression:
+- Flagship projects in [`EditorialCaseStudy.tsx`](src/components/sections/projects/EditorialCaseStudy.tsx) rely on a standardized 3-beat progression:
   1. `Presentation & Intake`: UI form validation, live scanner, or tracking initialization.
   2. `Deterministic Engine`: Clinical risk calculation, gamification multiplier, or cart state machine.
   3. `Persistence & Infrastructure`: SQLite offline commit, WebView platform bridge, or ESC/POS printer stream.
-- Each beat change must emit exactly one typed `BLoCStreamEvent` to [`LiveEventDock.tsx`](file:///c:/Work/portfolio-Web/src/components/mobile-mockup/LiveEventDock.tsx), scrolling down or up. Scroll drives beats through [`useBeatScrub`](file:///c:/Work/portfolio-Web/src/hooks/useBeatScrub.ts); see [ADR 0006](file:///c:/Work/portfolio-Web/docs/adr/0006-scroll-driven-story.md).
+- Each beat change must emit exactly one typed `BLoCStreamEvent` to [`LiveEventDock.tsx`](src/components/mobile-mockup/LiveEventDock.tsx), scrolling down or up. Scroll drives beats through [`useBeatScrub`](src/hooks/useBeatScrub.ts); see [ADR 0006](docs/adr/0006-scroll-driven-story.md).
 - Keep the desktop page within its length budget (14.6 viewports at 1440×900): pinned scenes reuse existing scroll distance instead of adding to it, and nothing pins below `lg` or under reduced motion.
 
-### 4. Component Hygiene & Legacy Policy
+### 4. Component Hygiene
 
-- Several components from earlier iterations (`Navbar.tsx`, `MobileMockup.tsx`, `ProjectCard.tsx`) remain in the codebase for historical reference.
-- `Preloader.tsx` is active again as the space-themed opening ([ADR 0009](file:///c:/Work/portfolio-Web/docs/adr/0009-space-opening.md)). Keep its guards: once per session, skipped on any click, key or scroll, on deep links, with reduced motion and with Save-Data.
-- **Do not** re-import or reintroduce these legacy components into [`src/App.tsx`](file:///c:/Work/portfolio-Web/src/App.tsx) without explicit user instruction. The active interface is governed by [`StoryProgress.tsx`](file:///c:/Work/portfolio-Web/src/components/StoryProgress.tsx) and the Hero eyebrow control deck.
+- Delete components that stop being used; git history keeps them. The old `Navbar.tsx`, `MobileMockup.tsx`, `ProjectCard.tsx` and `reactbits/` went this way on 30 Dec 2026.
+- `Preloader.tsx` is active again as the space-themed opening ([ADR 0009](docs/adr/0009-space-opening.md)). Keep its guards: once per session, skipped on any click, key or scroll, on deep links, with reduced motion and with Save-Data.
+- **Do not** bring those components back without explicit user instruction. The active interface is governed by [`StoryProgress.tsx`](src/components/StoryProgress.tsx) and the Hero eyebrow control deck.
 
 ### 5. Accessibility & Motion Guidelines
 
 - Wrap interactive motion in `useReducedMotion()` from `motion/react` where appropriate.
 - Always provide accessible ARIA labels for buttons and state indicators.
 - Preserve keyboard navigation and the `#main-content` skip link.
-- Use `m.*` from `motion/react`, never `motion.*`: the app runs inside `<LazyMotion features={domAnimation} strict>` ([`SmoothScroll.tsx`](file:///c:/Work/portfolio-Web/src/components/SmoothScroll.tsx)), so a `motion.*` component throws. `domAnimation` has no `layout`/`layoutId` or drag support; switch the feature pack to `domMax` before using them.
-- Reuse the shared motion tokens in [`src/lib/motion.ts`](file:///c:/Work/portfolio-Web/src/lib/motion.ts) (`EASE_OUT_EXPO`, `FADE_UP`) and `--ease-out-expo` in CSS. Animate transforms and opacity, not width/height/padding, and keep static status indicators still.
+- Use `m.*` from `motion/react`, never `motion.*`: the app runs inside `<LazyMotion features={domAnimation} strict>` ([`SmoothScroll.tsx`](src/components/SmoothScroll.tsx)), so a `motion.*` component throws. `domAnimation` has no `layout`/`layoutId` or drag support; switch the feature pack to `domMax` before using them.
+- Reuse the shared motion tokens in [`src/lib/motion.ts`](src/lib/motion.ts) (`EASE_OUT_EXPO`, `FADE_UP`) and `--ease-out-expo` in CSS. Animate transforms and opacity, not width/height/padding, and keep static status indicators still.
 
 ---
 
@@ -132,7 +132,7 @@ npm run lint
 # 3. Verify code formatting with Prettier
 npm run format:check
 
-# 4. Verify production bundle compilation
+# 4. Run the tests and verify production bundle compilation
 npm run build
 ```
 

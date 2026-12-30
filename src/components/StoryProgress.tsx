@@ -82,157 +82,156 @@ export const StoryProgress: React.FC = () => {
   return (
     <>
       <nav
-        className="story-progress hide-when-dialog fixed left-6 top-1/2 z-30 hidden -translate-y-1/2 2xl:block"
+        className="story-progress hide-when-dialog fixed left-6 top-1/2 z-30 hidden -translate-y-1/2 min-[90rem]:block"
         aria-label={t("บทของหน้า", "Page chapters")}
       >
-        <div className="flex items-center gap-2">
-          <div className="relative flex flex-col items-center">
-            <span className="story-progress-line" aria-hidden="true" />
-            <m.span
-              className="story-progress-fill"
-              style={{ scaleY: railFill }}
-              aria-hidden="true"
-            />
-            <ol className="relative flex flex-col items-center">
-              {chapters.map((c, index) => (
-                <li key={c.id}>
-                  <button
-                    type="button"
-                    onClick={() => jumpTo(c.id)}
-                    aria-label={labelOf(c)}
-                    aria-current={
-                      c.id === activeChapter ? "location" : undefined
-                    }
-                    className="group flex h-6 w-6 items-center justify-center rounded-full cursor-pointer"
-                  >
-                    <PlanetGlyph
-                      body={c.world.body}
-                      className={`story-progress-dot ${index <= activeIndex ? "is-passed" : ""} ${c.id === activeChapter ? "is-active" : ""}`}
-                    />
-                  </button>
-                </li>
-              ))}
-            </ol>
-            <span
-              className="relative flex h-6 w-6 items-center justify-center"
-              aria-hidden="true"
-            >
-              <span className="h-px w-1.5 bg-muted" />
-            </span>
-          </div>
-          <p
-            className="min-w-28 font-mono text-xs text-zinc-300"
+        <div className="relative font-mono text-xs">
+          <span className="story-progress-line left-3" aria-hidden="true" />
+          <m.span
+            className="story-progress-fill left-3"
+            style={{ scaleY: railFill }}
             aria-hidden="true"
-          >
-            {labelOf(chapter)}
-          </p>
-        </div>
-      </nav>
-
-      {activeIndex > 0 && (
-        <div
-          onFocus={() => setIsTucked(false)}
-          className={`hide-when-dialog fixed bottom-4 right-4 z-30 flex flex-col-reverse items-end gap-2 pb-[env(safe-area-inset-bottom)] transition-[opacity,translate] duration-(--dur-base) ease-(--ease-out-expo) 2xl:hidden ${
-            isPillHidden
-              ? "pointer-events-none translate-y-[calc(100%+1rem)] opacity-0 motion-reduce:translate-y-0"
-              : ""
-          }`}
-        >
-          <button
-            ref={toggleRef}
-            type="button"
-            onClick={() => setIsMenuOpen((open) => !open)}
-            aria-expanded={isMenuOpen}
-            aria-controls={menuId}
-            aria-label={t(
-              `เมนูนำทาง (ตอนนี้: ${chapter.labelTh})`,
-              `Navigation menu (current: ${chapter.labelEn})`,
-            )}
-            className="btn-press relative flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg border-[1.5px] border-edge bg-surface px-3 sm:pr-4 font-mono text-xs font-semibold text-zinc-200 shadow-hard-sm transition cursor-pointer hover:border-primary"
-          >
-            {isMenuOpen ? (
-              <X className="h-4 w-4 text-zinc-400" aria-hidden />
-            ) : (
-              <Menu className="h-4 w-4 text-zinc-400" aria-hidden />
-            )}
-            <PlanetGlyph body={chapter.world.body} />
-            <span aria-hidden="true" className="hidden sm:inline">
-              {labelOf(chapter)}
-            </span>
-            <m.span
-              aria-hidden="true"
-              className="absolute inset-x-4 bottom-1.5 h-px origin-left bg-signal/70"
-              style={{ scaleX: chapterFill }}
-            />
-          </button>
-          {isMenuOpen && (
-            <div
-              id={menuId}
-              ref={menuRef}
-              className="w-56 rounded-2xl border border-line bg-surface/90 p-2 shadow-pop backdrop-blur-[20px]"
-            >
-              <nav aria-label={t("บทของหน้า", "Page chapters")}>
-                <ul className="flex flex-col">
-                  {chapters.map((c) => (
-                    <li key={c.id}>
-                      <button
-                        type="button"
-                        onClick={() => jumpTo(c.id)}
-                        aria-current={
-                          c.id === activeChapter ? "location" : undefined
-                        }
-                        className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm transition-colors cursor-pointer ${
-                          c.id === activeChapter
-                            ? "bg-primary/10 text-primary"
-                            : "text-zinc-300 hover:bg-white/[0.04] hover:text-white"
-                        }`}
-                      >
-                        <PlanetGlyph body={c.world.body} />
-                        {labelOf(c)}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-              <div className="mt-2 flex flex-col border-t border-line pt-2">
-                <a
-                  href="/resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-sm text-zinc-200 hover:bg-white/[0.04] hover:text-white"
-                >
-                  <FileText className="h-4 w-4 text-zinc-400" aria-hidden />
-                  {t("เปิด CV", "Resume / CV")}
-                </a>
-                <a
-                  href={`mailto:${personalData.email}`}
-                  className="flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-sm text-zinc-200 hover:bg-white/[0.04] hover:text-white"
-                >
-                  <Mail className="h-4 w-4 text-zinc-400" aria-hidden />
-                  {t("ส่งอีเมล", "Email me")}
-                </a>
+          />
+          <ol className="relative">
+            {chapters.map((c, index) => (
+              <li key={c.id}>
                 <button
                   type="button"
-                  onClick={toggleLang}
-                  aria-label={`Switch language. Current language is ${lang.toUpperCase()}`}
-                  className="flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-sm text-zinc-200 hover:bg-white/[0.04] hover:text-white cursor-pointer"
+                  onClick={() => jumpTo(c.id)}
+                  aria-current={c.id === activeChapter ? "location" : undefined}
+                  className="group flex h-6 items-center rounded pr-1.5 cursor-pointer"
                 >
-                  <Languages className="h-4 w-4 text-zinc-400" aria-hidden />
-                  <span className={lang === "th" ? "text-primary" : ""}>
-                    TH
-                  </span>
-                  <span className="text-zinc-600" aria-hidden="true">
-                    /
-                  </span>
-                  <span className={lang === "en" ? "text-primary" : ""}>
-                    EN
+                  <PlanetGlyph
+                    body={c.world.body}
+                    className={`story-progress-dot mx-[0.4375rem] ${index <= activeIndex ? "is-passed" : ""} ${c.id === activeChapter ? "is-active" : ""}`}
+                  />
+                  <span
+                    className={`ml-2 transition-colors ${c.id === activeChapter ? "text-white" : "text-zinc-400 group-hover:text-zinc-200"}`}
+                  >
+                    {labelOf(c)}
                   </span>
                 </button>
-              </div>
-            </div>
-          )}
+              </li>
+            ))}
+          </ol>
+          <span
+            className="relative flex h-6 w-6 items-center justify-center"
+            aria-hidden="true"
+          >
+            <span className="h-px w-1.5 bg-muted" />
+          </span>
         </div>
-      )}
+        <a
+          href={personalData.resumeUrl[lang]}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ml-8 flex h-6 w-fit items-center font-mono text-xs text-zinc-300 underline underline-offset-4 transition-colors hover:text-signal"
+        >
+          {t("เปิด CV", "Resume / CV")}
+        </a>
+      </nav>
+
+      <div
+        onFocus={() => setIsTucked(false)}
+        className={`hide-when-dialog fixed bottom-4 right-4 z-30 flex flex-col-reverse items-end gap-2 pb-[env(safe-area-inset-bottom)] transition-[opacity,translate] duration-(--dur-base) ease-(--ease-out-expo) min-[90rem]:hidden ${activeIndex === 0 ? "max-lg:hidden" : ""} ${
+          isPillHidden
+            ? "max-lg:pointer-events-none max-lg:translate-y-[calc(100%+1rem)] max-lg:opacity-0 motion-reduce:translate-y-0"
+            : ""
+        }`}
+      >
+        <button
+          ref={toggleRef}
+          type="button"
+          onClick={() => setIsMenuOpen((open) => !open)}
+          aria-expanded={isMenuOpen}
+          aria-controls={menuId}
+          aria-label={t(
+            `เมนูนำทาง (ตอนนี้: ${chapter.labelTh})`,
+            `Navigation menu (current: ${chapter.labelEn})`,
+          )}
+          className="btn-press relative flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg border-[1.5px] border-edge bg-surface px-3 sm:pr-4 font-mono text-xs font-semibold text-zinc-200 shadow-hard-sm transition cursor-pointer hover:border-primary"
+        >
+          {isMenuOpen ? (
+            <X className="h-4 w-4 text-zinc-400" aria-hidden />
+          ) : (
+            <Menu className="h-4 w-4 text-zinc-400" aria-hidden />
+          )}
+          <PlanetGlyph body={chapter.world.body} />
+          <span
+            aria-hidden="true"
+            className="hidden sm:inline lg:max-[85rem]:hidden"
+          >
+            {labelOf(chapter)}
+          </span>
+          <m.span
+            aria-hidden="true"
+            className="absolute inset-x-4 bottom-1.5 h-px origin-left bg-signal/70"
+            style={{ scaleX: chapterFill }}
+          />
+        </button>
+        {isMenuOpen && (
+          <div
+            id={menuId}
+            ref={menuRef}
+            className="w-56 rounded-2xl border border-line bg-surface/90 p-2 shadow-pop backdrop-blur-[20px]"
+          >
+            <nav aria-label={t("บทของหน้า", "Page chapters")}>
+              <ul className="flex flex-col">
+                {chapters.map((c) => (
+                  <li key={c.id}>
+                    <button
+                      type="button"
+                      onClick={() => jumpTo(c.id)}
+                      aria-current={
+                        c.id === activeChapter ? "location" : undefined
+                      }
+                      className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm transition-colors cursor-pointer ${
+                        c.id === activeChapter
+                          ? "bg-primary/10 text-primary"
+                          : "text-zinc-300 hover:bg-white/[0.04] hover:text-white"
+                      }`}
+                    >
+                      <PlanetGlyph body={c.world.body} />
+                      {labelOf(c)}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="mt-2 flex flex-col border-t border-line pt-2">
+              <a
+                href={personalData.resumeUrl[lang]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-sm text-zinc-200 hover:bg-white/[0.04] hover:text-white"
+              >
+                <FileText className="h-4 w-4 text-zinc-400" aria-hidden />
+                {t("เปิด CV", "Resume / CV")}
+              </a>
+              <a
+                href={`mailto:${personalData.email}`}
+                className="flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-sm text-zinc-200 hover:bg-white/[0.04] hover:text-white"
+              >
+                <Mail className="h-4 w-4 text-zinc-400" aria-hidden />
+                {t("ส่งอีเมล", "Email me")}
+              </a>
+              <button
+                type="button"
+                onClick={toggleLang}
+                aria-label={`Switch language. Current language is ${lang.toUpperCase()}`}
+                className="flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-sm text-zinc-200 hover:bg-white/[0.04] hover:text-white cursor-pointer"
+              >
+                <Languages className="h-4 w-4 text-zinc-400" aria-hidden />
+                <span className={lang === "th" ? "text-primary" : ""}>TH</span>
+                <span className="text-zinc-600" aria-hidden="true">
+                  /
+                </span>
+                <span className={lang === "en" ? "text-primary" : ""}>EN</span>
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
     </>
   );
 };

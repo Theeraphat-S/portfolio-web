@@ -9,7 +9,7 @@ import { Terminal, Code2 } from "../icons/Icons";
 interface LiveEventDockProps {
   latestEvent: BLoCStreamEvent | null;
   eventsCount: number;
-  onOpenDrawer: (initialTab: "stream" | "code" | "telemetry") => void;
+  onOpenDrawer: (initialTab: "stream" | "code") => void;
   onPrefetchDrawer?: () => void;
   animateEntry?: boolean;
 }
@@ -40,7 +40,6 @@ export const LiveEventDock: React.FC<LiveEventDockProps> = ({
             onClick={() => onOpenDrawer("stream")}
             onPointerEnter={onPrefetchDrawer}
             onFocus={onPrefetchDrawer}
-            data-cursor-text="LOGS"
             aria-label={t("เปิดดูประวัติ Event Log", "Open Live Stream Logs")}
             className="min-h-11 lg:min-h-7 pointer-coarse:min-h-11 px-2.5 lg:px-2 rounded-md whitespace-nowrap bg-white/[0.04] hover:bg-signal/10 text-zinc-300 hover:text-signal border border-line hover:border-signal/30 text-xs font-semibold transition flex items-center gap-1 cursor-pointer"
           >
@@ -53,7 +52,6 @@ export const LiveEventDock: React.FC<LiveEventDockProps> = ({
             onClick={() => onOpenDrawer("code")}
             onPointerEnter={onPrefetchDrawer}
             onFocus={onPrefetchDrawer}
-            data-cursor-text="DART"
             aria-label={t("ดูโค้ด Dart ตัวอย่าง", "View Dart code sample")}
             className="min-h-11 lg:min-h-7 pointer-coarse:min-h-11 px-2.5 lg:px-2 rounded-md whitespace-nowrap bg-primary/10 hover:bg-signal/10 text-primary hover:text-signal border border-primary/30 hover:border-signal/30 text-xs font-semibold transition flex items-center gap-1 cursor-pointer"
           >

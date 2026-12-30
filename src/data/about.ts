@@ -22,6 +22,17 @@ export const aboutData: AboutContent = {
   credentialsLabelEn: "Credentials",
   credentials: [
     {
+      id: "internship",
+      labelTh: "ฝึกงาน",
+      labelEn: "Internship",
+      valueTh: "Mobile Developer Intern",
+      valueEn: "Mobile Developer Intern",
+      detailTh: "ฝากด้วย โลจิสติกส์ แอนด์ ดิจิทัล แพลตฟอร์ม",
+      detailEn: "Fakduai Logistics and Digital Platform",
+      periodTh: "2569",
+      periodEn: "2026",
+    },
+    {
       id: "degree",
       labelTh: "ปริญญาตรี",
       labelEn: "Degree",
@@ -55,17 +66,6 @@ export const aboutData: AboutContent = {
       detailEn: "Jakkhumkhanathorn School",
       periodTh: "2568",
       periodEn: "2025",
-    },
-    {
-      id: "internship",
-      labelTh: "ฝึกงาน",
-      labelEn: "Internship",
-      valueTh: "Mobile Developer Intern",
-      valueEn: "Mobile Developer Intern",
-      detailTh: "ฝากด้วย โลจิสติกส์ แอนด์ ดิจิทัล แพลตฟอร์ม",
-      detailEn: "Fakduay Logistics & Digital Platform",
-      periodTh: "2569",
-      periodEn: "2026",
     },
   ],
 };

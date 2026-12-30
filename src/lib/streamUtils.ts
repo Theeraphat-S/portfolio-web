@@ -27,6 +27,5 @@ export const createStreamEvent = (
     stateName: params.stateName,
     details: params.details,
     payload: params.payload,
-    latencyMs: params.latencyMs ?? 0.8,
   };
 };

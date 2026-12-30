@@ -36,7 +36,6 @@ import { PintoMenuItem, PintoMenuVisual } from "../../types/portfolio";
 export type PintoState = "webview" | "streak" | "profile";
 
 interface PintoScreenProps {
-  direction?: number;
   activeState?: PintoState;
   onStateChange?: (state: PintoState) => void;
   onDispatchEvent?: (event: BLoCStreamEvent) => void;
@@ -102,7 +101,6 @@ export const PintoScreen: React.FC<PintoScreenProps> = ({
         name: `SwitchScreenEvent(${state.toUpperCase()})`,
         stateName: `${state.charAt(0).toUpperCase() + state.slice(1)}ActiveState`,
         details: `Navigation state emitted to Flutter Navigator`,
-        latencyMs: 1.1,
       }),
     );
   };
@@ -150,7 +148,6 @@ export const PintoScreen: React.FC<PintoScreenProps> = ({
           cartItems: summary.count,
           cartTotal: summary.total,
         },
-        latencyMs: 0.4,
       }),
     );
   };
@@ -192,7 +189,6 @@ export const PintoScreen: React.FC<PintoScreenProps> = ({
           profileTier: pintoDemo.tierName,
           unlockedVoucher: pintoDemo.voucher.title.en,
         },
-        latencyMs: 0.9,
       }),
     );
   };

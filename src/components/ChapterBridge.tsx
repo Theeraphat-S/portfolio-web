@@ -9,7 +9,7 @@ import {
 import { useLanguage } from "../context/LanguageContext";
 import { BilingualText } from "../types";
 
-const UNLIT_OPACITY = 0.28;
+const UNLIT_OPACITY = 0.6;
 
 const splitWords = (text: string, locale: string): string[] => {
   if (typeof Intl === "undefined" || !("Segmenter" in Intl)) return [text];

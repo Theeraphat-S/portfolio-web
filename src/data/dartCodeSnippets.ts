@@ -1,9 +1,8 @@
-import { BilingualText } from "../types";
+import type { BilingualText } from "../types";
 
 export interface DartCodeSnippet {
   fileName: string;
   architectureLayer: string;
-  persistence: { label: string; detail: string };
   code: string;
   explanationTh: string;
   explanationEn: string;
@@ -23,10 +22,6 @@ export const DART_SNIPPETS: Record<string, DartCodeSnippet> = {
   "ncds-screening": {
     fileName: "risk_assessment_bloc.dart",
     architectureLayer: "Presentation (BLoC) & Domain Logic",
-    persistence: {
-      label: "MySQL via REST",
-      detail: "Client-side scoring, server-side records",
-    },
     explanationTh:
       "คิดคะแนนบนเครื่องทุกครั้งที่ค่าเปลี่ยน และส่งผลผ่าน REST API เฉพาะตอนกดบันทึก ถ้าส่งไม่สำเร็จ ผลยังอยู่บนหน้าจอให้กดส่งใหม่ ตัวอย่างนี้คิด 2 จาก 4 กลุ่มโรค และเกณฑ์เป็นค่าตัวอย่าง ห้ามใช้วินิจฉัยจริง",
     explanationEn:
@@ -179,10 +174,6 @@ class RiskAssessmentBloc
   "pinto-app": {
     fileName: "hybrid_bridge_controller.dart",
     architectureLayer: "Platform Bridge & Event-Driven State",
-    persistence: {
-      label: "Profile API (REST)",
-      detail: "Server-synced streak & profile state",
-    },
     explanationTh:
       "สะพานสองทางระหว่างเมนูเว็บกับ Flutter ด้วย API ของ webview_flutter 4 เว็บส่งสินค้าเข้าตะกร้า native และ Flutter ส่งแต้ม Streak กลับไปเมื่อเช็กอินสำเร็จแล้วเท่านั้น",
     explanationEn:
@@ -257,10 +248,6 @@ class HybridBridgeController {
   "pos-system": {
     fileName: "idempotent_pos_sync_queue.dart",
     architectureLayer: "Data Layer / Fault-Tolerant Persistence",
-    persistence: {
-      label: "SQLite queue",
-      detail: "Idempotent retry on reconnect",
-    },
     explanationTh:
       "บันทึกทุกรายการลง SQLite ก่อนส่ง และถือว่าสำเร็จเมื่อเซิร์ฟเวอร์ตอบรับเท่านั้น รายการที่ยังไม่สำเร็จจะรอในคิวให้ flush() ส่งซ้ำด้วย UUID เดิม เซิร์ฟเวอร์จึงตัดรายการซ้ำได้",
     explanationEn:

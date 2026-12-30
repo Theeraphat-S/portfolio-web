@@ -6,8 +6,10 @@
 /* Hallmark · dismissed 29 · glass over a 1px line border is DESIGN.md's Glass Before Blur rule for the floating dock and chapter pill */
 /* Hallmark · dismissed 70 · "GET IN TOUCH" is the contact section label; the form opens a mailto draft and says so, it prints no success */
 /* Hallmark · dismissed 41 · snackbar text and the NCDs surface live on different simulated app screens and never sit on each other */
-@import "tailwindcss";
+/* Only real pages: the agent guides at the repo root would add unused classes. */
+@import "tailwindcss" source("./");
 @import "./styles/app-screens.css";
+@source "../index.html";
 
 /* Laptops whose browser leaves little height: keeps the Hero actions above the fold. */
 @custom-variant short (@media (min-width: 64rem) and (max-height: 50rem));
@@ -196,15 +198,6 @@
   background: var(--color-signal);
 }
 
-.dot-matrix-bg {
-  background-image: radial-gradient(
-    circle,
-    color-mix(in oklab, var(--color-white) 6%, transparent) 1px,
-    transparent 1px
-  );
-  background-size: 32px 32px;
-}
-
 .editorial-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -214,29 +207,6 @@
   font-weight: 500;
   letter-spacing: 0.02em;
   color: var(--color-primary);
-}
-
-.editorial-rule {
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    var(--color-line) 0%,
-    color-mix(in oklab, var(--color-line) 40%, transparent) 50%,
-    transparent 100%
-  );
-}
-
-.editorial-card {
-  position: relative;
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
-  transition-property: border-color;
-  transition-duration: var(--dur-base);
-  transition-timing-function: var(--ease-out-expo);
-}
-
-.editorial-card:hover {
-  border-color: color-mix(in oklab, var(--color-signal) 35%, transparent);
 }
 
 ::selection {
@@ -346,13 +316,6 @@ section[id] {
   border-radius: 50%;
   rotate: -20deg;
   scale: 1 0.3;
-}
-
-@media (min-width: 1024px) and (min-height: 860px) {
-  .project-demo-sticky {
-    position: sticky;
-    top: 3rem;
-  }
 }
 
 @layer components {

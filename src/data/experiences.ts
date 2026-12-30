@@ -10,7 +10,7 @@ export const experiencesData: ExperienceItem[] = [
     roleTh: "Mobile Developer Intern (นักศึกษาฝึกงาน)",
     roleEn: "Mobile Developer Intern",
     companyTh: "บริษัท ฝากด้วย โลจิสติกส์ แอนด์ ดิจิทัล แพลตฟอร์ม จำกัด",
-    companyEn: "Fakduay Logistics & Digital Platform Co., Ltd.",
+    companyEn: "Fakduai Logistics and Digital Platform Co., Ltd.",
     locationTh: "เชียงใหม่, ประเทศไทย",
     locationEn: "Chiang Mai, Thailand",
     type: "internship",
@@ -22,37 +22,29 @@ export const experiencesData: ExperienceItem[] = [
       "Worked in the team building the Pinto app and a retail POS system with Flutter/Dart, connecting features to the company's REST APIs.",
     contributions: [
       {
-        labelEn: "State management",
-        labelTh: "การจัดการ State",
+        labelEn: "Pinto app",
+        labelTh: "แอป Pinto",
         descEn:
-          "Built state management for the hybrid WebView menus and the Chat Streaks feature in the Pinto app.",
+          "Built state management for the hybrid WebView menus and the Chat Streaks feature. Both shipped in the production app.",
         descTh:
-          "พัฒนาโครงสร้าง State Management สำหรับเมนู WebView และฟังก์ชัน Chat Streaks บน Pinto App",
+          "พัฒนา State Management ของเมนู WebView และฟีเจอร์ Chat Streaks ซึ่งขึ้นแอปที่ใช้งานจริงแล้วทั้งคู่",
       },
       {
-        labelEn: "POS modules",
-        labelTh: "โมดูล POS",
-        descEn: "Built POS checkout features connected to REST APIs.",
-        descTh: "พัฒนาฟีเจอร์ชำระเงินของระบบ POS และเชื่อมต่อกับ REST API",
+        labelEn: "POS checkout",
+        labelTh: "ระบบคิดเงิน POS",
+        descEn:
+          "Built checkout that queues sales in SQLite when the network drops, then resends them over the REST API without double charges.",
+        descTh:
+          "พัฒนาการคิดเงินที่เก็บรายการลงคิว SQLite เมื่อเน็ตหลุด แล้วส่งซ้ำผ่าน REST API โดยไม่คิดเงินซ้ำ",
       },
       {
         labelEn: "Collaboration & delivery",
         labelTh: "การส่งมอบงานร่วมกับทีม",
         descEn:
-          "Collaborated in Agile sprints and managed production code versions through Git/GitHub.",
+          "Worked in Agile sprints with the team, using Git and GitHub for version control.",
         descTh:
           "ทำงานร่วมกับทีมผ่านกระบวนการ Agile/Scrum และจัดการเวอร์ชันซอร์สโค้ดด้วย Git/GitHub",
       },
-    ],
-    bulletsTh: [
-      "พัฒนาโครงสร้าง State Management สำหรับเมนู WebView และฟังก์ชัน Chat Streaks บน Pinto App",
-      "พัฒนาฟีเจอร์ชำระเงินของระบบ POS และเชื่อมต่อกับ REST API",
-      "ทำงานร่วมกับทีมผ่านกระบวนการ Agile/Scrum และจัดการเวอร์ชันซอร์สโค้ดด้วย Git/GitHub",
-    ],
-    bulletsEn: [
-      "Built state management for the hybrid WebView menus and the Chat Streaks feature in the Pinto app.",
-      "Built POS checkout features connected to REST APIs.",
-      "Collaborated in Agile sprints and managed code versions through Git/GitHub.",
     ],
     skills: ["Flutter", "Dart", "State management", "REST API", "Git", "Agile"],
   },
@@ -72,45 +64,9 @@ export const experiencesData: ExperienceItem[] = [
     badgeTh: "ผู้ช่วยสอน",
     badgeEn: "Teaching assistant",
     descriptionTh:
-      "ได้รับคัดเลือกให้เป็นผู้ช่วยสอน (TA) สอนเสริมและตอบคำถามให้นักศึกษารุ่นน้องใน 3 รายวิชาหลักของภาควิชา IT รวม 4 ภาคการศึกษา",
+      "สอนเสริมและตอบคำถามให้นักศึกษารุ่นน้องรวม 4 ภาคการศึกษา ใน 3 รายวิชา ได้แก่ การโปรแกรมฝั่งไคลเอนต์ ระบบฐานข้อมูล และตรรกะและเทคนิคการเขียนโปรแกรม",
     descriptionEn:
-      "Selected as Teaching Assistant, helping junior undergraduates through 3 core Computer Science & IT courses over 4 semesters.",
-    contributions: [
-      {
-        labelEn: "Client-side web programming",
-        labelTh: "การโปรแกรมฝั่งไคลเอนต์",
-        descEn:
-          "Helped students with HTML5, CSS3, JavaScript ES6+, DOM manipulation, and responsive frontend foundations (Term 2/2025).",
-        descTh:
-          "ดูแลและให้คำปรึกษานักศึกษาในรายวิชาการโปรแกรมฝั่งไคลเอนต์ เทอม 2/2568 (HTML5, CSS3, JS, Frontend Frameworks)",
-      },
-      {
-        labelEn: "Database systems",
-        labelTh: "ระบบฐานข้อมูล",
-        descEn:
-          "Supervised relational schema design, SQL query writing, ER-Diagrams, and normalization principles (Term 1-2/2024).",
-        descTh:
-          "แนะนำการออกแบบฐานข้อมูลเชิงสัมพันธ์, ER-Diagrams, การ Normalization และการเขียนคำสั่ง SQL ในเทอม 1-2/2567",
-      },
-      {
-        labelEn: "Algorithmic logic",
-        labelTh: "ตรรกะและเทคนิคการเขียนโปรแกรม",
-        descEn:
-          "Coached freshmen in algorithmic problem solving, flowcharts, problem decomposition, and coding fundamentals (Term 1/2023).",
-        descTh:
-          "ปูพื้นฐานการแก้ปัญหาเชิงคำนวณ ผังงาน (Flowcharts) และทักษะตรรกะการเขียนโปรแกรมในเทอม 1/2566",
-      },
-    ],
-    bulletsTh: [
-      "การโปรแกรมฝั่งไคลเอนต์ (Client-Side Web Programming) — เทอม 2/2568 (HTML, CSS, JS, Frontend Frameworks)",
-      "ระบบฐานข้อมูล (Database Systems) — เทอม 1-2/2567 (SQL, Relational DB Design, ER-Diagrams)",
-      "ตรรกะและเทคนิคการเขียนโปรแกรม (Logic and Programming Techniques) — เทอม 1/2566 (Algorithms, Flowcharts, Problem Solving)",
-    ],
-    bulletsEn: [
-      "Client-Side Web Programming — Term 2/2025 (HTML, CSS, JS, Frontend Frameworks)",
-      "Database Systems — Term 1-2/2024 (SQL, Database Normalization, Relational Design)",
-      "Logic and Programming Techniques — Term 1/2023 (Algorithmic Logic, Flowcharts, Coding Foundations)",
-    ],
+      "Helped junior undergraduates through 3 core courses over 4 semesters: client-side web programming, database systems, and programming logic.",
     skills: [
       "Mentoring",
       "Client-side web",
@@ -138,42 +94,6 @@ export const experiencesData: ExperienceItem[] = [
       "ได้รับเชิญเป็นวิทยากรบรรยายและจัดเวิร์กช็อปให้แก่นักเรียน ม.4 ห้อง Gifted Computer โรงเรียนจักรคำคณาทร ในหัวข้อการประยุกต์ใช้ AI เพื่อการเรียนรู้และการเขียนโปรแกรมอย่างมีจริยธรรม",
     descriptionEn:
       "Invited speaker leading a practical workshop for M.4 Gifted Computer students at Jakkhumkhanathorn School on using generative AI for learning and on ethical programming.",
-    contributions: [
-      {
-        labelEn: "AI tools",
-        labelTh: "เครื่องมือ AI",
-        descEn:
-          "Explained how modern AI tools are used in software development and education.",
-        descTh:
-          "บรรยายแนวคิดและหลักการทำงานของ Modern AI Tools ในงาน Software Development และการศึกษา",
-      },
-      {
-        labelEn: "Prompting & coding with AI",
-        labelTh: "การสั่งการและการเขียนโค้ดร่วมกับ AI",
-        descEn:
-          "Demonstrated prompt writing and using AI to work through coding exercises step by step.",
-        descTh:
-          "สาธิตการเขียน Prompt และการใช้ AI ช่วยแก้โจทย์ Coding ทีละขั้น",
-      },
-      {
-        labelEn: "Developer pathways",
-        labelTh: "เส้นทางสู่วิชาชีพนักพัฒนา",
-        descEn:
-          "Shared paths into software development, continuous learning, and ethical coding.",
-        descTh:
-          "เล่าเส้นทางสู่สายอาชีพนักพัฒนาซอฟต์แวร์ (Developer Roadmap) การเรียนรู้ต่อเนื่อง และหลักจริยธรรม",
-      },
-    ],
-    bulletsTh: [
-      "บรรยายแนวคิดและหลักการทำงานของ Modern AI Tools ในงาน Software Development และการศึกษา",
-      "สาธิตการเขียน Prompt และการใช้ AI ช่วยแก้โจทย์ Coding ทีละขั้น",
-      "เล่าเส้นทางสู่สายอาชีพนักพัฒนาซอฟต์แวร์ (Developer Roadmap)",
-    ],
-    bulletsEn: [
-      "Explained how modern AI tools are used in software development and education.",
-      "Demonstrated prompt writing and using AI to work through coding exercises step by step.",
-      "Shared paths into software development careers.",
-    ],
     skills: [
       "AI education",
       "Prompt engineering",

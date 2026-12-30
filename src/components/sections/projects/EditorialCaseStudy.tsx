@@ -26,6 +26,7 @@ import { useBeatScrub } from "../../../hooks/useBeatScrub";
 import { BilingualStack } from "../../BilingualStack";
 import { ChunkBoundary } from "../../ChunkBoundary";
 import { ProjectVersions } from "./ProjectVersions";
+import { StoreLinks } from "./StoreLinks";
 import { createChunk } from "../../../lib/lazyChunk";
 
 const drawerChunk = createChunk(
@@ -127,7 +128,6 @@ const beatEvent = (
   name: beat.streamState,
   details: beat.streamDetails,
   payload: beat.streamPayload,
-  latencyMs: 0.4,
 });
 
 export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
@@ -212,9 +212,7 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
     setDrawerLoaded(false);
     setDevToolsDrawer(drawerChunk.create);
   };
-  const [drawerTab, setDrawerTab] = useState<"stream" | "code" | "telemetry">(
-    "stream",
-  );
+  const [drawerTab, setDrawerTab] = useState<"stream" | "code">("stream");
 
   const beatRefs = useRef<(HTMLElement | null)[]>([]);
 
@@ -619,14 +617,13 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
 
         {project.versions && <ProjectVersions versions={project.versions} />}
 
-        <div>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
           <button
             type="button"
             onClick={() => onSelect(project)}
             onPointerEnter={onPrefetch}
             onFocus={onPrefetch}
             aria-haspopup="dialog"
-            data-cursor-text="ANALYZE"
             className="group/cta btn-lift relative inline-flex items-center justify-center gap-2.5 min-w-[170px] max-lg:min-h-11 pointer-coarse:min-h-11 pl-5 pr-1.5 py-1 rounded-lg bg-surface border-[1.5px] border-edge hover:border-signal text-zinc-200 hover:text-white text-sm font-sans transition shadow-hard-sm cursor-pointer"
           >
             <Terminal className="w-3.5 h-3.5 text-zinc-400 group-hover/cta:text-signal transition-colors" />
@@ -637,6 +634,7 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
               <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 group-hover/cta:text-signal transition-colors" />
             </span>
           </button>
+          {project.storeLinks && <StoreLinks links={project.storeLinks} />}
         </div>
       </div>
     );

@@ -2,3 +2,7 @@
 # Prettier (endOfLine: "lf") and `npm run format:check` agree with the
 # working tree on Windows. Binary files are detected and left untouched.
 * text=auto eol=lf
+
+# Agent guides, not site code: keep them out of GitHub's language bar.
+.agents/** linguist-vendored
+.claude/** linguist-vendored

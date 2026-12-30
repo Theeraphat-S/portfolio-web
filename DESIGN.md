@@ -227,14 +227,14 @@ Surfaces rely on glassmorphism and edge reflection rather than deep opaque drop-
 
 ### Avionics Story Progress Indicator (`StoryProgress`)
 
-- **Desktop (2XL+):** Fixed vertical tracking rail at `fixed left-8 top-1/2 -translate-y-1/2 z-30`. Features vertical connecting rail (`story-progress-line`) and 6 planet glyphs (`story-progress-dot`):
+- **Desktop (1440px+):** Fixed vertical tracking rail at `fixed left-6 top-1/2 -translate-y-1/2 z-30`, on every chapter including the intro. Every chapter shows its planet glyph (`story-progress-dot`) and its name, with a resume link underneath:
   - Inactive state: the glyph in grey.
   - Passed state (`is-passed`): the glyph in its planet colour.
   - Active state (`is-active`): scaled to 1.6×, no halo. It does not pulse; states ease on `--dur-fast`.
-  - Telemetry label readout: `01 / 06` chapter index and sentence-case monospace title (`Intro`, `Approach`, `Selected work`, `Capabilities`, `Experience`, `Contact`).
+  - Labels: sentence-case monospace names (`Intro`, `Approach`, `Selected work`, `Capabilities`, `Experience`, `Contact`); the active one is white, the rest zinc-400.
 - **Rail fill:** A `story-progress-fill` line over the rail fills one segment per chapter (dot to dot, with an end cap after the last), so it reads as chapter progress rather than a second whole-page bar.
-- **Top bar (<2XL only):** A 1px `signal/70` line across the top tracks the whole page with no spring, since below 2XL the pill shows only the current chapter. At 2XL+ it is hidden because the rail already covers the whole story.
-- **Mobile & Tablet (<2XL):** Floating pill capsule at `fixed bottom-4 right-4 z-30` with `bg-void/90`, `backdrop-blur`, and border `line`, hidden on the intro. It opens the chapter menu and carries a 1px signal line along its bottom that fills with the current chapter's progress.
+- **Top bar (below 1440px only):** A 1px `signal/70` line across the top tracks the whole page with no spring, since there the pill shows only the current chapter. From 1440px it is hidden because the rail already covers the whole story.
+- **Below 1440px:** Floating menu button at `fixed bottom-4 right-4 z-30`. It opens the chapter menu and carries a 1px signal line along its bottom that fills with the current chapter's progress. From `lg` it is always visible. Below `lg` it is hidden on the intro and tucks away while scrolling down.
 
 ### Orbital Backdrop (`OrbitalBackdrop`)
 
@@ -315,4 +315,4 @@ Surfaces rely on glassmorphism and edge reflection rather than deep opaque drop-
 - **Don't** apply cyan color to long body copy; reserve it exclusively for accents, active states, and key data.
 - **Don't** introduce layout shifts when toggling languages or switching between scrollytelling beats.
 - **Don't** resurrect obsolete navigation patterns (top floating navbar dock) in active components.
-- **Don't** lengthen or decorate the opening (`Preloader.tsx`, ADR 0009): it stays under about 2.6 s (2 s before the lift), a hairline stroke with one cyan pen point, no glow, and it never plays twice in a session, on a deep link, or with reduced motion.
+- **Don't** lengthen or decorate the opening (`Preloader.tsx`, ADR 0009): it stays within 0.8 s (0.5 s before the lift), a hairline stroke with one cyan pen point, no glow, and it never plays twice in a session, on a deep link, or with reduced motion.

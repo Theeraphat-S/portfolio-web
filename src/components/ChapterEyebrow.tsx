@@ -21,9 +21,6 @@ export const ChapterEyebrow: React.FC<ChapterEyebrowProps> = ({
       <PlanetGlyph body={world.body} className="ml-3" />
       <span className="ml-0.5 text-zinc-400">
         {t(world.nameTh, world.nameEn)}
-        <span className="hidden sm:inline">
-          {t(` ห่างดวงอาทิตย์ ${world.au} AU`, `, ${world.au} AU from the Sun`)}
-        </span>
       </span>
     </span>
   );

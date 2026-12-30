@@ -1,0 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap");
+
+@page {
+  size: A4;
+  margin: 13mm 15mm;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font:
+    9.4pt/1.5 "IBM Plex Sans Thai",
+    sans-serif;
+  color: #1a2233;
+}
+a {
+  color: #2347b8;
+  text-decoration: none;
+}
+@media screen {
+  body {
+    width: 210mm;
+    padding: 13mm 15mm;
+  }
+}
+h1 {
+  font-size: 22pt;
+  line-height: 1.2;
+  font-weight: 700;
+}
+.role {
+  font-size: 11.5pt;
+  font-weight: 500;
+  color: #2347b8;
+}
+.contact {
+  margin-top: 1.5mm;
+  font-size: 8.4pt;
+  color: #44506a;
+}
+.contact span {
+  white-space: nowrap;
+}
+.contact span:not(:last-child)::after {
+  content: "·";
+  margin: 0 1.6mm;
+  color: #9aa5bd;
+}
+h2 {
+  margin: 3.2mm 0 1.3mm;
+  padding-bottom: 0.8mm;
+  border-bottom: 0.3mm solid #c9d1e2;
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: #2347b8;
+}
+.item {
+  margin-bottom: 1.8mm;
+  break-inside: avoid;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: 6mm;
+}
+.head b {
+  font-weight: 600;
+}
+.head span {
+  flex-shrink: 0;
+  color: #44506a;
+}
+.sub {
+  color: #44506a;
+}
+ul {
+  margin: 0.6mm 0 0 4.2mm;
+}
+dl {
+  display: grid;
+  grid-template-columns: 27mm 1fr;
+  row-gap: 0.6mm;
+}
+dt {
+  font-weight: 600;
+}

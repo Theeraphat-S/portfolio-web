@@ -14,6 +14,12 @@ export interface ArchitectureLayer {
   mine: boolean;
 }
 
+export interface AppScreenshot {
+  src: string;
+  altTh: string;
+  altEn: string;
+}
+
 export interface ProjectVersion {
   nameTh: string;
   nameEn: string;
@@ -22,9 +28,21 @@ export interface ProjectVersion {
   noteTh: string;
   noteEn: string;
   repoUrl?: string;
+  screens?: AppScreenshot[];
 }
 
-export type ProjectCategory = "mobile" | "system" | "featured";
+export interface StoreLink {
+  store: string;
+  url: string;
+}
+
+export interface MoreProject {
+  name: string;
+  descTh: string;
+  descEn: string;
+  tech: string;
+  url: string;
+}
 
 export interface ProjectItem {
   id: string;
@@ -32,7 +50,6 @@ export interface ProjectItem {
   titleEn: string;
   subtitleTh: string;
   subtitleEn: string;
-  category: ProjectCategory;
   year: string;
   yearTh?: string;
   yearEn?: string;
@@ -57,12 +74,11 @@ export interface ProjectItem {
   architectureEn: string;
   layers?: ArchitectureLayer[];
   versions?: ProjectVersion[];
+  storeLinks?: StoreLink[];
   githubUrl?: string;
   repositoryType?: "public" | "private" | "commercial";
   repositoryNoticeTh?: string;
   repositoryNoticeEn?: string;
-  demoUrl?: string;
-  color: string;
   shortName?: string;
   origin?: "capstone" | "internship";
   proofTh?: string;
@@ -96,8 +112,6 @@ export interface ExperienceItem {
   descriptionTh: string;
   descriptionEn: string;
   contributions?: ExperienceContribution[];
-  bulletsTh: string[];
-  bulletsEn: string[];
   skills: string[];
 }
 
@@ -126,13 +140,15 @@ export interface PersonalInfo {
   specialty: string;
   titleTh: string;
   titleEn: string;
+  /** Must appear in both taglines: the Hero underlines it. */
+  mainStack: string;
   taglineTh: string;
   taglineEn: string;
   email: string;
   phone: string;
   github: string;
   githubUsername: string;
-  resumeUrl: string;
+  resumeUrl: BilingualText;
   resumeLabel: BilingualText;
   resumeLinkLabel: BilingualText;
   heroLocationTh: string;
@@ -176,15 +192,8 @@ export interface AboutContent {
   credentials: AboutCredential[];
 }
 
-export interface StatItem {
-  value: string;
-  labelTh: string;
-  labelEn: string;
-}
-
 export interface SkillDetail {
   name: string;
-  level: string;
   descTh: string;
   descEn: string;
 }
@@ -192,8 +201,6 @@ export interface SkillDetail {
 export interface SkillCategory {
   nameTh: string;
   nameEn: string;
-  icon: string;
-  color: string;
   skills: SkillDetail[];
 }
 
@@ -203,23 +210,18 @@ export interface StoryBeat {
   badgeEn: string;
   titleTh: string;
   titleEn: string;
-  subtitleTh: string;
-  subtitleEn: string;
   descriptionTh: string;
   descriptionEn: string;
   streamTag: string;
   streamState: string;
   streamDetails: string;
   streamPayload: Record<string, unknown>;
-  highlightSpecs: string[];
 }
 
 export interface ChapterWorld {
   body: "sun" | "neptune" | "saturn" | "jupiter" | "mars" | "earth";
   nameTh: string;
   nameEn: string;
-  /** Mean distance from the Sun in astronomical units. */
-  au: number;
 }
 
 export interface StoryChapter {
@@ -232,7 +234,6 @@ export interface StoryChapter {
 
 export interface PortfolioData {
   personal: PersonalInfo;
-  stats: StatItem[];
   projects: ProjectItem[];
   skillCategories: SkillCategory[];
   experiences: ExperienceItem[];
@@ -258,4 +259,10 @@ export interface PosDemoItem {
   sku: string;
   price: number;
   qty: number;
+}
+
+export interface QueuedOrder {
+  id: string;
+  total: number;
+  itemCount: number;
 }

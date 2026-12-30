@@ -12,7 +12,6 @@ export interface BLoCStreamEvent {
   stateName?: string; // e.g. "RiskEvaluatedState"
   details: string; // concise description of values
   payload?: Record<string, unknown>;
-  latencyMs?: number;
 }
 
 export interface CreateStreamEventParams {
@@ -24,5 +23,4 @@ export interface CreateStreamEventParams {
   stateName?: string;
   details: string;
   payload?: Record<string, unknown>;
-  latencyMs?: number;
 }

@@ -3,6 +3,7 @@ import { useLanguage } from "../../../../context/LanguageContext";
 import { getMetricValue } from "../../../../lib/utils";
 import { ArchitectureLayer, ProjectItem } from "../../../../types";
 import { ProjectVersions } from "../ProjectVersions";
+import { StoreLinks } from "../StoreLinks";
 
 interface ProjectModalBodyProps {
   project: ProjectItem;
@@ -164,6 +165,11 @@ export const ProjectModalBody: React.FC<ProjectModalBodyProps> = ({
             <p className="text-sm leading-relaxed text-zinc-200 max-w-prose">
               {outcome}
             </p>
+          )}
+          {project.storeLinks && (
+            <div className="flex flex-wrap gap-x-5">
+              <StoreLinks links={project.storeLinks} />
+            </div>
           )}
           {project.metrics.length > 0 && (
             <dl className="grid grid-cols-1 divide-y divide-line border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">

@@ -17,15 +17,13 @@ import { useTransientFlag } from "../../hooks/useTransientFlag";
 import { SAFE_BOTTOM, SAFE_TOP } from "./DeviceFrame";
 import { AppSnackbar } from "./AppSnackbar";
 import { ncdsDemo } from "../../data/deviceDemos";
+import { scoreRisk, type RiskLevel } from "../../lib/risk";
 import { BilingualText } from "../../types/portfolio";
 
 interface NcdsScreenProps {
-  direction?: number;
   onDispatchEvent?: (event: BLoCStreamEvent) => void;
   activeBeat?: number;
 }
-
-type RiskLevel = "low" | "moderate" | "high";
 
 const LEVEL_STYLE: Record<
   RiskLevel,
@@ -112,43 +110,13 @@ export const NcdsScreen: React.FC<NcdsScreenProps> = ({
     }
   }
 
-  const calculateRisk = (gluc: number, sys: number) => {
-    let score = 1; // base lifestyle score
-    let diabetesRisk: RiskLevel = "low";
-    let hypertensionRisk: RiskLevel = "low";
-    let heartRisk: RiskLevel = "low";
-
-    if (gluc >= 126) {
-      score += 6;
-      diabetesRisk = "high";
-    } else if (gluc >= 100) {
-      score += 3;
-      diabetesRisk = "moderate";
-    }
-
-    if (sys >= 140) {
-      score += 5;
-      hypertensionRisk = "high";
-      heartRisk = "moderate";
-    } else if (sys >= 130) {
-      score += 3;
-      hypertensionRisk = "moderate";
-    }
-
-    const level: RiskLevel =
-      score >= 8 ? "high" : score >= 4 ? "moderate" : "low";
-    const tier = LEVEL_STYLE[level].tier;
-
-    return { score, level, tier, diabetesRisk, hypertensionRisk, heartRisk };
-  };
-
-  const risk = calculateRisk(glucose, systolic);
+  const risk = scoreRisk(glucose, systolic);
 
   const handleVitalsChange = (newGlucose: number, newSystolic: number) => {
     setGlucose(newGlucose);
     setSystolic(newSystolic);
     setIsEvaluated(true);
-    const computed = calculateRisk(newGlucose, newSystolic);
+    const computed = scoreRisk(newGlucose, newSystolic);
 
     onDispatchEvent?.(
       createStreamEvent({
@@ -158,20 +126,19 @@ export const NcdsScreen: React.FC<NcdsScreenProps> = ({
         tag: "BLoC::Event",
         name: "UpdateVitalsEvent",
         stateName: `RiskEvaluatedState(${computed.score}/15)`,
-        details: `Glucose: ${newGlucose} mg/dL, BP: ${newSystolic}/80 mmHg ➔ ${computed.tier}`,
+        details: `Glucose: ${newGlucose} mg/dL, BP: ${newSystolic}/80 mmHg ➔ ${LEVEL_STYLE[computed.level].tier}`,
         payload: {
           glucose: newGlucose,
           bloodPressure: `${newSystolic}/80`,
           totalScore: computed.score,
-          riskTier: computed.tier,
+          riskTier: LEVEL_STYLE[computed.level].tier,
           flags: {
-            diabetes: computed.diabetesRisk,
-            hypertension: computed.hypertensionRisk,
-            heart: computed.heartRisk,
+            diabetes: computed.diabetes,
+            hypertension: computed.hypertension,
+            heart: computed.heart,
           },
           evaluatedOn: "client (BLoC)",
         },
-        latencyMs: 0.6,
       }),
     );
   };
@@ -192,19 +159,18 @@ export const NcdsScreen: React.FC<NcdsScreenProps> = ({
           patientRef: "VHV-PAT-0941",
           status: "Submitted",
         },
-        latencyMs: 1.2,
       }),
     );
   };
 
   const diseases: { id: string; title: string; level: RiskLevel }[] = [
-    { id: "dm", title: t("เบาหวาน", "Diabetes"), level: risk.diabetesRisk },
+    { id: "dm", title: t("เบาหวาน", "Diabetes"), level: risk.diabetes },
     {
       id: "ht",
       title: t("ความดันโลหิตสูง", "Hypertension"),
-      level: risk.hypertensionRisk,
+      level: risk.hypertension,
     },
-    { id: "cvd", title: t("โรคหัวใจ", "Heart disease"), level: risk.heartRisk },
+    { id: "cvd", title: t("โรคหัวใจ", "Heart disease"), level: risk.heart },
     {
       id: "bmi",
       title: t("โรคอ้วน (BMI 22.4)", "Obesity (BMI 22.4)"),

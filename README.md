@@ -21,7 +21,7 @@ npm install
 npm run dev
 ```
 
-Before a pull request, run:
+Needs Node 24, which runs the TypeScript tests directly. Before a pull request, run:
 
 ```bash
 npx tsc --noEmit
@@ -34,6 +34,7 @@ npm run build
 
 - `src/data/` — all text, facts and numbers (never in components)
 - `src/components/` — page sections and the phone mockup
+- [`docs/resume/`](docs/resume/README.md) — source of the two resume PDFs
 - [`AGENTS.md`](AGENTS.md) — rules for working on the code
 - [`PRODUCT.md`](PRODUCT.md) · [`DESIGN.md`](DESIGN.md) — audience, claims, palette and motion
 

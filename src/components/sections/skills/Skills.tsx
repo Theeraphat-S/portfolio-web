@@ -93,7 +93,6 @@ export const Skills: React.FC = () => {
             {lead.skills.map((skill) => (
               <li
                 key={skill.name}
-                data-cursor-text="SKILL"
                 className="border-t border-line pt-3.5 space-y-1 min-w-0"
               >
                 <span className="text-sm font-semibold text-zinc-100 block">

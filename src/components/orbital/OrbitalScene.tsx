@@ -223,6 +223,9 @@ const OrbitalScene: React.FC<OrbitalSceneProps> = ({
       request();
     };
     const onLost = () => {
+      cancelled = true;
+      renderer = null;
+      cancelAnimationFrame(raf);
       onMoves(false);
       setFailed(true);
     };
