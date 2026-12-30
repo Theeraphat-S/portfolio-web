@@ -12,7 +12,11 @@ import {
   Trash2,
 } from "../icons/Icons";
 import { BLoCStreamEvent } from "../../types/stream";
-import { DART_SNIPPETS } from "../../data/dartCodeSnippets";
+import {
+  DART_SNIPPETS,
+  SAMPLE_CODE_LABEL,
+  SAMPLE_CODE_NOTICE,
+} from "../../data/dartCodeSnippets";
 import { useLanguage } from "../../context/LanguageContext";
 import { useDialog } from "../../hooks/useDialog";
 import { useTransientFlag } from "../../hooks/useTransientFlag";
@@ -139,7 +143,7 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
                   }`}
                 >
                   <Code2 className="w-3.5 h-3.5 shrink-0" />
-                  <span>{t("Dart Source Code", "Dart Source")}</span>
+                  <span>{t("โค้ด Dart ตัวอย่าง", "Dart sample")}</span>
                 </button>
 
                 <button
@@ -267,14 +271,17 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
               {activeTab === "code" && snippet && (
                 <div className="space-y-3">
                   <div className="p-3 rounded-xl bg-white/[0.02] border border-line text-zinc-300 text-xs">
-                    <p className="font-sans font-normal">
+                    <p className="mb-2 font-sans text-white">
+                      <span className="mr-2 inline-block rounded border border-primary/30 bg-primary/10 px-1.5 py-0.5 font-semibold text-primary">
+                        {SAMPLE_CODE_LABEL[lang]}
+                      </span>
+                      {SAMPLE_CODE_NOTICE[lang]}
+                    </p>
+                    <p className="font-sans font-normal leading-relaxed">
                       {lang === "th"
                         ? snippet.explanationTh
                         : snippet.explanationEn}
                     </p>
-                    <span className="text-xs text-primary block mt-1">
-                      File: {snippet.filePath}
-                    </span>
                   </div>
 
                   <div className="p-4 rounded-lg bg-deck-well border border-line overflow-x-auto text-[11.5px] leading-relaxed font-mono text-zinc-300">

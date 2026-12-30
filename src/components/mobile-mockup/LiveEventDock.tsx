@@ -54,7 +54,7 @@ export const LiveEventDock: React.FC<LiveEventDockProps> = ({
             onPointerEnter={onPrefetchDrawer}
             onFocus={onPrefetchDrawer}
             data-cursor-text="DART"
-            aria-label={t("ดูโค้ด Flutter/Dart", "View Dart Source Code")}
+            aria-label={t("ดูโค้ด Dart ตัวอย่าง", "View Dart code sample")}
             className="min-h-11 lg:min-h-7 pointer-coarse:min-h-11 px-2.5 lg:px-2 rounded-md whitespace-nowrap bg-primary/10 hover:bg-signal/10 text-primary hover:text-signal border border-primary/30 hover:border-signal/30 text-xs font-semibold transition flex items-center gap-1 cursor-pointer"
           >
             <Code2 className="w-2.5 h-2.5" />

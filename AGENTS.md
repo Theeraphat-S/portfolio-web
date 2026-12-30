@@ -65,7 +65,7 @@ src/
 │   └── StoryScrollContext.tsx    # Active chapter, story position, URL hash
 ├── data/                         # SINGLE SOURCE OF TRUTH (Never hardcode in components)
 │   ├── chapters.ts               # Story chapters, labels and bridge lines
-│   ├── dartCodeSnippets.ts       # Production Dart/BLoC code samples for DevTools
+│   ├── dartCodeSnippets.ts       # Sample Dart for DevTools, labelled as samples, never company code
 │   ├── experiences.ts            # Career history, internships, and academic roles
 │   ├── personal.ts               # Contact info, bio, academic reference, and degree
 │   ├── projects.ts               # Flagship project metrics and case study content
