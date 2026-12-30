@@ -2,6 +2,7 @@ import React from "react";
 import { useLanguage } from "../../../../context/LanguageContext";
 import { getMetricValue } from "../../../../lib/utils";
 import { ArchitectureLayer, ProjectItem } from "../../../../types";
+import { ProjectVersions } from "../ProjectVersions";
 
 interface ProjectModalBodyProps {
   project: ProjectItem;
@@ -114,6 +115,13 @@ export const ProjectModalBody: React.FC<ProjectModalBodyProps> = ({
           <p className="text-base leading-relaxed text-zinc-200 max-w-prose">
             {problem}
           </p>
+        </section>
+      )}
+
+      {project.versions && (
+        <section className="space-y-4">
+          <SectionTitle>{t("เวอร์ชันของแอป", "The versions")}</SectionTitle>
+          <ProjectVersions versions={project.versions} />
         </section>
       )}
 

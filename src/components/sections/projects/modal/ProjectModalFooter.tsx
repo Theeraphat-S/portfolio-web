@@ -42,7 +42,11 @@ export const ProjectModalFooter: React.FC<ProjectModalFooterProps> = ({
             className="btn-editorial btn-editorial-outline btn-sm cursor-pointer"
           >
             <Github className="w-3.5 h-3.5" />
-            <span>{t("โปรไฟล์ GitHub", "GitHub profile")}</span>
+            <span>
+              {project.repositoryType === "public"
+                ? t("ดูซอร์สโค้ดบน GitHub", "Source on GitHub")
+                : t("โปรไฟล์ GitHub", "GitHub profile")}
+            </span>
           </a>
         )}
         <button

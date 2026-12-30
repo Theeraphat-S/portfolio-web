@@ -25,6 +25,7 @@ import { useMediaQuery } from "../../../hooks/useMediaQuery";
 import { useBeatScrub } from "../../../hooks/useBeatScrub";
 import { BilingualStack } from "../../BilingualStack";
 import { ChunkBoundary } from "../../ChunkBoundary";
+import { ProjectVersions } from "./ProjectVersions";
 import { createChunk } from "../../../lib/lazyChunk";
 
 const drawerChunk = createChunk(
@@ -615,6 +616,8 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
             ))}
           </div>
         )}
+
+        {project.versions && <ProjectVersions versions={project.versions} />}
 
         <div>
           <button

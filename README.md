@@ -12,6 +12,8 @@ A Thai / English portfolio for a junior Flutter developer. Each project is told 
 | **Pinto app** · internship, 2026         | Web menus in a WebView with a native cart, plus Chat Streaks saved through the Profile API     | Flutter, WebView, REST     |
 | **Retail POS** · internship, 2026        | Checkout keeps working offline with a SQLite queue that replays without double charges         | Flutter, SQLite, REST      |
 
+The NCDs app has two versions. The row above is the field-tested one, and its code is private. The [offline version](https://github.com/Theeraphat-S/ncd-screening-mobile) (2026) is open source, stores records in on-device SQLite and uses demo data only.
+
 ## Run it
 
 ```bash

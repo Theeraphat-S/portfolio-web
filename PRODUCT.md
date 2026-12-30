@@ -57,6 +57,7 @@ Every flagship project is structured around 3 canonical architectural beats that
 - **Beat 2 — Deterministic Engine**: Deterministic on-device clinical risk algorithm evaluating Diabetes, Hypertension, Cardiac, and Obesity risk tiers, so no one adds up scores by hand.
 - **Beat 3 — Persistence & Infrastructure**: Validated screening records submitted through the REST API into a central MySQL database, with one-touch PDF report generation for village health volunteers (VHVs). The app has no local database; only scoring runs without the network.
 - **Verified Outcome**: Screening time reduced from 10–15 min down to 3–5 min per patient; risk scores calculated automatically on the device; 4 disease groups supported.
+- **Two versions**: Everything above describes the field-tested 2025 version, whose code is private. The 2026 offline version ([`ncd-screening-mobile`](https://github.com/Theeraphat-S/ncd-screening-mobile), public) keeps records in on-device SQLite, with no server or sync and demo data only. Never credit the field test or the 3–5 min figure to the offline version.
 
 ### 2. Pinto Logistics Commercial App (Internship at Fakduay Logistics, 2026)
 

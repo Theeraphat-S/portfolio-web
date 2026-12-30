@@ -14,6 +14,16 @@ export interface ArchitectureLayer {
   mine: boolean;
 }
 
+export interface ProjectVersion {
+  nameTh: string;
+  nameEn: string;
+  yearTh: string;
+  yearEn: string;
+  noteTh: string;
+  noteEn: string;
+  repoUrl?: string;
+}
+
 export type ProjectCategory = "mobile" | "system" | "featured";
 
 export interface ProjectItem {
@@ -46,6 +56,7 @@ export interface ProjectItem {
   architectureTh: string;
   architectureEn: string;
   layers?: ArchitectureLayer[];
+  versions?: ProjectVersion[];
   githubUrl?: string;
   repositoryType?: "public" | "private" | "commercial";
   repositoryNoticeTh?: string;

@@ -1,5 +1,8 @@
 import { ProjectItem } from "../types";
 
+const NCDS_OFFLINE_REPO =
+  "https://github.com/Theeraphat-S/ncd-screening-mobile";
+
 export const projectsData: ProjectItem[] = [
   {
     id: "ncds-screening",
@@ -133,10 +136,35 @@ export const projectsData: ProjectItem[] = [
         mine: true,
       },
     ],
-    githubUrl: "https://github.com/Theeraphat-S",
-    repositoryType: "private",
-    repositoryNoticeTh: "ซอร์สโค้ดวิจัยและสาธารณสุขชุมชน (Private Codebase)",
-    repositoryNoticeEn: "Community healthcare research, private codebase",
+    versions: [
+      {
+        nameTh: "เวอร์ชันทดสอบภาคสนาม",
+        nameEn: "Field-tested version",
+        yearTh: "2568",
+        yearEn: "2025",
+        noteTh:
+          "เวอร์ชันที่ case study นี้เล่า ทดสอบกับ อสม. และลดเวลาคัดกรองจาก 10–15 เหลือ 3–5 นาที บันทึกผลลง MySQL ส่วนกลางผ่าน REST API จึงต้องมีเน็ตตอนบันทึก ซอร์สโค้ดไม่เปิดเผย",
+        noteEn:
+          "The one this case study covers. Tested with VHVs, it cut screening from 10–15 to 3–5 minutes. Records go to a central MySQL database over a REST API, so saving needs a connection. The code is private.",
+      },
+      {
+        nameTh: "เวอร์ชันออฟไลน์",
+        nameEn: "Offline version",
+        yearTh: "2569",
+        yearEn: "2026",
+        noteTh:
+          "เก็บข้อมูลทั้งหมดใน SQLite บนเครื่อง จึงใช้งานได้โดยไม่ต้องมีเน็ต ตอนนี้ใช้ข้อมูลจำลอง ยังไม่มีเซิร์ฟเวอร์หรือการซิงก์ และกำลังเตรียมนำร่อง",
+        noteEn:
+          "Keeps every record in SQLite on the device, so it works without a connection. It runs on demo data for now, with no server or sync yet, while I prepare a pilot.",
+        repoUrl: NCDS_OFFLINE_REPO,
+      },
+    ],
+    githubUrl: NCDS_OFFLINE_REPO,
+    repositoryType: "public",
+    repositoryNoticeTh:
+      "เวอร์ชันออฟไลน์เปิดซอร์สโค้ด ส่วนเวอร์ชันทดสอบภาคสนามไม่เปิดเผย",
+    repositoryNoticeEn:
+      "The offline version is open source. The field-tested one is private.",
   },
   {
     id: "pinto-app",
