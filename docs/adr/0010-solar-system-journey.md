@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted. Supersedes decisions 1 and 4 of ADR 0008 (instrument-drawn Earth, one orbital pass) and removes the Chapter Atmosphere of ADR 0006 and ADR 0007. The rest of ADR 0008 (hand-written WebGL, no dependency, loaded last, Save-Data) still holds.
+Accepted. Supersedes decisions 1 and 4 of ADR 0008 (instrument-drawn Earth, one orbital pass) and removes the Chapter Atmosphere of ADR 0006 and ADR 0007. Decision 7 and the rejected orbit animation are superseded by ADR 0011. The rest of ADR 0008 (hand-written WebGL, no dependency, loaded last, Save-Data) still holds.
 
 ## Context
 

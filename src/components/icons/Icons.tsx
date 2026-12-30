@@ -57,6 +57,16 @@ export const User = createIcon(
 );
 export const UserRound = User;
 
+export const Pause = createIcon(
+  "Pause",
+  <>
+    <line x1="5.5" y1="3.5" x2="5.5" y2="12.5" />
+    <line x1="10.5" y1="3.5" x2="10.5" y2="12.5" />
+  </>,
+);
+
+export const Play = createIcon("Play", <path d="M5 3 L12.5 8 L5 13 Z" />);
+
 export const X = createIcon(
   "X",
   <>

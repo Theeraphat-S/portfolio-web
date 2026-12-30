@@ -20,6 +20,8 @@ import { willPlayPreloader } from "./lib/intro";
 export const App: React.FC = () => {
   const [playIntro] = useState(willPlayPreloader);
   const [heroReady, setHeroReady] = useState(!playIntro);
+  const [skyMoves, setSkyMoves] = useState(false);
+  const [skyPaused, setSkyPaused] = useState(false);
   const handleLift = useCallback(() => setHeroReady(true), []);
 
   return (
@@ -38,7 +40,11 @@ export const App: React.FC = () => {
           <ScrollProgressBar className="h-px bg-signal/70 2xl:hidden" />
 
           <div className="min-h-[100dvh] relative bg-void text-ink selection:bg-primary selection:text-void flex flex-col font-sans overflow-x-clip">
-            <OrbitalBackdrop ready={heroReady} />
+            <OrbitalBackdrop
+              ready={heroReady}
+              paused={skyPaused}
+              onMoves={setSkyMoves}
+            />
 
             <StoryProgress />
 
@@ -47,7 +53,12 @@ export const App: React.FC = () => {
               tabIndex={-1}
               className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16 short:pt-6 pb-20 sm:pb-32 outline-none"
             >
-              <Hero ready={heroReady} />
+              <Hero
+                ready={heroReady}
+                skyMoves={skyMoves}
+                skyPaused={skyPaused}
+                onToggleSky={() => setSkyPaused((paused) => !paused)}
+              />
               <AboutBento />
               <Projects />
               <Skills />

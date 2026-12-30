@@ -94,6 +94,15 @@ interface Track {
 
 const NEPTUNE_ARRIVES = 1.2;
 
+/** Radians a second for a planet of speed 1: Mercury circles in about a minute, Neptune in nine. */
+const ORBIT_RATE = 0.04;
+/** Degrees a second a chapter planet turns. Earth holds still so the Chiang Mai pin stays in view. */
+const SPIN_RATE = 2;
+/** Page column, its padding and the Hero summary (max-w-6xl, lg:px-8, max-w-xl). */
+const COLUMN = 1152;
+const SUMMARY_RIGHT = 32 + 576;
+const HEADLINE_TOP = 204;
+
 const TRACKS: Track[] = [
   {
     name: "neptune",
@@ -206,10 +215,13 @@ export interface JourneyInput {
   wide: boolean;
   fadeIn: number;
   swing: number;
+  /** Seconds of idle motion so far; 0 is the composed still. */
+  time?: number;
 }
 
 export function sceneAt(input: JourneyInput): Scene {
   const { position, width, height, scrolled, wide, fadeIn, swing } = input;
+  const time = input.time ?? 0;
   const p = Math.min(Math.max(position, 0), 6);
   const unit = wide ? height : Math.min(width, 560);
   const scene: Scene = { system: null, back: [], sun: null, front: [] };
@@ -235,7 +247,17 @@ export function sceneAt(input: JourneyInput): Scene {
       ];
     };
     const phaseOf = (planet: (typeof PLANETS)[number]) =>
-      planet.phase * DEG + planet.speed * (p * 0.9 - swing * 1.6);
+      planet.phase * DEG +
+      planet.speed * (p * 0.9 - swing * 1.6 + time * ORBIT_RATE);
+    const copyRight = wide
+      ? Math.max(0, (width - COLUMN) / 2) + SUMMARY_RIGHT
+      : Math.min(width * 0.8, 560);
+    /** 1 clear of the Hero copy, 0 behind it (a phone keeps a faint trace). */
+    const clearOf = (px: number, py: number, r: number) => {
+      const beside = (px - r - copyRight) / 60;
+      const above = (HEADLINE_TOP - scrolled - py - r) / 40;
+      return mix(wide ? 0 : 0.35, 1, smooth(clamp01(Math.max(beside, above))));
+    };
 
     const neptune = PLANETS[PLANETS.length - 1];
     const offset = place(neptune.orbit, phaseOf(neptune));
@@ -269,7 +291,7 @@ export function sceneAt(input: JourneyInput): Scene {
       y,
       r: (wide ? 0.105 : phone ? 0.15 : 0.12) * reach * scale,
       alpha: others,
-      spin: p * 20,
+      spin: p * 20 + time * SPIN_RATE,
       pitch: 0,
       roll: 0,
       light: [0, 0, 1],
@@ -293,20 +315,22 @@ export function sceneAt(input: JourneyInput): Scene {
       const [fadeAxis, fadeFrom, fadeTo] = scene.system.fade;
       const px = x + ox * scale;
       const py = y - oy * scale;
-      const shown = smooth(
-        clamp01(((fadeAxis ? py : px) - fadeFrom) / (fadeTo - fadeFrom)),
-      );
+      const r = planet.r * reach * scale;
+      const shown =
+        smooth(
+          clamp01(((fadeAxis ? py : px) - fadeFrom) / (fadeTo - fadeFrom)),
+        ) * clearOf(px, py, r);
       (far > 0 ? scene.back : scene.front).push({
         name: planet.name,
         x: px,
         y: py,
-        r: planet.r * reach * scale,
+        r,
         alpha: isNeptune
           ? fadeIn * mix(shown, target[4], zoom) * (1 - 2.4 * zoom * (1 - zoom))
           : others * shown,
         spin: isNeptune
-          ? TRACKS[0].spin[0] + (p - 1) * TRACKS[0].spin[1]
-          : p * 90,
+          ? TRACKS[0].spin[0] + (p - 1) * TRACKS[0].spin[1] + time * SPIN_RATE
+          : p * 90 + time * SPIN_RATE * 5,
         pitch,
         roll: bodyRoll,
         light,
@@ -330,7 +354,10 @@ export function sceneAt(input: JourneyInput): Scene {
       y: key[2] * height,
       r: key[3] * unit,
       alpha: key[4] * fadeIn,
-      spin: track.spin[0] + (p - chapter - 0.7) * track.spin[1],
+      spin:
+        track.spin[0] +
+        (p - chapter - 0.7) * track.spin[1] +
+        (track.name === "earth" ? 0 : time * SPIN_RATE),
       pitch,
       roll,
       light: track.light,

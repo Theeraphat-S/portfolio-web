@@ -17,6 +17,8 @@ const SAMPLE_FRAMES = 30;
 const FADE_MS = 900;
 const SWING_MS = 4500;
 const DRIFT = 0.12;
+// Idle motion is slow, so every other 60 Hz frame is enough.
+const IDLE_FRAME_MS = 30;
 // The page column: max-w-6xl in App.tsx.
 const COPY_WIDTH = 1152;
 
@@ -43,18 +45,31 @@ const { homeCity } = personalData;
 const PIN = lonLatToVec(homeCity.lon, homeCity.lat);
 const PIN_LABEL = `${homeCity.code} · ${homeCity.lat.toFixed(2)}°N ${homeCity.lon.toFixed(2)}°E`;
 
-const OrbitalScene: React.FC<{ ready: boolean }> = ({ ready }) => {
+export interface OrbitalSceneProps {
+  ready: boolean;
+  paused: boolean;
+  /** Whether the sky moves on its own, so there is something to pause. */
+  onMoves: (moves: boolean) => void;
+}
+
+const OrbitalScene: React.FC<OrbitalSceneProps> = ({
+  ready,
+  paused,
+  onMoves,
+}) => {
   const { position } = useStoryScroll();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const readyRef = useRef(ready);
+  const pausedRef = useRef(paused);
   const requestRef = useRef<() => void>(() => {});
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     readyRef.current = ready;
+    pausedRef.current = paused;
     requestRef.current();
-  }, [ready]);
+  }, [ready, paused]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -82,6 +97,8 @@ const OrbitalScene: React.FC<{ ready: boolean }> = ({ ready }) => {
     let startedAt = -1;
     let lastFrame = 0;
     let scrolled = false;
+    let wasScrolled = false;
+    let clock = 0;
     let samples: number[] = [];
     let level = 0;
     let rest = -1;
@@ -101,12 +118,15 @@ const OrbitalScene: React.FC<{ ready: boolean }> = ({ ready }) => {
       height = canvas.clientHeight || window.innerHeight;
       const dpr = level >= 1 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       renderer?.resize(width, height, dpr);
+      // Resizing clears the canvas, so the next frame may not be skipped.
+      lastFrame = 0;
       request();
     };
 
     const stepDown = () => {
       level += 1;
       samples = [];
+      onMoves(!isStill());
       resize();
     };
 
@@ -116,6 +136,17 @@ const OrbitalScene: React.FC<{ ready: boolean }> = ({ ready }) => {
       if (startedAt < 0) startedAt = now;
       const still = isStill();
       const elapsed = reduced.matches ? Infinity : now - startedAt;
+      const moves = !still && !pausedRef.current;
+      const sinceLast = lastFrame ? now - lastFrame : 0;
+
+      if (moves && lastFrame && !scrolled && elapsed > SWING_MS) {
+        const covered = "dialogOpen" in document.documentElement.dataset;
+        if (covered || sinceLast < IDLE_FRAME_MS) {
+          request();
+          return;
+        }
+      }
+      if (moves) clock += Math.min(sinceLast, 100) / 1000;
 
       const p = still ? restAt(position.get()) : position.get();
       rest = still ? p : -1;
@@ -130,6 +161,7 @@ const OrbitalScene: React.FC<{ ready: boolean }> = ({ ready }) => {
         wide: wide.matches,
         fadeIn,
         swing: 1 - easeOut(elapsed / SWING_MS),
+        time: still ? 0 : clock,
       });
       const half = Math.min(1, COPY_WIDTH / width) / 2;
       // The Hero keeps its right side as open sky around the Sun.
@@ -142,6 +174,7 @@ const OrbitalScene: React.FC<{ ready: boolean }> = ({ ready }) => {
           (level >= 1 ? 0.5 : 1),
         drift: still ? 0 : (window.scrollY / height) * DRIFT,
         copy: [0.5 - half, 0.5 + half - openSky],
+        time: still ? 0 : clock,
       });
 
       const earth = p > 4.5 && scene.front.find((b) => b.name === "earth");
@@ -157,8 +190,9 @@ const OrbitalScene: React.FC<{ ready: boolean }> = ({ ready }) => {
         pin.style.opacity = "0";
       }
 
-      if (scrolled && !still && elapsed > FADE_MS) {
-        if (lastFrame && now - lastFrame < 250) samples.push(now - lastFrame);
+      // Idle frames are spaced out on purpose; only back-to-back scroll frames show the device's speed.
+      if (scrolled && wasScrolled && !still && elapsed > FADE_MS) {
+        if (lastFrame && sinceLast < 250) samples.push(sinceLast);
         if (samples.length >= SAMPLE_FRAMES) {
           const mean =
             samples.reduce((sum, ms) => sum + ms, 0) / samples.length;
@@ -166,10 +200,15 @@ const OrbitalScene: React.FC<{ ready: boolean }> = ({ ready }) => {
           if (mean > SLOW_FRAME_MS) stepDown();
         }
       }
+      wasScrolled = scrolled;
       scrolled = false;
       lastFrame = now;
 
-      if (elapsed < FADE_MS || (elapsed < SWING_MS && p < 1 && !still)) {
+      if (
+        moves ||
+        elapsed < FADE_MS ||
+        (elapsed < SWING_MS && p < 1 && !still)
+      ) {
         request();
       }
     }
@@ -179,17 +218,25 @@ const OrbitalScene: React.FC<{ ready: boolean }> = ({ ready }) => {
       scrolled = true;
       request();
     };
-    const onLost = () => setFailed(true);
+    const onReduced = () => {
+      onMoves(!isStill());
+      request();
+    };
+    const onLost = () => {
+      onMoves(false);
+      setFailed(true);
+    };
 
     const unsubscribe = position.on("change", onScroll);
     window.addEventListener("resize", resize);
     wide.addEventListener("change", request);
-    reduced.addEventListener("change", request);
+    reduced.addEventListener("change", onReduced);
     canvas.addEventListener("webglcontextlost", onLost);
 
     if (import.meta.env.DEV) {
       (window as Window & { __orbital?: object }).__orbital = {
         level: () => level,
+        clock: () => clock,
         stepDown,
       };
     }
@@ -202,6 +249,7 @@ const OrbitalScene: React.FC<{ ready: boolean }> = ({ ready }) => {
         return;
       }
       renderer = created;
+      onMoves(!isStill());
       resize();
       const response = await fetch(COASTLINE_URL);
       if (!response.ok) return;
@@ -216,14 +264,15 @@ const OrbitalScene: React.FC<{ ready: boolean }> = ({ ready }) => {
 
     return () => {
       cancelled = true;
+      onMoves(false);
       cancelAnimationFrame(raf);
       unsubscribe();
       window.removeEventListener("resize", resize);
       wide.removeEventListener("change", request);
-      reduced.removeEventListener("change", request);
+      reduced.removeEventListener("change", onReduced);
       canvas.removeEventListener("webglcontextlost", onLost);
     };
-  }, [position]);
+  }, [position, onMoves]);
 
   if (failed) return null;
 

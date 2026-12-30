@@ -20,7 +20,7 @@ The product is the professional portfolio and interactive engineering showcase f
 
 Unlike generic entry-level portfolios filled with static screenshots or tutorial clones, this platform demonstrates production-proven Flutter engineering through a **scroll-led interactive case study story**:
 
-- **NCDs Risk Screening App**: Client-side BLoC risk scoring (no network round-trip) with records submitted to MySQL via REST API, for medical screening (reducing screening time by >60% and human error to 0%) through deterministic BLoC calculation.
+- **NCDs Risk Screening App**: Client-side BLoC risk scoring (no network round-trip) with records submitted to MySQL via REST API, for medical screening (reducing screening time by >60% and removing hand-added scores) through deterministic BLoC calculation.
 - **Pinto Logistics App** (Fakduay internship): Hybrid WebView menus in a Flutter shell, gamified Chat Streaks, and Profile API sync.
 - **Retail POS Module** (Fakduay internship): Checkout that keeps working offline via a local SQLite queue, replayed with idempotent retries on reconnect.
 
@@ -54,9 +54,9 @@ Every flagship project is structured around 3 canonical architectural beats that
 ### 1. NCDs Risk Screening Mobile App (Senior Capstone Project, 2025)
 
 - **Beat 1 — Presentation & Intake**: Zero-latency client-side vitals validation (glucose, blood pressure) via BLoC Presentation Layer without network dependency.
-- **Beat 2 — Deterministic Engine**: Deterministic on-device clinical risk algorithm evaluating Diabetes, Hypertension, Cardiac, and Obesity risk tiers, eliminating human calculation error by 100%.
+- **Beat 2 — Deterministic Engine**: Deterministic on-device clinical risk algorithm evaluating Diabetes, Hypertension, Cardiac, and Obesity risk tiers, so no one adds up scores by hand.
 - **Beat 3 — Persistence & Infrastructure**: Validated screening records submitted through the REST API into a central MySQL database, with one-touch PDF report generation for village health volunteers (VHVs). The app has no local database; only scoring runs without the network.
-- **Verified Outcome**: Screening time reduced from 10–15 min down to 3–5 min per patient; 100% calculation accuracy; 4 disease groups supported.
+- **Verified Outcome**: Screening time reduced from 10–15 min down to 3–5 min per patient; risk scores calculated automatically on the device; 4 disease groups supported.
 
 ### 2. Pinto Logistics Commercial App (Internship at Fakduay Logistics, 2026)
 

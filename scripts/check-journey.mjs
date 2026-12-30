@@ -28,6 +28,30 @@ for (const [width, height, wide] of SIZES) {
 
   assert.equal([...at(0).back, ...at(0).front].length, 8, "eight planets");
 
+  if (wide) {
+    // Idle orbits run for as long as the page is open; none may light up behind the Hero copy.
+    const right = Math.max(0, (width - 1152) / 2) + 608;
+    for (let time = 0; time < 1200; time += 2) {
+      const { back, front } = sceneAt({
+        position: 0,
+        width,
+        height,
+        wide,
+        scrolled: 0,
+        fadeIn: 1,
+        swing: 0,
+        time,
+      });
+      for (const { name, x, y, r, alpha } of [...back, ...front]) {
+        const behind = x - r < right && y + r > 204;
+        assert.ok(
+          !behind || alpha < 0.05,
+          `${width}x${height} after ${time}s: ${name} is behind the copy`,
+        );
+      }
+    }
+  }
+
   let before = null;
   for (let p = 1.2; p <= 6; p += 0.01) {
     const scene = at(p);

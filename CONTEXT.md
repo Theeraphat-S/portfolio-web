@@ -19,7 +19,7 @@ The horizontal line in the viewport where content counts as being read: 40% down
 
 **Orbital Backdrop**:
 Fixed WebGL layer behind the page (`src/components/orbital/`): stars and a procedural solar system. `journey.ts` maps **Story Position** to poses, `renderer.ts` draws them. Hand-written WebGL, lazy-loaded after load; reduced motion and slow frames get one still per chapter, Save-Data and missing WebGL get none (ADR 0010).
-_Avoid_: Photo textures, a visitor theme switch, idle animation, planets whose lit side sits under copy.
+_Avoid_: Photo textures, a visitor theme switch, idle motion without the pause button, planets whose lit side sits under copy.
 
 **World**:
 The planet a chapter belongs to (`world` in `src/data/chapters.ts`), ordered inbound: Sun, Neptune, Saturn, Jupiter, Mars, Earth. Shown by `PlanetGlyph` in the eyebrow, rail and menu. The chapter label stays the name people navigate by.

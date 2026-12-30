@@ -1,6 +1,7 @@
 import React, { Suspense, useEffect, useState } from "react";
 import { ChunkBoundary } from "../ChunkBoundary";
 import { createChunk } from "../../lib/lazyChunk";
+import type { OrbitalSceneProps } from "./OrbitalScene";
 
 export const ORBITAL_BACKDROP_ENABLED = true;
 
@@ -11,7 +12,7 @@ const prefersSaveData = () =>
   (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
     ?.saveData === true;
 
-export const OrbitalBackdrop: React.FC<{ ready: boolean }> = ({ ready }) => {
+export const OrbitalBackdrop: React.FC<OrbitalSceneProps> = (props) => {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -40,7 +41,7 @@ export const OrbitalBackdrop: React.FC<{ ready: boolean }> = ({ ready }) => {
   return (
     <ChunkBoundary>
       <Suspense fallback={null}>
-        <OrbitalScene ready={ready} />
+        <OrbitalScene {...props} />
       </Suspense>
     </ChunkBoundary>
   );

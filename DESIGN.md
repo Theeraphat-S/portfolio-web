@@ -242,7 +242,7 @@ Surfaces rely on glassmorphism and edge reflection rather than deep opaque drop-
 - **Story:** An inbound trip on **Story Position**. Hero: the Sun, eight planets and their orbits, scrolling with the copy and then zooming into Neptune. Approach: Neptune. Selected work: Saturn, which shrinks into the right margin beside the case studies. Capabilities: Jupiter. Experience: Mars. Contact: Earth, with the Chiang Mai pin and one mono label (`CNX · 18.79°N 98.99°E`, LG+ only).
 - **Light:** Planets sit at the right edge and are lit from the upper right, so copy crosses the night side. Check contrast in both languages when moving one; Thai headlines run longer.
 - **Orbits:** 1.1px `ink` lines, brightest just behind each planet, fading out before the Hero copy at LG+.
-- **Motion:** Still when the page is still; it renders on scroll, resize and one 4.5 s entrance in which the planets coast to rest. Reduced motion shows one still per chapter.
+- **Motion:** Never fully still (ADR 0011): stars twinkle, the Hero planets orbit, chapter planets turn, the corona shimmers and Earth's clouds drift while Chiang Mai stays put. It draws at about 30 fps when idle and every frame while scrolling, holds while a dialog is open, and stops with the pause button beside the language control. Planets fade before they reach the Hero copy. Reduced motion shows one still per chapter and no button.
 - **Phones and tablets:** The same trip with smaller, fainter poses (`narrow` in `journey.ts`) and fewer stars.
 - **Degrade ladder:** Save-Data never loads it. No WebGL or a lost context leaves no canvas. Scroll frames averaging over 20ms step down to half the stars at DPR 1, then to one still per chapter. DPR is capped at 2. The `ORBITAL_BACKDROP_ENABLED` flag turns it off.
 
@@ -302,7 +302,7 @@ Surfaces rely on glassmorphism and edge reflection rather than deep opaque drop-
 
 ### Do:
 
-- **Do** anchor every claim with verified metrics (e.g. `100% Accuracy`, `60-120 FPS`, `4 Semesters`).
+- **Do** anchor every claim with verified metrics (e.g. `3–5 min`, `4 Semesters`), and never an absolute such as `100%` without the test behind it.
 - **Do** wrap code terms, architecture patterns, and technical keywords in monospace styling (`font-mono`).
 - **Do** respect `prefers-reduced-motion` across all spring physics, particle systems, and 3D tilts.
 - **Do** maintain bilingual typography balance, ensuring line wraps and heights look natural in both Thai and English.

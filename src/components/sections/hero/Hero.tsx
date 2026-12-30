@@ -7,6 +7,8 @@ import {
   ArrowDown,
   MapPin,
   Github,
+  Pause,
+  Play,
 } from "../../icons/Icons";
 import { useLanguage } from "../../../context/LanguageContext";
 import { CHAPTER_OFFSET, scrollToElement } from "../../../lib/lenis";
@@ -18,9 +20,17 @@ const COMMIT_DELAY = 0.45;
 
 interface HeroProps {
   ready?: boolean;
+  skyMoves: boolean;
+  skyPaused: boolean;
+  onToggleSky: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ ready = true }) => {
+export const Hero: React.FC<HeroProps> = ({
+  ready = true,
+  skyMoves,
+  skyPaused,
+  onToggleSky,
+}) => {
   const { lang, t, toggleLang } = useLanguage();
   const heroRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
@@ -72,7 +82,24 @@ export const Hero: React.FC<HeroProps> = ({ ready = true }) => {
             </h1>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Keeps its space while hidden, so the row never shifts. */}
+            <button
+              type="button"
+              onClick={onToggleSky}
+              aria-label={
+                skyPaused
+                  ? t("เล่นภาพเคลื่อนไหวพื้นหลัง", "Play background animation")
+                  : t("หยุดภาพเคลื่อนไหวพื้นหลัง", "Pause background animation")
+              }
+              className={`chip btn-press size-11 justify-center text-zinc-400 hover:text-white hover:border-primary transition shrink-0 max-sm:order-last ${skyMoves ? "" : "invisible"}`}
+            >
+              {skyPaused ? (
+                <Play className="w-4 h-4" />
+              ) : (
+                <Pause className="w-4 h-4" />
+              )}
+            </button>
             <button
               type="button"
               onClick={toggleLang}

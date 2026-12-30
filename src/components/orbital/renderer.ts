@@ -13,6 +13,8 @@ export interface FrameInput {
   drift: number;
   /** Left and right edge of the copy column (0–1); stars dim inside it. */
   copy: [left: number, right: number];
+  /** Seconds of idle motion so far. */
+  time: number;
 }
 
 const STAR_VS = `
@@ -21,6 +23,7 @@ attribute vec2 aLook;
 uniform float uDrift;
 uniform float uDpr;
 uniform vec2 uCopy;
+uniform float uTime;
 varying float vAlpha;
 void main() {
   float y = fract(aStar.y - uDrift * aStar.z);
@@ -28,7 +31,9 @@ void main() {
   gl_PointSize = max(aLook.x * uDpr, 1.0);
   float inCopy = smoothstep(uCopy.x - 0.03, uCopy.x + 0.03, aStar.x)
     * (1.0 - smoothstep(uCopy.y - 0.03, uCopy.y + 0.03, aStar.x));
-  vAlpha = aLook.y * mix(1.0, 0.3, inCopy);
+  float seed = fract(sin(dot(aStar.xy, vec2(12.9898, 78.233))) * 43758.5453);
+  float twinkle = 1.0 + 0.55 * sin(uTime * (0.7 + 1.6 * seed) + seed * 6.2831853);
+  vAlpha = min(aLook.y * twinkle, 1.0) * mix(1.0, 0.3, inCopy);
 }`;
 
 const STAR_FS = `
@@ -117,6 +122,7 @@ uniform mat3 uToBody;
 uniform sampler2D uNoise;
 uniform sampler2D uLand;
 uniform float uHasLand;
+uniform float uTime;
 varying vec2 vP;
 
 // Two neighbouring slices sit in the two channels, so one fetch gives smooth 3D noise.
@@ -180,7 +186,7 @@ vec3 surface(vec3 q, out float water) {
   vec3 color = mix(sea, ground, land);
   float ice = smoothstep(0.96, 1.0, abs(q.y) + relief * 0.06);
   color = mix(color, vec3(0.72, 0.79, 0.86), ice);
-  float cloud = smoothstep(0.5, 0.78, fbm(q * vec3(3.2, 5.6, 3.2) + fbm(q * 4.0) * 1.3));
+  float cloud = smoothstep(0.5, 0.78, fbm(q * vec3(3.2, 5.6, 3.2) + fbm(q * 4.0) * 1.3 + vec3(uTime * 0.03, 0.0, 0.0)));
   water = (1.0 - land) * (1.0 - cloud) * (1.0 - ice);
   return mix(color, vec3(0.93, 0.95, 0.98), cloud * 0.72);
 #endif
@@ -234,7 +240,7 @@ void main() {
   float grain = fbm(q0 * 5.0 + 1.6 * fbm(q0 * 14.0));
   vec3 hot = mix(uBase, vec3(1.0, 0.94, 0.8), 0.25 + 0.6 * pow(n.z, 0.7));
   vec3 body = hot * (0.86 + 0.28 * grain);
-  float rays = 0.82 + 0.36 * noise(vec3(normalize(vP + 0.0001) * 3.0, 1.0));
+  float rays = 0.82 + 0.36 * noise(vec3(normalize(vP + 0.0001) * 3.0, 1.0) + vec3(0.0, 0.0, uTime * 0.25));
   float reach = clamp((r - 1.0) / (uExtent - 1.0), 0.0, 1.0);
   float corona = exp(-(max(r, 1.0) - 1.0) * 2.6) * pow(1.0 - reach, 2.0) * 0.5 * rays;
   vec4 color = mix(vec4(uBase * corona + dither, corona * 0.6), vec4(body, 1.0), disc);
@@ -399,6 +405,7 @@ export async function createRenderer(
   let width = 1;
   let height = 1;
   let dpr = 1;
+  let seconds = 0;
 
   gl.disable(gl.DEPTH_TEST);
   gl.enable(gl.BLEND);
@@ -455,6 +462,7 @@ export async function createRenderer(
     // Small discs need a wider quad or their soft edge is cut square.
     gl.uniform1f(bodies.u("uExtent"), Math.max(extent, 1 + 1.5 / body.r));
     gl.uniform1f(bodies.u("uAlpha"), body.alpha);
+    gl.uniform1f(bodies.u("uTime"), seconds);
     gl.uniform3fv(bodies.u("uBase"), palette[body.name]);
     gl.uniform3fv(bodies.u("uNight"), palette.void);
     const length = Math.hypot(...body.light) || 1;
@@ -499,7 +507,8 @@ export async function createRenderer(
       hasLand = true;
     },
 
-    render({ scene, starAlpha, starShare, drift, copy }) {
+    render({ scene, starAlpha, starShare, drift, copy, time }) {
+      seconds = time;
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
 
@@ -512,6 +521,7 @@ export async function createRenderer(
         gl.uniform1f(stars.u("uDrift"), drift);
         gl.uniform1f(stars.u("uDpr"), dpr);
         gl.uniform2fv(stars.u("uCopy"), copy);
+        gl.uniform1f(stars.u("uTime"), time);
         gl.uniform3fv(stars.u("uColor"), palette.ink);
         gl.uniform1f(stars.u("uAlpha"), starAlpha);
         gl.drawArrays(gl.POINTS, 0, Math.floor(starCount * starShare));
