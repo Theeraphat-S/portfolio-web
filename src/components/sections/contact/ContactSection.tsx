@@ -159,10 +159,7 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section
-      id="contact"
-      className="pt-12 pb-12 sm:pt-24 sm:pb-16 border-b border-line"
-    >
+    <section id="contact" className="pt-12 sm:pt-24">
       <m.div
         initial="hidden"
         whileInView="visible"
@@ -404,8 +401,8 @@ export const ContactSection: React.FC = () => {
                       onChange={(e) => updateField("name", e.target.value)}
                       placeholder={
                         lang === "th"
-                          ? "เช่น สมชาย, บริษัท เอบีซี"
-                          : "e.g. Jane Lee, Acme Studio"
+                          ? "เช่น ปวีณา, ทีมแอปโรงพยาบาล"
+                          : "e.g. Paweena, hospital app team"
                       }
                       className={inputClass(!!errors.name)}
                     />

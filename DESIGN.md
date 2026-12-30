@@ -38,7 +38,7 @@ typography:
     lineHeight: 1.6
     letterSpacing: "normal"
   label:
-    fontFamily: "JetBrains Mono, monospace"
+    fontFamily: "JetBrains Mono, IBM Plex Sans Thai, monospace"
     fontSize: "0.75rem"
     fontWeight: 500
     lineHeight: 1.4
@@ -145,7 +145,7 @@ Primary Blue (`#5a86ff`) carries actions and key text, while Electric Cyan (`#40
 
 **Display Font:** Outfit, with IBM Plex Sans Thai and sans-serif fallback  
 **Body Font:** Outfit, with IBM Plex Sans Thai and sans-serif fallback  
-**Label/Mono Font:** JetBrains Mono, monospace
+**Label/Mono Font:** JetBrains Mono, with IBM Plex Sans Thai for Thai glyphs (JetBrains Mono has none)
 
 **Character:** Technical elegance meets geometric structure. Clean Latin letterforms harmonize naturally with IBM Plex Sans Thai for bilingual recruiter readability, while JetBrains Mono provides surgical engineering accuracy.
 

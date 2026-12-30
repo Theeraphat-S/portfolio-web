@@ -100,7 +100,7 @@
     --font-sans:
       "Outfit", "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont,
       sans-serif;
-    --font-mono: "JetBrains Mono", monospace;
+    --font-mono: "JetBrains Mono", "IBM Plex Sans Thai", monospace;
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     --dur-fast: 160ms;
     --dur-base: 250ms;

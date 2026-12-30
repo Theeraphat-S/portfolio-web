@@ -38,9 +38,9 @@ export const projectsData: ProjectItem[] = [
     evidenceEn:
       "Usability field tests with healthcare workers and VHVs revealed confusion around technical lab thresholds. We redesigned inputs into visual range sliders with color-coded risk bands and automatic unit conversions.",
     outcomeTh:
-      "ลดเวลาคัดกรองต่อคนลงเหลือ < 3-5 นาที จากเดิม 10-15 นาทีตอนบันทึกด้วยมือ คะแนนความเสี่ยงที่คำนวณได้ตรงกับเกณฑ์ประเมินทางการแพทย์ทุกครั้ง (แม่นยำ 100%) และออกรายงานสรุปผลได้ทันทีหลังคัดกรอง",
+      "ลดเวลาคัดกรองต่อคนลงเหลือ 3–5 นาที จากเดิม 10–15 นาทีตอนบันทึกด้วยมือ คะแนนความเสี่ยงที่คำนวณได้ตรงกับเกณฑ์ประเมินทางการแพทย์ทุกครั้ง (แม่นยำ 100%) และออกรายงานสรุปผลได้ทันทีหลังคัดกรอง",
     outcomeEn:
-      "Screening now takes < 3-5 mins per patient, down from 10-15 mins on paper. Risk scores match the clinical scoring criteria every time (100% accuracy), and the summary report is ready as soon as screening ends.",
+      "Screening now takes 3–5 mins per patient, down from 10–15 mins on paper. Risk scores match the clinical scoring criteria every time (100% accuracy), and the summary report is ready as soon as screening ends.",
     highlightsTh: [
       "พัฒนา Front-end ด้วย Flutter & Dart โดยใช้ BLoC จัดการ State",
       "จัดการฐานข้อมูล MySQL ที่เก็บผลคัดกรองของผู้ป่วย",
@@ -66,9 +66,9 @@ export const projectsData: ProjectItem[] = [
       {
         labelTh: "เวลาคัดกรอง",
         labelEn: "Screening time",
-        value: "< 3-5 min",
-        valueTh: "< 3-5 นาที",
-        valueEn: "< 3-5 min",
+        value: "3–5 min",
+        valueTh: "3–5 นาที",
+        valueEn: "3–5 min",
       },
       {
         labelTh: "ความแม่นยำคะแนน",

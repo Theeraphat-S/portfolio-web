@@ -11,6 +11,8 @@ export interface FrameInput {
   starAlpha: number;
   starShare: number;
   drift: number;
+  /** Left and right edge of the copy column (0–1); stars dim inside it. */
+  copy: [left: number, right: number];
 }
 
 const STAR_VS = `
@@ -18,12 +20,15 @@ attribute vec3 aStar;
 attribute vec2 aLook;
 uniform float uDrift;
 uniform float uDpr;
+uniform vec2 uCopy;
 varying float vAlpha;
 void main() {
   float y = fract(aStar.y - uDrift * aStar.z);
   gl_Position = vec4(aStar.x * 2.0 - 1.0, 1.0 - y * 2.0, 0.0, 1.0);
   gl_PointSize = max(aLook.x * uDpr, 1.0);
-  vAlpha = aLook.y;
+  float inCopy = smoothstep(uCopy.x - 0.03, uCopy.x + 0.03, aStar.x)
+    * (1.0 - smoothstep(uCopy.y - 0.03, uCopy.y + 0.03, aStar.x));
+  vAlpha = aLook.y * mix(1.0, 0.3, inCopy);
 }`;
 
 const STAR_FS = `
@@ -494,7 +499,7 @@ export async function createRenderer(
       hasLand = true;
     },
 
-    render({ scene, starAlpha, starShare, drift }) {
+    render({ scene, starAlpha, starShare, drift, copy }) {
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
 
@@ -506,6 +511,7 @@ export async function createRenderer(
         attribute(look, 2, 20, 12);
         gl.uniform1f(stars.u("uDrift"), drift);
         gl.uniform1f(stars.u("uDpr"), dpr);
+        gl.uniform2fv(stars.u("uCopy"), copy);
         gl.uniform3fv(stars.u("uColor"), palette.ink);
         gl.uniform1f(stars.u("uAlpha"), starAlpha);
         gl.drawArrays(gl.POINTS, 0, Math.floor(starCount * starShare));

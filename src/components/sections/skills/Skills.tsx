@@ -64,7 +64,7 @@ export const Skills: React.FC = () => {
           variants={FADE_UP}
           className="rounded-xl bg-surface border border-line p-5 sm:p-6 lg:p-8 space-y-6"
         >
-          <div className="pb-4 border-b border-line space-y-1.5">
+          <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-primary font-semibold">
                 {t(LEAD_META.labelTh, LEAD_META.labelEn)}

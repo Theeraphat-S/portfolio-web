@@ -17,6 +17,8 @@ const SAMPLE_FRAMES = 30;
 const FADE_MS = 900;
 const SWING_MS = 4500;
 const DRIFT = 0.12;
+// The page column: max-w-6xl in App.tsx.
+const COPY_WIDTH = 1152;
 
 const token = (name: keyof Palette) =>
   name === "ink" || name === "void" ? `--color-${name}` : `--planet-${name}`;
@@ -129,6 +131,9 @@ const OrbitalScene: React.FC<{ ready: boolean }> = ({ ready }) => {
         fadeIn,
         swing: 1 - easeOut(elapsed / SWING_MS),
       });
+      const half = Math.min(1, COPY_WIDTH / width) / 2;
+      // The Hero keeps its right side as open sky around the Sun.
+      const openSky = wide.matches ? half * (1 - clamp01(p)) : 0;
       renderer.render({
         scene,
         starAlpha: fadeIn / faint,
@@ -136,6 +141,7 @@ const OrbitalScene: React.FC<{ ready: boolean }> = ({ ready }) => {
           Math.min(1, (width * height) / STARS_FULL_AREA) *
           (level >= 1 ? 0.5 : 1),
         drift: still ? 0 : (window.scrollY / height) * DRIFT,
+        copy: [0.5 - half, 0.5 + half - openSky],
       });
 
       const earth = p > 4.5 && scene.front.find((b) => b.name === "earth");
