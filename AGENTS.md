@@ -24,59 +24,8 @@ Single-context repository layout using [`CONTEXT.md`](CONTEXT.md), [`DESIGN.md`]
 
 ## 🛠️ Stack & Tooling
 
-- **Core Framework**: React 19, TypeScript 5.8+, Vite 6
-- **Styling**: Tailwind CSS v4, CSS Variables, JetBrains Mono & Outfit / IBM Plex Sans Thai
-- **Animation & Motion**: Motion (for React) with spring physics and reduced motion fallbacks
-- **Smooth Scroll**: Lenis 1.1+ integrated via custom provider (`src/lib/lenis.ts`)
+- **Smooth Scroll**: the Lenis provider is `src/components/SmoothScroll.tsx`; scroll helpers live in `src/lib/lenis.ts`
 - **Icons**: IconMCP set in `src/components/icons/Icons.tsx` (outline, 16-unit grid; names match the old lucide ones) & custom Iconsax component sets
-
----
-
-## 📂 Architecture & Directory Map
-
-```
-src/
-├── components/
-│   ├── mobile-mockup/            # In-browser mobile device shell & devtools
-│   │   ├── DevToolsDrawer.tsx    # Simulated BLoC event log and Dart samples
-│   │   ├── LiveEventDock.tsx     # Reactive event telemetry dock below device frame
-│   │   ├── NcdsScreen.tsx        # Simulated NCDs medical screening interface
-│   │   ├── PintoScreen.tsx       # Simulated Pinto logistics & chat streak interface
-│   │   └── PosScreen.tsx         # Simulated retail POS checkout interface
-│   ├── sections/
-│   │   ├── hero/                 # Editorial hero display, badges, & language control
-│   │   ├── about/                # Glassmorphic bento grid & live Chiang Mai clock
-│   │   ├── projects/             # Selected work section
-│   │   │   ├── EditorialCaseStudy.tsx # Sticky scrollytelling runway & devtools sync
-│   │   │   ├── Projects.tsx           # Project jump nav & modal manager
-│   │   │   └── modal/                 # Deep architectural case study modal dialogs
-│   │   ├── skills/               # Interactive competency matrix
-│   │   ├── experience/           # Work history, internships, and TA credentials
-│   │   └── contact/              # Direct contact reach-out with canvas confetti
-│   ├── orbital/                  # Orbital Backdrop: lazy WebGL solar system, one planet per chapter (ADR 0010)
-│   ├── PlanetGlyph.tsx           # Small planet marker used by eyebrows, rail and menu
-│   ├── ChapterBridge.tsx         # Chapter lead line lit word by word on scroll
-│   ├── StoryProgress.tsx         # Fixed vertical avionics chapter tracker
-│   ├── ScrollProgressBar.tsx     # Top reading progress bar (hidden from 1440px, where the StoryProgress rail shows)
-│   ├── SmoothScroll.tsx          # Lenis smooth scroll provider
-│   └── Footer.tsx                # Minimalist editorial footer
-├── context/
-│   ├── LanguageContext.tsx       # Centralized bilingual state (TH / EN)
-│   └── StoryScrollContext.tsx    # Active chapter, story position, URL hash
-├── data/                         # SINGLE SOURCE OF TRUTH (Never hardcode in components)
-│   ├── chapters.ts               # Story chapters, labels and bridge lines
-│   ├── dartCodeSnippets.ts       # Sample Dart for DevTools, labelled as samples, never company code
-│   ├── experiences.ts            # Career history, internships, and academic roles
-│   ├── personal.ts               # Contact info, bio, academic reference, and degree
-│   ├── projects.ts               # Flagship project metrics and case study content
-│   ├── scrollytellingBeats.ts    # 3-beat architectural milestones (BEATS_BY_PROJECT)
-│   └── skills.ts                 # Categorized technical skills & proficiency levels
-├── types/
-│   ├── portfolio.ts              # Core data model interfaces (ProjectItem, StoryBeat)
-│   └── stream.ts                 # Telemetry interfaces (BLoCStreamEvent)
-├── App.tsx                       # Main application shell with story flow
-└── main.tsx                      # Application mount point
-```
 
 ---
 
@@ -86,6 +35,7 @@ src/
 
 - **Never** hardcode project descriptions, personal details, contact addresses, or metric numbers directly within JSX/TSX presentation components.
 - All copy, stats, and achievements must originate from the centralized datasets in [`src/data/`](src/data/).
+- The Dart in [`dartCodeSnippets.ts`](src/data/dartCodeSnippets.ts) is sample code and stays labelled as such; never put company code there.
 - When adding or modifying project content, update both [`src/data/projects.ts`](src/data/projects.ts) and [`src/data/scrollytellingBeats.ts`](src/data/scrollytellingBeats.ts). If the change touches projects, jobs, dates or contact details, update both files in [`docs/resume/`](docs/resume/README.md) and rebuild the PDFs too.
 
 ### 2. The Zero-Shift Bilingual Rule
@@ -96,17 +46,18 @@ src/
 ### 3. The 3-Beat Scrollytelling Pattern
 
 - Flagship projects in [`EditorialCaseStudy.tsx`](src/components/sections/projects/EditorialCaseStudy.tsx) rely on a standardized 3-beat progression:
-  1. `Presentation & Intake`: UI form validation, live scanner, or tracking initialization.
-  2. `Deterministic Engine`: Clinical risk calculation, gamification multiplier, or cart state machine.
-  3. `Persistence & Infrastructure`: SQLite offline commit, WebView platform bridge, or ESC/POS printer stream.
+  1. `Presentation & Intake`: vitals form, WebView menu, or cart.
+  2. `Deterministic Engine`: risk scoring, chat streaks, or the offline SQLite queue.
+  3. `Persistence & Infrastructure`: REST submission, Profile API sync, or idempotent retry.
+- [`PRODUCT.md`](PRODUCT.md) has the facts behind each beat and the claims to avoid.
 - Each beat change must emit exactly one typed `BLoCStreamEvent` to [`LiveEventDock.tsx`](src/components/mobile-mockup/LiveEventDock.tsx), scrolling down or up. Scroll drives beats through [`useBeatScrub`](src/hooks/useBeatScrub.ts); see [ADR 0006](docs/adr/0006-scroll-driven-story.md).
 - Keep the desktop page within its length budget (14.6 viewports at 1440×900): pinned scenes reuse existing scroll distance instead of adding to it, and nothing pins below `lg` or under reduced motion.
 
 ### 4. Component Hygiene
 
-- Delete components that stop being used; git history keeps them. The old `Navbar.tsx`, `MobileMockup.tsx`, `ProjectCard.tsx` and `reactbits/` went this way on 30 Dec 2026.
-- `Preloader.tsx` is active again as the space-themed opening ([ADR 0009](docs/adr/0009-space-opening.md)). Keep its guards: once per session, skipped on any click, key or scroll, on deep links, with reduced motion and with Save-Data.
-- **Do not** bring those components back without explicit user instruction. The active interface is governed by [`StoryProgress.tsx`](src/components/StoryProgress.tsx) and the Hero eyebrow control deck.
+- Delete components that stop being used; git history keeps them. **Do not** bring back `Navbar.tsx`, `MobileMockup.tsx`, `ProjectCard.tsx` or `reactbits/` without explicit user instruction.
+- `Preloader.tsx` is the space-themed opening ([ADR 0009](docs/adr/0009-space-opening.md)). Keep its guards: once per session, skipped on any click, key or scroll, on deep links, with reduced motion and with Save-Data.
+- The active interface is governed by [`StoryProgress.tsx`](src/components/StoryProgress.tsx) and the Hero eyebrow control deck.
 
 ### 5. Accessibility & Motion Guidelines
 
