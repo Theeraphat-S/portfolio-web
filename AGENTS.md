@@ -25,7 +25,7 @@ Single-context repository layout using [`CONTEXT.md`](CONTEXT.md), [`DESIGN.md`]
 ## 🛠️ Stack & Tooling
 
 - **Smooth Scroll**: the Lenis provider is `src/components/SmoothScroll.tsx`; scroll helpers live in `src/lib/lenis.ts`
-- **Icons**: IconMCP set in `src/components/icons/Icons.tsx` (outline, 16-unit grid; names match the old lucide ones) & custom Iconsax component sets
+- **Icons**: IconMCP set in `src/components/icons/Icons.tsx` (outline, 16-unit grid; names match the old lucide ones)
 
 ---
 

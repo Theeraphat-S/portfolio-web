@@ -9,7 +9,6 @@ import React, {
 import { m, useReducedMotion } from "motion/react";
 import { BEAT_COMMIT, FADE_UP, IN_VIEW } from "../../../lib/motion";
 import { scrollToElement } from "../../../lib/lenis";
-import { ArrowUpRight, Terminal } from "../../icons/Icons";
 import { getMetricValue } from "../../../lib/utils";
 import { simTimestamp } from "../../../lib/streamUtils";
 import { useLanguage } from "../../../context/LanguageContext";
@@ -66,10 +65,7 @@ const TECH_KEYWORD_REGEX = new RegExp(`(${TECH_KEYWORDS.join("|")})`, "gi");
 const highlightTerms = (text: string): React.ReactNode[] =>
   text.split(TECH_KEYWORD_REGEX).map((part, pIdx) =>
     TECH_KEYWORDS.some((kw) => kw.toLowerCase() === part.toLowerCase()) ? (
-      <span
-        key={pIdx}
-        className="text-white font-medium border-b border-primary/40 pb-[0.5px]"
-      >
+      <span key={pIdx} className="text-white font-medium">
         {part}
       </span>
     ) : (
@@ -590,13 +586,11 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
         />
 
         {project.metrics && project.metrics.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-3 border-y border-line sm:py-3.5 divide-y sm:divide-y-0 sm:divide-x divide-line">
+          <div className="grid grid-cols-1 sm:grid-flow-col sm:auto-cols-fr sm:grid-cols-none border-y border-line sm:py-4 divide-y sm:divide-y-0 sm:divide-x divide-line">
             {project.metrics.map((metric, mIdx) => (
               <div
                 key={mIdx}
-                className={`flex items-baseline justify-between gap-4 py-2.5 sm:block sm:py-0 sm:space-y-1 min-w-0 ${
-                  mIdx === 0 ? "sm:pr-4" : mIdx === 1 ? "sm:px-4" : "sm:pl-4"
-                }`}
+                className="flex items-baseline justify-between gap-4 py-3 sm:block sm:px-4 sm:py-0 sm:first:pl-0 sm:last:pr-0 sm:space-y-1 min-w-0"
               >
                 <BilingualStack
                   as="span"
@@ -606,7 +600,7 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
                 />
                 <BilingualStack
                   as="span"
-                  className="text-xs sm:text-sm font-mono font-semibold text-zinc-200 block break-words text-right sm:text-left"
+                  className="text-sm font-semibold tabular-nums text-zinc-200 block break-words text-right sm:text-left"
                   th={getMetricValue(metric, "th")}
                   en={getMetricValue(metric, "en")}
                 />
@@ -624,15 +618,9 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
             onPointerEnter={onPrefetch}
             onFocus={onPrefetch}
             aria-haspopup="dialog"
-            className="group/cta btn-lift relative inline-flex items-center justify-center gap-2.5 min-w-[170px] max-lg:min-h-11 pointer-coarse:min-h-11 pl-5 pr-1.5 py-1 rounded-lg bg-surface border-[1.5px] border-edge hover:border-signal text-zinc-200 hover:text-white text-sm font-sans transition shadow-hard-sm cursor-pointer"
+            className="btn-editorial btn-editorial-outline btn-sm min-w-[170px] cursor-pointer"
           >
-            <Terminal className="w-3.5 h-3.5 text-zinc-400 group-hover/cta:text-signal transition-colors" />
-            <span className="font-semibold">
-              {t("อ่าน case study", "View case study")}
-            </span>
-            <span aria-hidden="true" className="cta-icon bg-white/[0.06]">
-              <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 group-hover/cta:text-signal transition-colors" />
-            </span>
+            {t("อ่าน case study", "View case study")}
           </button>
           {project.storeLinks && <StoreLinks links={project.storeLinks} />}
         </div>
@@ -654,46 +642,44 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
       whileInView="visible"
       viewport={IN_VIEW}
       variants={FADE_UP}
-      className="bezel [--bezel-radius:1.5rem] relative backdrop-blur-md"
+      className="relative rounded-2xl border border-line bg-deck/90 p-6 backdrop-blur-md sm:p-10 lg:p-12"
     >
-      <div className="bezel-core bg-deck/90 border border-line hover:border-signal/30 transition-[border-color] duration-(--dur-slow) p-[1.125rem] sm:p-[2.125rem] lg:p-[2.625rem]">
-        {isPinned ? (
-          <div className="grid grid-cols-12 gap-10 xl:gap-14 items-start">
-            {isReversed && storyColumn}
-            <div className="col-span-5 self-start sticky top-16">
-              <div
-                ref={deviceRef}
-                style={{
-                  transform: `scale(${deviceFit.scale})`,
-                  transformOrigin: "top center",
-                  marginBottom: deviceFit.height * (deviceFit.scale - 1),
-                }}
-              >
-                {renderDeviceMockup()}
-              </div>
-            </div>
-            {!isReversed && storyColumn}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 lg:items-start">
-            <div className="lg:col-span-7">{renderProjectHeader()}</div>
+      {isPinned ? (
+        <div className="grid grid-cols-12 gap-10 xl:gap-14 items-start">
+          {isReversed && storyColumn}
+          <div className="col-span-5 self-start sticky top-16">
             <div
-              ref={(el) => {
-                scrubTargetRef.current = el;
+              ref={deviceRef}
+              style={{
+                transform: `scale(${deviceFit.scale})`,
+                transformOrigin: "top center",
+                marginBottom: deviceFit.height * (deviceFit.scale - 1),
               }}
-              className="lg:col-span-5"
             >
-              <div ref={stageHeadRef}>
-                <div className="mb-4">{renderStageText()}</div>
-                {renderStepper()}
-              </div>
-              <div className="mt-6 sm:mt-8 flex justify-center">
-                {renderDeviceMockup()}
-              </div>
+              {renderDeviceMockup()}
             </div>
           </div>
-        )}
-      </div>
+          {!isReversed && storyColumn}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 lg:items-start">
+          <div className="lg:col-span-7">{renderProjectHeader()}</div>
+          <div
+            ref={(el) => {
+              scrubTargetRef.current = el;
+            }}
+            className="lg:col-span-5"
+          >
+            <div ref={stageHeadRef}>
+              <div className="mb-4">{renderStageText()}</div>
+              {renderStepper()}
+            </div>
+            <div className="mt-6 sm:mt-8 flex justify-center">
+              {renderDeviceMockup()}
+            </div>
+          </div>
+        </div>
+      )}
 
       {drawerLoaded && (
         <ChunkBoundary onError={handleDrawerError}>

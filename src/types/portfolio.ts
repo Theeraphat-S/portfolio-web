@@ -85,8 +85,6 @@ export interface ProjectItem {
   proofEn?: string;
 }
 
-export type ExperienceType = "internship" | "academic" | "speaker" | "ta";
-
 export interface ExperienceContribution {
   labelTh: string;
   labelEn: string;
@@ -106,9 +104,6 @@ export interface ExperienceItem {
   companyEn: string;
   locationTh: string;
   locationEn: string;
-  type: ExperienceType;
-  badgeTh: string;
-  badgeEn: string;
   descriptionTh: string;
   descriptionEn: string;
   contributions?: ExperienceContribution[];
@@ -140,7 +135,7 @@ export interface PersonalInfo {
   specialty: string;
   titleTh: string;
   titleEn: string;
-  /** Must appear in both taglines: the Hero underlines it. */
+  /** Must appear in both taglines: the Hero emphasises it. */
   mainStack: string;
   taglineTh: string;
   taglineEn: string;
@@ -229,6 +224,7 @@ export interface StoryChapter {
   world: ChapterWorld;
   labelTh: string;
   labelEn: string;
+  headline?: BilingualText;
   bridge?: BilingualText;
 }
 

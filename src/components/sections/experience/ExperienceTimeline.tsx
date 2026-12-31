@@ -1,18 +1,11 @@
-import React, { useRef } from "react";
+import React from "react";
 import { BilingualStack } from "../../BilingualStack";
 import { ChapterBridge } from "../../ChapterBridge";
-import { m, useScroll, useSpring, useReducedMotion } from "motion/react";
+import { m } from "motion/react";
 import { FADE_UP, IN_VIEW } from "../../../lib/motion";
-import {
-  Phone,
-  Mail,
-  MapPin,
-  Briefcase,
-  GraduationCap,
-  Presentation,
-} from "../../icons/Icons";
+import { Phone, Mail, MapPin } from "../../icons/Icons";
 import { useLanguage } from "../../../context/LanguageContext";
-import { portfolioData, bridgeFor } from "../../../data";
+import { portfolioData, bridgeFor, chapterFor } from "../../../data";
 import { ExperienceItem } from "../../../types";
 import { ChapterEyebrow } from "../../ChapterEyebrow";
 import { telHref } from "../../../lib/utils";
@@ -20,37 +13,7 @@ import { telHref } from "../../../lib/utils";
 export const ExperienceTimeline: React.FC = () => {
   const { lang } = useLanguage();
   const { experiences, personal } = portfolioData;
-  const shouldReduceMotion = useReducedMotion();
-
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start 75%", "end 65%"],
-  });
-
-  const smoothScaleY = useSpring(scrollYProgress, {
-    stiffness: 160,
-    damping: 26,
-    restDelta: 0.001,
-  });
-
-  const getCategoryIcon = (type: string, isActive: boolean) => {
-    const iconClass = `w-3.5 h-3.5 ${
-      isActive ? "text-primary" : "text-zinc-400 group-hover:text-signal"
-    } transition-colors`;
-
-    switch (type) {
-      case "internship":
-        return <Briefcase className={iconClass} />;
-      case "ta":
-      case "academic":
-        return <GraduationCap className={iconClass} />;
-      case "speaker":
-        return <Presentation className={iconClass} />;
-      default:
-        return <Briefcase className={iconClass} />;
-    }
-  };
+  const { headline } = chapterFor("timeline");
 
   return (
     <section
@@ -79,8 +42,8 @@ export const ExperienceTimeline: React.FC = () => {
         <BilingualStack
           as="h2"
           className="text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-tight"
-          th="ประสบการณ์"
-          en="Experience"
+          th={headline?.th}
+          en={headline?.en}
         />
         <ChapterBridge
           bridge={bridgeFor("timeline")}
@@ -88,22 +51,14 @@ export const ExperienceTimeline: React.FC = () => {
         />
       </m.div>
 
-      <div ref={timelineRef} className="relative">
+      <div className="relative">
         <div
           aria-hidden="true"
-          className="absolute left-4 md:left-[24%] top-3 bottom-6 w-px bg-white/[0.06] pointer-events-none"
-        />
-
-        <m.div
-          aria-hidden="true"
-          style={{ scaleY: shouldReduceMotion ? 1 : smoothScaleY }}
-          className="absolute left-4 md:left-[24%] top-3 bottom-6 w-px bg-gradient-to-b from-signal/70 to-transparent origin-top pointer-events-none"
+          className="absolute left-4 md:left-[24%] top-3 bottom-6 w-px bg-line pointer-events-none"
         />
 
         <div className="space-y-10">
           {experiences.map((exp: ExperienceItem, idx: number) => {
-            const isActive = idx === 0;
-
             const yearTh = exp.yearTh || exp.year;
             const yearEn = exp.yearEn || exp.year;
 
@@ -114,7 +69,7 @@ export const ExperienceTimeline: React.FC = () => {
                 whileInView="visible"
                 viewport={IN_VIEW}
                 variants={FADE_UP}
-                className="relative group pb-10 border-b border-line last:border-b-0 last:pb-0"
+                className="relative pb-10 border-b border-line last:border-b-0 last:pb-0"
               >
                 <div className="flex flex-col md:flex-row items-start">
                   <div className="md:w-[24%] pl-12 md:pl-0 md:pr-8 shrink-0 mb-4 md:mb-0 space-y-1.5">
@@ -132,20 +87,8 @@ export const ExperienceTimeline: React.FC = () => {
                       en={exp.periodEn}
                     />
 
-                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                      <span
-                        className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-mono   whitespace-nowrap ${
-                          isActive
-                            ? "bg-primary/10 text-primary border border-primary/25"
-                            : "bg-white/[0.03] text-zinc-400 border border-line"
-                        }`}
-                      >
-                        {lang === "th" ? exp.badgeTh : exp.badgeEn}
-                      </span>
-                    </div>
-
-                    <div className="text-xs text-zinc-400 font-mono flex items-start gap-1.5 pt-0.5">
-                      <MapPin className="w-3 h-3 mt-0.5 text-zinc-400 shrink-0" />
+                    <div className="text-sm text-zinc-400 flex items-start gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 mt-[0.2em] shrink-0" />
                       <div className="min-w-0">
                         <BilingualStack
                           as="span"
@@ -157,16 +100,12 @@ export const ExperienceTimeline: React.FC = () => {
                     </div>
                   </div>
 
-                  <div
+                  <span
                     aria-hidden="true"
-                    className={`absolute left-4 md:left-[24%] -translate-x-1/2 top-1.5 md:top-1 z-10 w-7 h-7 rounded-full bg-void flex items-center justify-center transition-colors duration-(--dur-base) ${
-                      isActive
-                        ? "border border-primary/60 "
-                        : "border border-white/10 group-hover:border-signal/40"
+                    className={`absolute left-4 md:left-[24%] -translate-x-1/2 top-2.5 size-2.5 rounded-full ring-4 ring-void ${
+                      idx === 0 ? "bg-primary" : "bg-zinc-600"
                     }`}
-                  >
-                    {getCategoryIcon(exp.type, isActive)}
-                  </div>
+                  />
 
                   <div className="md:w-[76%] pl-12 md:pl-10 flex-1 space-y-4">
                     <div className="space-y-0.5">
@@ -177,11 +116,7 @@ export const ExperienceTimeline: React.FC = () => {
                         en={exp.roleEn}
                       />
                       <BilingualStack
-                        className={`text-sm font-medium ${
-                          isActive
-                            ? "text-primary"
-                            : "text-zinc-400 group-hover:text-zinc-200"
-                        } transition-colors`}
+                        className="text-sm font-medium text-zinc-400"
                         th={exp.companyTh}
                         en={exp.companyEn}
                       />
@@ -196,7 +131,7 @@ export const ExperienceTimeline: React.FC = () => {
                     {exp.contributions && (
                       <ul
                         aria-label={lang === "th" ? "สิ่งที่ทำ" : "What I did"}
-                        className="space-y-2.5 max-w-2xl"
+                        className="space-y-3 max-w-2xl"
                       >
                         {exp.contributions.map((contrib) => (
                           <li
@@ -224,21 +159,12 @@ export const ExperienceTimeline: React.FC = () => {
                       </ul>
                     )}
 
-                    <div className="pt-2 border-t border-white/[0.04]">
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-zinc-400">
-                        <span className="text-xs font-semibold text-zinc-400 mr-0.5">
-                          {lang === "th" ? "ทักษะ" : "Skills"}
-                        </span>
-                        {exp.skills.map((skill) => (
-                          <span
-                            key={skill}
-                            className="hover:text-signal transition-colors font-medium"
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
+                    <p className="text-sm text-zinc-400 leading-relaxed">
+                      <span className="text-zinc-300">
+                        {lang === "th" ? "ทักษะ:" : "Skills:"}
+                      </span>{" "}
+                      {exp.skills.join(", ")}
+                    </p>
                   </div>
                 </div>
               </m.article>
@@ -253,14 +179,14 @@ export const ExperienceTimeline: React.FC = () => {
           whileInView="visible"
           viewport={IN_VIEW}
           variants={FADE_UP}
-          className="mt-10 sm:mt-14 p-6 sm:p-7 rounded-xl bg-surface border border-line flex flex-col md:flex-row md:items-center justify-between gap-6"
+          className="mt-10 sm:mt-14 p-6 rounded-xl bg-surface border border-line flex flex-col md:flex-row md:items-center justify-between gap-6"
         >
           <div className="space-y-1">
             <BilingualStack
               as="span"
               className="text-xs font-mono text-primary block font-medium"
-              th="การรับรองทางวิชาการ (ACADEMIC VERIFICATION)"
-              en="Academic verification & reference"
+              th="บุคคลอ้างอิงทางวิชาการ"
+              en="Academic reference"
             />
             <BilingualStack
               as="h4"

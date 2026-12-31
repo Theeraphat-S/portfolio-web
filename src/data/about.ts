@@ -12,7 +12,7 @@ export const aboutData: AboutContent = {
   headlineEn: {
     lead: "Still early in my career, ",
     highlight: "so I focus on the fundamentals",
-    rest: ": clear state, apps that cope with bad networks, and listening to the people who use them.",
+    rest: ": clear state, apps that cope with bad networks, and listening to the people who use them",
   },
   practiceTh:
     "ในทางปฏิบัติคือใช้ BLoC แยกตรรกะออกจาก UI ให้ติดตามและทดสอบ State ได้ง่าย เก็บข้อมูลไว้ในเครื่องและส่งคำขอซ้ำเมื่อเครือข่ายไม่เสถียร และสังเกตการ Rebuild ของ Widget กับการใช้ Memory เพื่อให้หน้าจอตอบสนองลื่นไหล",
@@ -52,8 +52,8 @@ export const aboutData: AboutContent = {
       detailTh: "ดูแลนักศึกษา 100+ คน ด้าน Frontend ฐานข้อมูล และตรรกะโปรแกรม",
       detailEn:
         "Helped 100+ students in Frontend, Database and Programming Logic",
-      periodTh: "2566 – 2568",
-      periodEn: "2023 – 2025",
+      periodTh: "2566–2568",
+      periodEn: "2023–2025",
     },
     {
       id: "speaker",

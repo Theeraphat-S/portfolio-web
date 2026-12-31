@@ -13,7 +13,7 @@ export const projectsData: ProjectItem[] = [
     year: "2568",
     yearTh: "2568",
     yearEn: "2025",
-    tag: "Healthcare Mobile App",
+    tag: "Healthcare mobile app",
     shortName: "NCDs Screening",
     origin: "capstone",
     proofTh: "ลดเวลาคัดกรองจาก 10–15 เหลือ 3–5 นาที ทดสอบภาคสนามกับ อสม.",
@@ -67,9 +67,9 @@ export const projectsData: ProjectItem[] = [
       {
         labelTh: "เวลาคัดกรอง",
         labelEn: "Screening time",
-        value: "3–5 min",
-        valueTh: "3–5 นาที",
-        valueEn: "3–5 min",
+        value: "3–5 min, was 10–15",
+        valueTh: "3–5 นาที จากเดิม 10–15",
+        valueEn: "3–5 min, was 10–15",
       },
       {
         labelTh: "การคิดคะแนน",
@@ -195,7 +195,7 @@ export const projectsData: ProjectItem[] = [
     year: "2569",
     yearTh: "2569",
     yearEn: "2026",
-    tag: "Commercial App Feature",
+    tag: "Commercial app feature",
     shortName: "Pinto App",
     origin: "internship",
     proofTh: "ส่งมอบเมนู WebView และ Chat Streaks ขึ้นแอปที่ใช้งานจริง",
@@ -245,15 +245,7 @@ export const projectsData: ProjectItem[] = [
       "Git / GitHub",
       "Agile",
     ],
-    metrics: [
-      { labelTh: "บทบาท", labelEn: "Role", value: "Mobile Intern" },
-      { labelTh: "กระบวนการ", labelEn: "Methodology", value: "Agile / Scrum" },
-      {
-        labelTh: "การทำงาน",
-        labelEn: "Execution",
-        value: "Shipped to production",
-      },
-    ],
+    metrics: [],
     architectureTh:
       "Feature-Driven Flutter Architecture with Modular State Management and WebView Bridge Controller",
     architectureEn:
@@ -323,7 +315,7 @@ export const projectsData: ProjectItem[] = [
     year: "2569",
     yearTh: "2569",
     yearEn: "2026",
-    tag: "Retail POS Module",
+    tag: "Retail POS module",
     shortName: "Retail POS",
     origin: "internship",
     proofTh: "คิดเงินต่อได้แม้เน็ตหลุด และไม่คิดเงินซ้ำเมื่อส่งคำขอซ้ำ",
@@ -386,13 +378,6 @@ export const projectsData: ProjectItem[] = [
         labelEn: "Deduplication",
         value: "Idempotency UUID",
       },
-      {
-        labelTh: "พัฒนาที่",
-        labelEn: "Built at",
-        value: "Fakduai internship",
-        valueTh: "ฝึกงานที่ฝากด้วย",
-        valueEn: "Fakduai internship",
-      },
     ],
     architectureTh:
       "Modular Client Architecture with Optimistic UI updates and resilient API request retry logic",
@@ -446,14 +431,14 @@ export const moreProjectsData: MoreProject[] = [
   {
     name: "WorkXP",
     descTh: "เปลี่ยนงานและนิสัยประจำวันให้เป็นการสู้บอสแบบเกม RPG 16 บิต",
-    descEn: "Turns daily tasks and habits into 16-bit RPG boss battles.",
+    descEn: "Turns daily tasks and habits into 16-bit RPG boss battles",
     tech: "Flutter, BLoC, Drift SQLite",
     url: "https://github.com/Theeraphat-S/workxp-mobile",
   },
   {
     name: "LevelUp Money Life",
     descTh: "แอปบันทึกรายรับรายจ่ายและงบประมาณ ที่มีเลเวลและเควสต์รายวัน",
-    descEn: "Expense and budget tracker with levels and daily quests.",
+    descEn: "Expense and budget tracker with levels and daily quests",
     tech: "Flutter, BLoC, Drift SQLite",
     url: "https://github.com/Theeraphat-S/levelup-money-life-mobile",
   },

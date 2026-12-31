@@ -96,7 +96,7 @@ export const PosScreen: React.FC<PosScreenProps> = ({
         tag: "CART_MUTATION",
         name: "UpdateCartItemEvent",
         stateName: "CartUpdatedState",
-        details: `SKU updated ➔ New Order Total: ฿${newTotal}`,
+        details: `SKU updated -> New Order Total: ฿${newTotal}`,
         payload: {
           itemsCount: updated.reduce((acc, i) => acc + i.qty, 0),
           totalAmount: newTotal,
@@ -123,7 +123,7 @@ export const PosScreen: React.FC<PosScreenProps> = ({
         tag: "BARCODE_SCAN",
         name: `BarcodeScannedEvent(${scanned.sku})`,
         stateName: "CartUpdatedState",
-        details: `Scanned ${scanned.sku} ➔ added to cart (฿${scanned.price})`,
+        details: `Scanned ${scanned.sku} -> added to cart (฿${scanned.price})`,
         payload: {
           sku: scanned.sku,
           price: scanned.price,
@@ -213,7 +213,7 @@ export const PosScreen: React.FC<PosScreenProps> = ({
           ? "TransactionCommittedState"
           : "OfflineEnqueuedState",
         details: isOnline
-          ? `Idempotency UUID: ${txId} ➔ 200 OK via REST API (฿${totalAmount})`
+          ? `Idempotency UUID: ${txId} -> 200 OK via REST API (฿${totalAmount})`
           : `No connection. Enqueued in SQLite queue (Pending Sync: ${nextQueue.length})`,
         payload: {
           idempotencyKey: txId,

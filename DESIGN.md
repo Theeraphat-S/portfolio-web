@@ -100,7 +100,7 @@ Primary Blue (`#5a86ff`) carries actions and key text, while Electric Cyan (`#40
 - **Scroll-Led Story Progression**: Continuous narrative journey where technical depth unfolds naturally through scroll-linked sticky runways and live BLoC stream mutations.
 - **Laser-Etched Precision**: Restrained 1px borders with subtle linear gradient transitions that outline containers without visual weight.
 - **Instrument Telemetry**: Monospace timestamps, sub-millisecond ping metrics, and status pulse indicators that ground claims in living system truth.
-- **Slab Rule**: The slab means "you can press this". Only controls (buttons, chips, jump links, form fields, linked contact tiles) have a drawn 1.5px `edge` outline (`#5a6d96`, 3:1 or better on void, surface and raised) and sit on a solid offset block in `slab` (`#2b4275`, `--shadow-hard-*`, no blur). Controls use an 8px radius, not pills. Hover lifts the control off its slab by 1–2px, and press sinks it into the slab (`translate(2px, 2px)`, shadow removed). Neither moves under reduced motion. Content containers (cards, tiles, panels, the case-study bezel) never carry a slab: they are a 1px `line` hairline on `surface`, so a block that casts a shadow is always clickable. Use `.chip` for toggles, tags and jump links, and `.badge-live` (emerald outline on a faintly tinted fill, no slab) for availability status. The structure is borrowed from neo-brutalist UI, but the colors stay Midnight Circuit.
+- **Slab Rule**: The slab means "you can press this". Only controls (buttons, chips, jump links, form fields, linked contact tiles) have a drawn 1.5px `edge` outline (`#5a6d96`, 3:1 or better on void, surface and raised) and sit on a solid offset block in `slab` (`#2b4275`, `--shadow-hard-*`, no blur). Controls use an 8px radius, not pills. Hover lifts the control off its slab by 1–2px, and press sinks it into the slab (`translate(2px, 2px)`, shadow removed). Neither moves under reduced motion. Content containers (cards, tiles, panels, case studies) never carry a slab: they are a 1px `line` hairline on `surface`, so a block that casts a shadow is always clickable. Use `.chip` for toggles, tags and jump links, and `.badge-live` (emerald outline on a faintly tinted fill, no slab) for availability status. The structure is borrowed from neo-brutalist UI, but the colors stay Midnight Circuit.
 
 ## Colors
 
@@ -116,7 +116,7 @@ Primary Blue (`#5a86ff`) carries actions and key text, while Electric Cyan (`#40
 
 ### Tertiary
 
-- **Telemetry Emerald** (`#10b981`): Availability status only — the "Open for Roles" pills in the hero and contact. It does not mark live streams, metrics or outcomes.
+- **Telemetry Emerald** (`#10b981`): Availability status only: the one "Open for roles" pill in the hero. The contact headline already says it, so there is no second pill there. It does not mark live streams, metrics or outcomes.
 - **Rose**: Form validation errors and failed actions only (the contact form, a failed copy). Destructive controls stay neutral.
 - **Categories** (e.g. the case study analysis cards) are told apart by label, icon and position, never by extra hues; there is no per-project accent color.
 - **Planets** (`--planet-*`): one color per body, for the Orbital Backdrop and `PlanetGlyph` only. Never on controls, text or cards.
@@ -136,6 +136,7 @@ Primary Blue (`#5a86ff`) carries actions and key text, while Electric Cyan (`#40
 
 **The 80 / 15 / 5 Rule.** Roughly 80% dark canvas and space, 15% surfaces and gray text, 5% blue and cyan. Accent color that spreads past that loses its pull.
 **The Blue Acts, Cyan Moves Rule.** Blue marks what is important or clickable at rest; cyan appears only when something moves, is hovered, or is live. Never set long body copy in either.
+**The No False Link Rule.** Only links and controls look or behave like them. Highlighted terms inside copy are `ink` at 500 with no underline, company names are `zinc-400`, and static text, cards and panels have no hover state.
 **The No Glow Rule.** Nothing glows: no text-shadow, colored box-shadow or colored drop-shadow on headlines, buttons, dots or cards. Depth comes from the void, surface and surface-raised steps plus hairlines. The case-study beat commit is the one lit moment, and it lights with opacity, not a halo. The Orbital Backdrop canvas is the one exception: the Sun's corona and the thin air on Earth and Neptune.
 **The Telemetry Heartbeat Rule.** Emerald (`#10b981`) is reserved for the availability status, never decorative text, metrics or live streams (those are cyan).
 **The Zero-Shift Bilingual Rule.** All text containers supporting Thai and English apply balanced line-heights, flex alignment, and explicit min-heights so toggling languages causes no layout shift.
@@ -157,12 +158,14 @@ Primary Blue (`#5a86ff`) carries actions and key text, while Electric Cyan (`#40
 - **Body** (400 Regular, `1rem` / `16px`, line-height `1.6`, letter-spacing `normal`, max-width `65-75ch`): Narrative descriptions, case study explanations, and career history.
 - **Label** (500 Medium mono, `0.75rem`–`0.8125rem`, letter-spacing `0.02em`, sentence case): Section eyebrows, system specs and telemetry labels. Only literal code tokens (BLoC event names such as `FORM_VALIDATED`) stay in capitals.
 
-Weights stop at 600. Hierarchy comes from size and color, not from heavier weights or capitals.
+Weights stop at 600. Hierarchy comes from size and color, not from heavier weights or capitals. Descriptions are 14px or larger; 12px is for labels, dates and captions.
 
 ### Named Rules
 
+**The Say It Once Rule.** A chapter heading never repeats its eyebrow: it says what only this portfolio can say (`headline` in `src/data/chapters.ts`). A metric strip holds only facts that the header above it does not already state, and a project with none has no strip. A figure that improved names what it improved from (`3–5 min, was 10–15`).  
+**The Date Range Rule.** Years join with an unspaced en dash (`2022–2026`), months with a spaced one (`Mar – Aug 2026`). Headings, labels and short descriptions end without a period.  
 **The Technical Eyebrow Rule.** Every chapter after the hero begins with a sentence-case monospace eyebrow, a muted number then the label in Primary Blue (`02 Approach` … `06 Contact`), followed by its planet and distance from the Sun in `muted`, rendered by `ChapterEyebrow`, which takes both number and label from `src/data/chapters.ts` so they match the StoryProgress tracker (Intro is 01). Sub-headings inside a chapter carry no number; only the 3 scrollytelling beats keep theirs (`01 Form & BLoC intake`), because the sequence is the story.  
-**The Mono Is For Data Rule.** JetBrains Mono sets short tokens: eyebrows, labels, numbers, dates, code and event names, and form values such as the email address. Anything with a verb (descriptions, notices, helper text, subtitles) is set in Outfit, so mono keeps meaning "this came from the system".  
+**The Mono Is For Data Rule.** JetBrains Mono sets short tokens: eyebrows, labels, numbers, dates, code and event names, and form values such as the email address. Anything with a verb (descriptions, notices, helper text, subtitles), places, skill lists and metric values are set in Outfit, so mono keeps meaning "this came from the system".  
 **The Dual-Script Baseline Rule.** Thai and Latin typefaces must share proportional leading and word-break rules (`overflow-wrap: break-word`, `word-break: break-word`) to prevent jagged layout shifts when switching languages.
 
 ## Layout & Spatial System
@@ -209,21 +212,15 @@ Surfaces rely on glassmorphism and edge reflection rather than deep opaque drop-
 - **Corner Style:** Rounded 12px (`rounded-xl`) or 16px (`rounded-2xl`).
 - **Background:** `rgba(15, 25, 44, 0.8)` with `backdrop-blur(20px)`.
 - **Border:** `1px solid #2d3b57`.
-- **Hover Treatment:** Border shifts to `rgba(64, 220, 255, 0.35)`; nothing moves or glows. A card that is itself a link is the exception and becomes a control (Slab Rule).
-- **Internal Padding:** `p-5 sm:p-6` for bento cards; `p-6 sm:p-8` for flagship case study containers.
+- **Frame:** One border per card. No tray or second frame around it.
+- **Hover Treatment:** None on a static card. A card that is itself a link becomes a control (Slab Rule).
+- **Internal Padding:** `p-5 sm:p-6` for ordinary cards, `p-6 sm:p-8` for the project modal, `p-6 sm:p-10 lg:p-12` for case studies.
 
-### Bezel Container (`.bezel` / `.bezel-core`)
+### Icons
 
-- **Use:** Key containers only: the contact email card and form panel, each case-study card and the project modal. Never a bezel inside a bezel, and never on ordinary bento cards or tiles.
-- **Structure:** The tray (`.bezel`) is a 1px `white/6%` hairline over a `white/2%` fill with 6px padding; the card inside (`.bezel-core`) keeps its `surface` fill and `line` border and adds a `white/6%` inset top highlight. Set the tray radius with `[--bezel-radius:1.5rem]` (default 1.25rem); the core radius follows it (tray minus 7px), so the curves stay concentric.
-- **Size:** The tray adds 7px per side, so trim the core's padding by about 6px to keep the container's footprint and the page length unchanged.
-
-### Nested CTA Icon (`.cta-icon`)
-
-- **Use:** The trailing arrow of a primary CTA (hero Explore work and Resume, View case study, Open email draft). Leading icons stay bare.
-- **Structure:** A 28px circle wrapping the icon (`aria-hidden`), `bg-void/15` on filled buttons and `bg-white/[0.06]` on outline ones, flush with a reduced right padding (`pr-1.5`–`pr-2`). On a full-width button it sits absolutely at `right-2` so the label stays centred.
-- **Motion:** On hover or keyboard focus the circle nudges toward its arrow (2px right, 1px up; `.cta-icon-down` moves 2px down) and scales to 1.05 on `--dur-fast` / `--ease-out-expo`, on top of the button's own lift. Under reduced motion it holds still.
-- **Strokes:** Lucide icons in the site chrome draw at 1.5 (1.75 for 12–14px icons) from one rule in `src/index.css`; icons inside `[data-app-screen]` (the in-phone apps) keep Lucide's default.
+- **Set:** One outline set on a 16-unit grid (`src/components/icons/Icons.tsx`), drawn with a 1px stroke at 16px.
+- **Sizes:** 16px in buttons and controls, 14px inline with text. No others in the site chrome.
+- **In buttons:** At most one, bare (no circle or badge around it) and still; the button's own lift is the feedback. Arrows follow the label, other icons lead it. The case-study button opens a dialog and has no icon.
 
 ### Avionics Story Progress Indicator (`StoryProgress`)
 
@@ -294,8 +291,8 @@ Surfaces rely on glassmorphism and edge reflection rather than deep opaque drop-
 
 - **Tokens:** One curve, `--ease-out-expo` (`cubic-bezier(0.16, 1, 0.3, 1)`, `EASE_OUT_EXPO` in JS). Three durations: `--dur-fast` 160ms (hover, press, feedback), `--dur-base` 250ms (screen swaps, snackbars, routine state), `--dur-slow` 500ms (section entrances). Tailwind's bare `transition` utilities default to 160ms on the same curve; longer ones use `duration-(--dur-base)` / `duration-(--dur-slow)`. Exits run faster than entrances (`EXIT_FADE`).
 - **Entrances:** Every section uses `FADE_UP` with `IN_VIEW` (`once`, `-60px`), and the hero's load sequence uses `STAGGER` around it. `FADE_UP` starts at 20% opacity and 18px down, so a fast jump never lands on a blank chapter. No scroll-linked entrances.
-- **Scroll layers, in order of voice:** the case-study runway (beat scrub, beat commit) leads; the Orbital Backdrop (the trip inward) and ChapterBridge (word lighting) stay underneath; progress belongs to one family: the story rail at 2XL+, the chapter pill and the 1px top bar below it. Nothing else moves with the scroll.
-- **Hover and press:** Buttons lift 1px on hover and settle with `scale(0.98)` when pressed (`.btn-editorial`, `btn-lift` for custom pills, `btn-press` for toggles that do not lift). Arrow icons nudge only on link CTAs. Cards change their border only. Other controls dim to 80% while pressed.
+- **Scroll layers, in order of voice:** the case-study runway (beat scrub, beat commit) leads; the Orbital Backdrop (the trip inward) and ChapterBridge (word lighting) stay underneath; progress belongs to one family: the story rail at 2XL+, the chapter pill and the 1px top bar below it. Nothing else moves with the scroll: the hero headline and the experience line hold still (ADR 0012).
+- **Hover and press:** Buttons lift 1px on hover and settle with `scale(0.98)` when pressed (`.btn-editorial`, `btn-lift` for custom pills, `btn-press` for toggles that do not lift). Icons and static cards do not react. Other controls dim to 80% while pressed.
 - **Reduced motion:** No travel, no pinning, no beat commit, no scrub; states change instantly and meaningful colour/opacity changes remain.
 
 ## Do's and Don'ts
@@ -303,7 +300,7 @@ Surfaces rely on glassmorphism and edge reflection rather than deep opaque drop-
 ### Do:
 
 - **Do** anchor every claim with verified metrics (e.g. `3–5 min`, `4 Semesters`), and never an absolute such as `100%` without the test behind it.
-- **Do** wrap code terms, architecture patterns, and technical keywords in monospace styling (`font-mono`).
+- **Do** set code, event names and file names in monospace (`font-mono`). Technical keywords inside a sentence stay in Outfit.
 - **Do** respect `prefers-reduced-motion` across all spring physics, particle systems, and 3D tilts.
 - **Do** maintain bilingual typography balance, ensuring line wraps and heights look natural in both Thai and English.
 - **Do** keep the device stage label in step with the active scroll beat (in flow, never sticky below `lg`).

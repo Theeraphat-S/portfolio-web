@@ -28,8 +28,8 @@ export const personalData: PersonalInfo = {
     degreeEn: "B.Sc. in Information Technology, Faculty of Science",
     universityTh: "มหาวิทยาลัยแม่โจ้",
     universityEn: "Maejo University",
-    yearsTh: "2565 - 2569",
-    yearsEn: "2022 - 2026",
+    yearsTh: "2565–2569",
+    yearsEn: "2022–2026",
   },
   reference: {
     nameTh: "อาจารย์ ดร. จักกฤช เตโช",

@@ -126,7 +126,7 @@ export const NcdsScreen: React.FC<NcdsScreenProps> = ({
         tag: "BLoC::Event",
         name: "UpdateVitalsEvent",
         stateName: `RiskEvaluatedState(${computed.score}/15)`,
-        details: `Glucose: ${newGlucose} mg/dL, BP: ${newSystolic}/80 mmHg ➔ ${LEVEL_STYLE[computed.level].tier}`,
+        details: `Glucose: ${newGlucose} mg/dL, BP: ${newSystolic}/80 mmHg -> ${LEVEL_STYLE[computed.level].tier}`,
         payload: {
           glucose: newGlucose,
           bloodPressure: `${newSystolic}/80`,

@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted. Decision 6 (scroll-linked timeline) is superseded by ADR 0012.
 
 ## Context
 

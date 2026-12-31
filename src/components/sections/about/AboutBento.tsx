@@ -79,7 +79,7 @@ export const AboutBento: React.FC = () => {
                     en={item.valueEn}
                   />
                   <BilingualStack
-                    className="text-xs text-zinc-400 leading-normal"
+                    className="text-sm text-zinc-400 leading-normal"
                     th={item.detailTh}
                     en={item.detailEn}
                   />

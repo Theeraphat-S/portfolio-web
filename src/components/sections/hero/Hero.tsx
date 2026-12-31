@@ -1,9 +1,8 @@
-import React, { useRef } from "react";
-import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
+import React from "react";
+import { m, useReducedMotion } from "motion/react";
 import { BEAT_COMMIT, FADE_UP, STAGGER } from "../../../lib/motion";
 import {
   ArrowUpRight,
-  FileText,
   ArrowDown,
   MapPin,
   Github,
@@ -23,7 +22,7 @@ const Intro: React.FC<{ text: string }> = ({ text }) => {
   return (
     <>
       {before}
-      <strong className="text-white font-medium underline decoration-primary/40 decoration-1 underline-offset-4">
+      <strong className="text-white font-medium">
         {personalData.mainStack}
       </strong>
       {after}
@@ -45,22 +44,11 @@ export const Hero: React.FC<HeroProps> = ({
   onToggleSky,
 }) => {
   const { lang, t, toggleLang } = useLanguage();
-  const heroRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const headlineOpacity = useTransform(
-    scrollYProgress,
-    (p) => 1 - 0.85 * Math.min(1, Math.max(0, (p - 0.1) / 0.7)),
-  );
-  const headlineY = useTransform(scrollYProgress, [0, 1], [0, -40]);
 
   return (
     <section
       id="intro"
-      ref={heroRef}
       className="relative pt-4 sm:pt-6 pb-12 sm:pb-16 border-b border-line"
     >
       <m.div
@@ -78,7 +66,7 @@ export const Hero: React.FC<HeroProps> = ({
               height={48}
               className="h-12 w-12 shrink-0 rounded-full object-cover border border-white/[0.12]"
             />
-            <h1 className="flex flex-col gap-0.5 min-w-0 leading-snug tracking-tight">
+            <h1 className="flex flex-col gap-0.5 min-w-0 leading-snug tracking-normal">
               <span className="text-base sm:text-lg font-semibold text-white">
                 {lang === "th" ? personalData.nameTh : personalData.nameEn}{" "}
                 <span className="font-normal text-zinc-400">
@@ -131,14 +119,7 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
 
         <div className="flex flex-col gap-6 lg:gap-7 short:gap-5">
-          <m.div
-            style={
-              shouldReduceMotion
-                ? undefined
-                : { opacity: headlineOpacity, y: headlineY }
-            }
-            className="@container max-w-3xl lg:pt-4 short:pt-0"
-          >
+          <div className="@container max-w-3xl lg:pt-4 short:pt-0">
             <p className="text-[clamp(2.5rem,14cqi,4.85rem)] lg:text-[clamp(1.75rem,9.4cqi,4.85rem)] font-semibold tracking-[-0.035em] leading-[1.2] text-white whitespace-nowrap">
               <m.span variants={FADE_UP} className="block text-white">
                 {lang === "th" ? "สร้างโมบายแอป" : "Building"}
@@ -168,7 +149,7 @@ export const Hero: React.FC<HeroProps> = ({
                 </span>
               </m.span>
             </p>
-          </m.div>
+          </div>
 
           <div className="max-w-xl max-lg:order-1">
             <BilingualStack
@@ -185,31 +166,20 @@ export const Hero: React.FC<HeroProps> = ({
                 e.preventDefault();
                 scrollToElement("work", CHAPTER_OFFSET);
               }}
-              className="btn-editorial btn-editorial-primary group h-12 pl-3.5 pr-1.5 max-sm:gap-1.5 sm:pl-4 sm:pr-2 sm:w-48 justify-center whitespace-nowrap"
+              className="btn-editorial btn-editorial-primary h-12 px-4 sm:w-48 whitespace-nowrap"
             >
               <span>{t("ดูผลงาน", "Explore work")}</span>
-              <span
-                aria-hidden="true"
-                className="cta-icon cta-icon-down bg-void/15"
-              >
-                <ArrowDown className="w-4 h-4 text-void" />
-              </span>
+              <ArrowDown className="w-4 h-4" />
             </a>
 
             <a
               href={personalData.resumeUrl[lang]}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-editorial btn-editorial-outline group h-12 px-4 sm:pr-2 sm:w-48 justify-center whitespace-nowrap"
+              className="btn-editorial btn-editorial-outline h-12 px-4 sm:w-48 whitespace-nowrap"
             >
-              <FileText className="w-4 h-4 text-zinc-400 group-hover:text-signal transition-colors" />
               <span>{t("เปิด CV", "Resume / CV")}</span>
-              <span
-                aria-hidden="true"
-                className="cta-icon max-sm:hidden bg-white/[0.06]"
-              >
-                <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-signal transition-colors" />
-              </span>
+              <ArrowUpRight className="w-4 h-4" />
             </a>
 
             <a
@@ -262,15 +232,17 @@ export const Hero: React.FC<HeroProps> = ({
           </ul>
         </div>
 
-        <p className="flex items-start gap-2 text-xs sm:text-sm text-zinc-400 pt-1 min-h-[1.5rem]">
+        <div className="flex items-start gap-2 text-xs sm:text-sm text-zinc-400 pt-1 min-h-[1.5rem]">
           <MapPin
             className="w-3.5 h-3.5 shrink-0 mt-[0.2em] sm:mt-[0.25em]"
             aria-hidden="true"
           />
           <span className="flex min-w-0 flex-wrap gap-x-4 gap-y-1">
-            <span>
-              {t(personalData.heroLocationTh, personalData.heroLocationEn)}
-            </span>
+            <BilingualStack
+              as="span"
+              th={personalData.heroLocationTh}
+              en={personalData.heroLocationEn}
+            />
             <a
               href={telHref(personalData.phone)}
               className="inline-flex items-center min-h-11 -my-3.5 sm:min-h-0 sm:my-0 hover:text-signal underline-offset-4 hover:underline transition-colors"
@@ -278,7 +250,7 @@ export const Hero: React.FC<HeroProps> = ({
               {personalData.phone}
             </a>
           </span>
-        </p>
+        </div>
       </m.div>
     </section>
   );

@@ -47,7 +47,7 @@ export const ProjectVersions: React.FC<ProjectVersionsProps> = ({
               >
                 <Github className="h-4 w-4" aria-hidden="true" />
                 {t("ดูซอร์สโค้ดบน GitHub", "Source on GitHub")}
-                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             )}
           </li>

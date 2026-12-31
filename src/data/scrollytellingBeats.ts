@@ -15,7 +15,7 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
       streamTag: "FORM_VALIDATED",
       streamState: "UpdateVitalsEvent",
       streamDetails:
-        "Glucose 98 mg/dL, BP 118/80 mmHg ➔ in range, not evaluated yet",
+        "Glucose 98 mg/dL, BP 118/80 mmHg -> in range, not evaluated yet",
       streamPayload: {
         glucose: 98,
         systolic: 118,
@@ -35,7 +35,8 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
         "Domain layer evaluates Diabetes, Hypertension, Cardiac, and Obesity risk tiers instantly on-device, so no one adds up the score by hand.",
       streamTag: "BLoC::State",
       streamState: "RiskEvaluatedState",
-      streamDetails: "Glucose 108 mg/dL, BP 122/80 mmHg ➔ score 4/15, Moderate",
+      streamDetails:
+        "Glucose 108 mg/dL, BP 122/80 mmHg -> score 4/15, Moderate",
       streamPayload: {
         glucose: 108,
         systolic: 122,
@@ -58,7 +59,7 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
       streamTag: "REST_SUBMIT",
       streamState: "RecordSubmittedState",
       streamDetails:
-        "POST /assessments ➔ record saved (4/15), PDF report ready",
+        "POST /assessments -> record saved (4/15), PDF report ready",
       streamPayload: {
         patientRef: "HN 0941",
         totalScore: 4,
@@ -81,7 +82,8 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
         "Embedded the existing web menus in a WebView inside the Flutter app, with state management keeping the native cart in step with the web menu.",
       streamTag: "WEBVIEW_MESSAGE",
       streamState: "WebViewMenuLoadedState",
-      streamDetails: "Web menu loaded in WebView ➔ native cart: 2 items · ฿109",
+      streamDetails:
+        "Web menu loaded in WebView -> native cart: 2 items · ฿109",
       streamPayload: {
         bridge: "JavaScriptChannel",
         path: "/menu/nimman-kitchen",
@@ -101,7 +103,7 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
         "Streak logic that counts consecutive chat days and unlocks rewards on check-in, giving users a daily reason to return.",
       streamTag: "STREAK_UPDATED",
       streamState: "StreakCountState",
-      streamDetails: "7-day streak ➔ today's check-in open (+50 pts)",
+      streamDetails: "7-day streak -> today's check-in open (+50 pts)",
       streamPayload: {
         streakDays: 7,
         checkedInToday: false,
@@ -120,7 +122,7 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
         "Streak points are written through the Profile API, and a state bridge passes user data between Flutter and the WebView so every screen shows the same profile.",
       streamTag: "PROFILE_API",
       streamState: "ProfileSyncedState",
-      streamDetails: "GET /profile ➔ 1,500 pts, Gold, 8-day streak",
+      streamDetails: "GET /profile -> 1,500 pts, Gold, 8-day streak",
       streamPayload: {
         points: 1500,
         tier: "Gold",
@@ -143,7 +145,7 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
       streamTag: "CART_MUTATION",
       streamState: "CartUpdatedState",
       streamDetails:
-        "Till 04 online ➔ 2 items, total ฿420.00 (VAT ฿27.48 incl.)",
+        "Till 04 online -> 2 items, total ฿420.00 (VAT ฿27.48 incl.)",
       streamPayload: {
         till: "04",
         itemCount: 2,
@@ -164,7 +166,7 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
         "When the connection drops, transactions are written to a local SQLite queue first, so the cashier keeps checking out as normal.",
       streamTag: "QUEUE_ENQUEUED",
       streamState: "OfflineModeActiveState",
-      streamDetails: "Connection lost ➔ 1 order queued in SQLite",
+      streamDetails: "Connection lost -> 1 order queued in SQLite",
       streamPayload: {
         online: false,
         queuedOrders: 1,
@@ -184,7 +186,7 @@ export const BEATS_BY_PROJECT: Record<string, StoryBeat[]> = {
       streamTag: "QUEUE_FLUSHED",
       streamState: "TransactionsSyncedState",
       streamDetails:
-        "Back online ➔ 1 queued order replayed, server drops duplicate UUIDs",
+        "Back online -> 1 queued order replayed, server drops duplicate UUIDs",
       streamPayload: {
         online: true,
         replayedOrders: 1,

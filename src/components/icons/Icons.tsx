@@ -224,15 +224,6 @@ export const Flame = createIcon(
   <path d="M8 14 A4.5 4.5 0 0 1 3.5 9.5 C3.5 6.5 6 5 6.5 2 C8.75 3.5 9.75 5.25 9.5 7.25 C10.25 6.75 10.75 6 11 5.25 C12 6.5 12.5 8 12.5 9.5 A4.5 4.5 0 0 1 8 14 Z" />,
 );
 
-export const GraduationCap = createIcon(
-  "GraduationCap",
-  <>
-    <path d="M8.26 3.125 L13.123 5.459 C13.577 5.677 13.577 6.323 13.123 6.541 L8.26 8.875 C8.096 8.954 7.904 8.954 7.74 8.875 L2.877 6.541 C2.423 6.323 2.423 5.677 2.877 5.459 L7.74 3.125 C7.904 3.046 8.096 3.046 8.26 3.125 Z" />
-    <path d="M5 7.5 V10.75 C5 12 6.25 12.75 8 12.75 C9.75 12.75 11 12 11 10.75 V7.5" />
-    <line x1="13.375" y1="6.375" x2="13.5" y2="10.25" />
-  </>,
-);
-
 export const History = createIcon(
   "History",
   <>
@@ -293,24 +284,6 @@ export const Plus = createIcon(
   <>
     <line x1="8" y1="2.75" x2="8" y2="13.25" />
     <line x1="2.75" y1="8" x2="13.25" y2="8" />
-  </>,
-);
-
-export const Presentation = createIcon(
-  "Presentation",
-  <>
-    <rect x="2" y="2.25" width="12" height="8" rx="2" />
-    <path d="M4.75 7.5 L6.75 5.5 L8.75 7 L11.25 4.75" />
-    <path d="M5 13.75 L8 10.25 L11 13.75" />
-  </>,
-);
-
-export const Briefcase = createIcon(
-  "Briefcase",
-  <>
-    <rect x="1.75" y="4.75" width="12.5" height="8.75" rx="2" />
-    <path d="M5.75 4.75 L5.75 3.5 C5.75 2.948 6.198 2.5 6.75 2.5 L9.25 2.5 C9.802 2.5 10.25 2.948 10.25 3.5 L10.25 4.75" />
-    <line x1="1.75" y1="8.75" x2="14.25" y2="8.75" />
   </>,
 );
 

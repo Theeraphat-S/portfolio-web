@@ -4,21 +4,19 @@ import { ChapterBridge } from "../../ChapterBridge";
 import { m } from "motion/react";
 import { FADE_UP, IN_VIEW } from "../../../lib/motion";
 import { useLanguage } from "../../../context/LanguageContext";
-import { portfolioData, bridgeFor } from "../../../data";
+import { portfolioData, bridgeFor, chapterFor } from "../../../data";
 import { SkillCategory } from "../../../types";
 import { ChapterEyebrow } from "../../ChapterEyebrow";
 
-const LEAD_META = {
-  labelEn: "Mobile",
-  labelTh: "โมบาย",
-  taglineEn:
-    "Cross-platform apps with Flutter, state management, and reactive UI.",
-  taglineTh: "แอปข้ามแพลตฟอร์มด้วย Flutter การจัดการ State และ UI แบบ Reactive",
+const LEAD_TAGLINE = {
+  th: "แอปข้ามแพลตฟอร์มด้วย Flutter การจัดการ State และ UI แบบ Reactive",
+  en: "Cross-platform apps with Flutter, state management, and reactive UI",
 };
 
 export const Skills: React.FC = () => {
   const { t } = useLanguage();
   const [lead, ...rest] = portfolioData.skillCategories;
+  const { headline } = chapterFor("capabilities");
 
   return (
     <section
@@ -47,8 +45,8 @@ export const Skills: React.FC = () => {
         <BilingualStack
           as="h2"
           className="text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-tight"
-          th={"ทักษะและเครื่องมือ"}
-          en={"Skills & Tools"}
+          th={headline?.th}
+          en={headline?.en}
         />
         <ChapterBridge
           bridge={bridgeFor("capabilities")}
@@ -65,17 +63,6 @@ export const Skills: React.FC = () => {
           className="rounded-xl bg-surface border border-line p-5 sm:p-6 lg:p-8 space-y-6"
         >
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-primary font-semibold">
-                {t(LEAD_META.labelTh, LEAD_META.labelEn)}
-              </span>
-              <span className="text-zinc-400">
-                {t(
-                  `${lead.skills.length} ทักษะ`,
-                  `${lead.skills.length} skills`,
-                )}
-              </span>
-            </div>
             <BilingualStack
               as="h3"
               className="text-2xl sm:text-3xl font-semibold text-white tracking-tight"
@@ -84,23 +71,23 @@ export const Skills: React.FC = () => {
             />
             <BilingualStack
               className="text-sm text-zinc-400 leading-normal"
-              th={LEAD_META.taglineTh}
-              en={LEAD_META.taglineEn}
+              th={LEAD_TAGLINE.th}
+              en={LEAD_TAGLINE.en}
             />
           </div>
 
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5 text-xs">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
             {lead.skills.map((skill) => (
               <li
                 key={skill.name}
-                className="border-t border-line pt-3.5 space-y-1 min-w-0"
+                className="border-t border-line pt-4 space-y-1 min-w-0"
               >
                 <span className="text-sm font-semibold text-zinc-100 block">
                   {skill.name}
                 </span>
                 <BilingualStack
                   as="span"
-                  className="text-xs text-zinc-400 font-normal block leading-normal"
+                  className="text-sm text-zinc-400 font-normal block leading-normal"
                   th={skill.descTh}
                   en={skill.descEn}
                 />

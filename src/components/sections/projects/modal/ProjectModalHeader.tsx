@@ -39,10 +39,10 @@ export const ProjectModalHeader: React.FC<ProjectModalHeaderProps> = ({
       <button
         type="button"
         onClick={onClose}
-        className="chip btn-lift justify-center p-2 text-zinc-400 hover:text-white hover:border-signal transition shrink-0 cursor-pointer"
+        className="chip btn-lift justify-center size-11 text-zinc-400 hover:text-white hover:border-signal transition shrink-0 cursor-pointer"
         aria-label={t("ปิดหน้าต่าง", "Close modal")}
       >
-        <X className="w-5 h-5" />
+        <X className="w-4 h-4" />
       </button>
     </div>
   );

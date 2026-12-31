@@ -140,7 +140,7 @@ export const PintoScreen: React.FC<PintoScreenProps> = ({
         tag: "JS_BRIDGE",
         name: "AddToCartEvent",
         stateName: "CartUpdatedState",
-        details: `WebView postMessage { action: 'ADD_TO_CART', itemId: '${item.id}' } ➔ native cart: ${summary.count} items · ฿${summary.total}`,
+        details: `WebView postMessage { action: 'ADD_TO_CART', itemId: '${item.id}' } -> native cart: ${summary.count} items · ฿${summary.total}`,
         payload: {
           bridgeName: "FlutterNativeBridge",
           itemId: item.id,
@@ -182,7 +182,7 @@ export const PintoScreen: React.FC<PintoScreenProps> = ({
         tag: "BLoC::Event",
         name: "ClaimDailyStreakEvent",
         stateName: "StreakClaimedState",
-        details: `Day ${newCount} active (+${pintoDemo.streakRewardPoints} PTS) ➔ State: StreakClaimedState(VoucherUnlocked: true)`,
+        details: `Day ${newCount} active (+${pintoDemo.streakRewardPoints} PTS) -> State: StreakClaimedState(VoucherUnlocked: true)`,
         payload: {
           streakDays: newCount,
           pointsEarned: pintoDemo.streakRewardPoints,
@@ -203,7 +203,7 @@ export const PintoScreen: React.FC<PintoScreenProps> = ({
         tag: "PROFILE_API",
         name: "RefreshProfileEvent",
         stateName: "ProfileSyncedState",
-        details: `GET /profile ➔ points & tier refreshed for streak rewards`,
+        details: `GET /profile -> points & tier refreshed for streak rewards`,
       }),
     );
   };

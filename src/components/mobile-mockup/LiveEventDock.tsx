@@ -1,10 +1,9 @@
 import React from "react";
 import { m } from "motion/react";
 import { BEAT_COMMIT } from "../../lib/motion";
-import { TerminalBoxIcon } from "../icons/Iconsax";
 import { BLoCStreamEvent } from "../../types/stream";
 import { useLanguage } from "../../context/LanguageContext";
-import { Terminal, Code2 } from "../icons/Icons";
+import { ChevronRight, Terminal, Code2 } from "../icons/Icons";
 
 interface LiveEventDockProps {
   latestEvent: BLoCStreamEvent | null;
@@ -24,13 +23,12 @@ export const LiveEventDock: React.FC<LiveEventDockProps> = ({
   const { t } = useLanguage();
 
   return (
-    <div className="@container w-full mt-3 rounded-2xl bg-dock/95 border border-line hover:border-signal/30 p-2.5 sm:p-3 shadow-lg backdrop-blur-md transition font-mono">
+    <div className="@container w-full mt-3 rounded-2xl bg-dock/95 border border-line p-3 shadow-lg backdrop-blur-md font-mono">
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 pb-2 border-b border-line text-xs">
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-signal" />
-          <span className="text-zinc-300 font-semibold flex items-center gap-1.5 whitespace-nowrap">
-            <TerminalBoxIcon className="w-3.5 h-3.5 text-primary" />
-            <span>BLoC DevTools</span>
+          <span className="text-zinc-300 font-semibold whitespace-nowrap">
+            BLoC DevTools
           </span>
         </div>
 
@@ -43,7 +41,7 @@ export const LiveEventDock: React.FC<LiveEventDockProps> = ({
             aria-label={t("เปิดดูประวัติ Event Log", "Open Live Stream Logs")}
             className="min-h-11 lg:min-h-7 pointer-coarse:min-h-11 px-2.5 lg:px-2 rounded-md whitespace-nowrap bg-white/[0.04] hover:bg-signal/10 text-zinc-300 hover:text-signal border border-line hover:border-signal/30 text-xs font-semibold transition flex items-center gap-1 cursor-pointer"
           >
-            <Terminal className="w-2.5 h-2.5 text-primary" />
+            <Terminal className="w-3.5 h-3.5 text-primary" />
             <span>Logs ({eventsCount})</span>
           </button>
 
@@ -55,7 +53,7 @@ export const LiveEventDock: React.FC<LiveEventDockProps> = ({
             aria-label={t("ดูโค้ด Dart ตัวอย่าง", "View Dart code sample")}
             className="min-h-11 lg:min-h-7 pointer-coarse:min-h-11 px-2.5 lg:px-2 rounded-md whitespace-nowrap bg-primary/10 hover:bg-signal/10 text-primary hover:text-signal border border-primary/30 hover:border-signal/30 text-xs font-semibold transition flex items-center gap-1 cursor-pointer"
           >
-            <Code2 className="w-2.5 h-2.5" />
+            <Code2 className="w-3.5 h-3.5" />
             <span>Dart code</span>
           </button>
         </div>
@@ -105,7 +103,7 @@ export const LiveEventDock: React.FC<LiveEventDockProps> = ({
               </span>
               {latestEvent.stateName && (
                 <>
-                  <span className="text-zinc-400 shrink-0">➔</span>
+                  <ChevronRight className="w-3.5 h-3.5 shrink-0 text-zinc-400" />
                   <span className="text-primary font-medium text-xs truncate min-w-0 bg-primary/10 px-1.5 py-0.5 rounded border border-primary/20">
                     {latestEvent.stateName}
                   </span>
@@ -120,7 +118,7 @@ export const LiveEventDock: React.FC<LiveEventDockProps> = ({
             </div>
           </m.button>
         ) : (
-          <div className="py-1 px-2 text-zinc-400 text-xs text-center">
+          <div className="py-1 px-2 font-sans text-zinc-400 text-xs text-center">
             {t(
               "กำลังรอ Event จากการกดเล่นบนหน้าจอด้านบน...",
               "Ready. Interact with the phone screen above to stream live events.",

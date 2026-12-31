@@ -19,6 +19,7 @@ import {
   Check,
   Send,
   ArrowUpRight,
+  ChevronRight,
   FileText,
 } from "../../icons/Icons";
 import { useLanguage } from "../../../context/LanguageContext";
@@ -27,12 +28,12 @@ import { ChapterEyebrow } from "../../ChapterEyebrow";
 import { telHref } from "../../../lib/utils";
 
 const CONTACT_TILE =
-  "group block min-h-11 p-3.5 rounded-lg bg-surface border-[1.5px] border-edge hover:border-signal btn-lift space-y-1 transition";
+  "group block min-h-11 p-4 rounded-lg bg-surface border-[1.5px] border-edge hover:border-signal btn-lift space-y-1 transition";
 const TILE_LABEL = "flex items-center gap-1.5 text-xs font-mono text-zinc-400 ";
 const TILE_VALUE =
   "flex items-center gap-1 text-sm font-semibold text-zinc-200 group-hover:text-signal transition-colors";
 const TILE_ARROW =
-  "w-3 h-3 text-zinc-400 group-hover:text-signal transition-colors";
+  "w-3.5 h-3.5 text-zinc-400 group-hover:text-signal transition-colors";
 
 type Field = "name" | "message";
 
@@ -181,15 +182,6 @@ export const ContactSection: React.FC = () => {
           variants={FADE_UP}
           className="lg:col-span-6 xl:col-span-7 space-y-6 sm:space-y-8"
         >
-          <div className="badge-live px-3 py-1 min-h-[1.75rem]">
-            <span className="w-1.5 h-1.5 rounded-full bg-live" />
-            <span className="">
-              {lang === "th"
-                ? "เปิดรับตำแหน่ง Junior Mobile"
-                : "Open for junior mobile roles"}
-            </span>
-          </div>
-
           <div className="space-y-1">
             <h2 className="text-4xl sm:text-6xl xl:text-7xl font-semibold tracking-tight leading-[1.2] text-white min-h-[3.6em] flex flex-col justify-end">
               <span className="block text-white">
@@ -209,55 +201,56 @@ export const ContactSection: React.FC = () => {
             className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed max-w-xl"
           />
 
-          <div className="bezel">
-            <div className="bezel-core p-3.5 sm:p-[1.125rem] bg-surface/80 border border-line hover:border-signal/30 transition space-y-3">
-              <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
-                <span>{t("อีเมล", "Email")}</span>
-              </div>
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                <a
-                  href={`mailto:${personal.email}`}
-                  className="inline-flex items-center min-h-11 lg:min-h-0 text-base sm:text-xl font-semibold text-white hover:text-signal transition-colors break-all"
-                >
-                  {personal.email}
-                </a>
-                <button
-                  type="button"
-                  onClick={() => copy("email")}
-                  aria-live="polite"
-                  aria-label={
-                    copied === "email"
-                      ? t(
-                          "คัดลอกอีเมลเรียบร้อยแล้ว",
-                          "Email address copied to clipboard",
-                        )
-                      : t(
-                          "คัดลอกที่อยู่อีเมลลงคลิปบอร์ด",
-                          "Copy email address to clipboard",
-                        )
-                  }
-                  className="inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-lg bg-surface text-primary hover:text-signal border-[1.5px] border-primary hover:border-signal shadow-hard-xs btn-lift text-sm font-semibold cursor-pointer transition self-start sm:self-auto shrink-0"
-                >
-                  {copied === "email" ? (
-                    <>
-                      <Check className="w-3.5 h-3.5" />
-                      <span>{t("คัดลอกแล้ว", "Copied")}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>{t("คัดลอกอีเมล", "Copy email")}</span>
-                    </>
-                  )}
-                </button>
-              </div>
+          <div className="space-y-3 rounded-xl border border-line bg-surface/80 p-5 sm:p-6">
+            <p className="text-xs font-mono text-zinc-400">
+              {t("อีเมล", "Email")}
+            </p>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <a
+                href={`mailto:${personal.email}`}
+                className="inline-flex items-center min-h-11 lg:min-h-0 text-base sm:text-xl font-semibold text-white hover:text-signal transition-colors break-all"
+              >
+                {personal.email}
+              </a>
+              <button
+                type="button"
+                onClick={() => copy("email")}
+                aria-live="polite"
+                aria-label={
+                  copied === "email"
+                    ? t(
+                        "คัดลอกอีเมลเรียบร้อยแล้ว",
+                        "Email address copied to clipboard",
+                      )
+                    : t(
+                        "คัดลอกที่อยู่อีเมลลงคลิปบอร์ด",
+                        "Copy email address to clipboard",
+                      )
+                }
+                className="inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-lg bg-surface text-primary hover:text-signal border-[1.5px] border-primary hover:border-signal shadow-hard-xs btn-lift text-sm font-semibold cursor-pointer transition self-start sm:self-auto shrink-0"
+              >
+                {copied === "email" ? (
+                  <>
+                    <Check className="w-3.5 h-3.5" />
+                    <span>{t("คัดลอกแล้ว", "Copied")}</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>{t("คัดลอกอีเมล", "Copy email")}</span>
+                  </>
+                )}
+              </button>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <a href={telHref(personal.phone)} className={CONTACT_TILE}>
               <span className={TILE_LABEL}>
-                <Phone className="w-3 h-3 text-primary" aria-hidden="true" />
+                <Phone
+                  className="w-3.5 h-3.5 text-primary"
+                  aria-hidden="true"
+                />
                 <span>{t("โทรศัพท์", "Phone")}</span>
               </span>
               <span className={TILE_VALUE}>{personal.phone}</span>
@@ -270,7 +263,10 @@ export const ContactSection: React.FC = () => {
               className={CONTACT_TILE}
             >
               <span className={TILE_LABEL}>
-                <Github className="w-3 h-3 text-primary" aria-hidden="true" />
+                <Github
+                  className="w-3.5 h-3.5 text-primary"
+                  aria-hidden="true"
+                />
                 <span>{t("โปรไฟล์ GitHub", "GitHub profile")}</span>
               </span>
               <span className={TILE_VALUE}>
@@ -286,7 +282,10 @@ export const ContactSection: React.FC = () => {
               className={`${CONTACT_TILE} sm:col-span-2`}
             >
               <span className={TILE_LABEL}>
-                <FileText className="w-3 h-3 text-primary" aria-hidden="true" />
+                <FileText
+                  className="w-3.5 h-3.5 text-primary"
+                  aria-hidden="true"
+                />
                 <span>
                   {t(personal.resumeLabel.th, personal.resumeLabel.en)}
                 </span>
@@ -368,7 +367,7 @@ export const ContactSection: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setDraftOpened(false)}
-                      className="min-h-11 text-xs font-mono text-primary hover:text-signal hover:underline cursor-pointer"
+                      className="min-h-11 text-sm text-primary hover:text-signal hover:underline cursor-pointer"
                     >
                       {lang === "th" ? "แก้ไขข้อความ" : "Edit message"}
                     </button>
@@ -476,19 +475,14 @@ export const ContactSection: React.FC = () => {
 
                   <button
                     type="submit"
-                    className="btn-editorial btn-editorial-primary w-full min-h-11 px-12 cursor-pointer shrink-0"
+                    className="btn-editorial btn-editorial-primary w-full min-h-11 cursor-pointer shrink-0"
                   >
                     <span>
                       {lang === "th"
                         ? "เปิดร่างในแอปอีเมล"
                         : "Open email draft"}
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className="cta-icon absolute right-2 inset-y-0 my-auto bg-void/15"
-                    >
-                      <Send className="w-3.5 h-3.5 text-void" />
-                    </span>
+                    <Send className="w-4 h-4" />
                   </button>
                 </form>
               )}
@@ -539,9 +533,7 @@ const DraftEventLine: React.FC<{
             {event.tag}
           </span>
           <span className="text-white font-medium shrink-0">{event.name}</span>
-          <span className="text-zinc-400 shrink-0" aria-hidden="true">
-            ➔
-          </span>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0 text-zinc-400" />
           <span
             className={`truncate min-w-0 px-1.5 py-0.5 rounded border ${
               event.stateName === DRAFT_INVALID
@@ -553,10 +545,10 @@ const DraftEventLine: React.FC<{
           </span>
         </m.div>
       ) : (
-        <span className="px-2 text-zinc-400">
+        <span className="px-2 font-sans text-zinc-400">
           {t(
             "กดเปิดร่างแล้ว event จะขึ้นตรงนี้",
-            "Opening the draft logs an event here.",
+            "Opening the draft logs an event here",
           )}
         </span>
       )}

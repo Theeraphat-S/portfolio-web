@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted. The headline fade in decision 5 is superseded by ADR 0012.
 
 ## Context
 

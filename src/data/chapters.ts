@@ -32,9 +32,13 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     world: { body: "jupiter", nameTh: "พฤหัสบดี", nameEn: "Jupiter" },
     labelTh: "ความสามารถ",
     labelEn: "Capabilities",
+    headline: {
+      th: "Flutter เป็นหลัก เสริมด้วยเว็บและฐานข้อมูล",
+      en: "Flutter first, web and databases behind it",
+    },
     bridge: {
-      th: "เบื้องหลังโปรเจกต์เหล่านั้นคือชุดเครื่องมือนี้ Flutter และ Dart เป็นเครื่องมือหลัก พร้อมประสบการณ์ด้านเว็บ Backend และฐานข้อมูลจากการเรียนและการฝึกงาน",
-      en: "Behind those projects is this toolkit. Flutter and Dart are my main tools, with hands-on web, backend and database work from university and my internship.",
+      th: "นี่คือชุดเครื่องมือเบื้องหลังโปรเจกต์เหล่านั้น ส่วนงานเว็บ Backend และฐานข้อมูลได้ลงมือทำจริงจากการเรียนและการฝึกงาน",
+      en: "This is the toolkit behind those projects. The web, backend and database work is hands-on, from university and my internship.",
     },
   },
   {
@@ -42,6 +46,10 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     world: { body: "mars", nameTh: "อังคาร", nameEn: "Mars" },
     labelTh: "ประสบการณ์",
     labelEn: "Experience",
+    headline: {
+      th: "ทำแอปจริง และช่วยสอนในมหาวิทยาลัย",
+      en: "Shipped at work, tutored at university",
+    },
     bridge: {
       th: "ทักษะเหล่านั้นฝึกมาจากบทบาทเหล่านี้ ฝึกงานเป็น Mobile Developer ที่ได้ส่งฟีเจอร์ขึ้นแอปที่ใช้งานจริง เป็นผู้ช่วยสอน 4 ภาคการศึกษา และเป็นวิทยากรรับเชิญด้าน AI ให้โรงเรียนมัธยม",
       en: "Those skills came from these roles: a mobile developer internship where I shipped features to a live app, four semesters as a teaching assistant, and a guest talk on AI for high-school students.",
@@ -53,8 +61,8 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     labelTh: "ติดต่อ",
     labelEn: "Contact",
     bridge: {
-      th: "ก้าวต่อไปคือทีมที่ได้เรียนรู้และเติบโตไปด้วยกัน พร้อมร่วมงานตำแหน่ง Junior Mobile Developer (Flutter & Dart) แบบเต็มเวลา อยู่เชียงใหม่ (GMT+7) และทำงานได้ทั้ง Onsite, Hybrid และ Remote",
-      en: "The next step is a team to keep learning with. I am looking for a full-time junior Mobile Developer role (Flutter & Dart), based in Chiang Mai, Thailand (GMT+7) and open to onsite, hybrid, or remote work.",
+      th: "ก้าวต่อไปคืองานเต็มเวลากับทีมที่ได้เรียนรู้และเติบโตไปด้วยกัน ผมอยู่เชียงใหม่ (GMT+7) และทำงานได้ทั้ง Onsite, Hybrid และ Remote",
+      en: "The next step is full-time work with a team I can keep learning from. I am based in Chiang Mai, Thailand (GMT+7) and open to onsite, hybrid, or remote work.",
     },
   },
 ];

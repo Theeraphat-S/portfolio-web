@@ -146,7 +146,7 @@ export const ProjectModalBody: React.FC<ProjectModalBodyProps> = ({
             {reasoning.map((row) => (
               <div
                 key={row.label}
-                className="grid gap-1 border-t border-line py-3.5 sm:grid-cols-[10rem_1fr] sm:gap-6"
+                className="grid gap-1 border-t border-line py-4 sm:grid-cols-[10rem_1fr] sm:gap-6"
               >
                 <dt className="text-sm text-zinc-400">{row.label}</dt>
                 <dd className="text-sm leading-relaxed text-zinc-200">
@@ -172,16 +172,16 @@ export const ProjectModalBody: React.FC<ProjectModalBodyProps> = ({
             </div>
           )}
           {project.metrics.length > 0 && (
-            <dl className="grid grid-cols-1 divide-y divide-line border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <dl className="grid grid-cols-1 divide-y divide-line border-y border-line sm:grid-flow-col sm:auto-cols-fr sm:grid-cols-none sm:divide-x sm:divide-y-0">
               {project.metrics.map((metric) => (
                 <div
                   key={metric.labelEn}
-                  className="flex items-baseline justify-between gap-4 py-2.5 sm:block sm:space-y-1 sm:px-4 sm:py-3 sm:first:pl-0"
+                  className="flex items-baseline justify-between gap-4 py-3 sm:block sm:space-y-1 sm:px-4 sm:first:pl-0"
                 >
                   <dt className="text-xs text-zinc-400">
                     {lang === "th" ? metric.labelTh : metric.labelEn}
                   </dt>
-                  <dd className="text-sm font-mono font-semibold text-primary">
+                  <dd className="text-sm font-semibold tabular-nums text-primary">
                     {getMetricValue(metric, lang)}
                   </dd>
                 </div>
