@@ -1,132 +1,164 @@
-import React from "react";
+import React, { useState } from "react";
+import { m } from "motion/react";
 import { BilingualStack } from "../../BilingualStack";
 import { ChapterBridge } from "../../ChapterBridge";
-import { m } from "motion/react";
+import { RevealHeading } from "../../RevealHeading";
 import { FADE_UP, IN_VIEW } from "../../../lib/motion";
+import { CHAPTER_OFFSET, scrollToElement } from "../../../lib/lenis";
+import { projectsUsing } from "../../../lib/skillProjects";
 import { useLanguage } from "../../../context/LanguageContext";
-import { portfolioData, bridgeFor, chapterFor } from "../../../data";
-import { SkillCategory } from "../../../types";
-import { ChapterEyebrow } from "../../ChapterEyebrow";
+import { portfolioData, bridgeFor, moreProjectsData } from "../../../data";
 
-const LEAD_TAGLINE = {
-  th: "แอปข้ามแพลตฟอร์มด้วย Flutter การจัดการ State และ UI แบบ Reactive",
-  en: "Cross-platform apps with Flutter, state management, and reactive UI",
-};
+const { projects, skillCategories } = portfolioData;
+
+const categories = skillCategories.map((category) => ({
+  ...category,
+  skills: category.skills.map((skill) => {
+    const { featured, own } = projectsUsing(skill, projects, moreProjectsData);
+    return { ...skill, featured, own, isProven: featured.length > 0 };
+  }),
+}));
+const proven = categories.flatMap((c) => c.skills.filter((s) => s.isProven));
+const others = categories.map((c) => ({
+  ...c,
+  skills: c.skills.filter((s) => !s.isProven),
+}));
 
 export const Skills: React.FC = () => {
   const { t } = useLanguage();
-  const [lead, ...rest] = portfolioData.skillCategories;
-  const { headline } = chapterFor("capabilities");
+  // Pointing at a project picks out every skill it used.
+  const [lit, setLit] = useState<string | null>(null);
+
+  const linkProps = (key: string) => ({
+    onPointerEnter: () => setLit(key),
+    onPointerLeave: () => setLit(null),
+    onFocus: () => setLit(key),
+    onBlur: () => setLit(null),
+    className: `inline-flex items-center max-lg:min-h-11 underline decoration-edge underline-offset-4 transition-colors hover:text-signal ${
+      lit === key ? "text-white" : lit ? "text-zinc-500" : "text-zinc-300"
+    }`,
+  });
 
   return (
     <section
       id="capabilities"
-      className="relative py-12 sm:py-24 border-b border-line"
+      className="relative py-16 sm:py-24 border-b border-line"
     >
       <div id="skills" className="absolute -top-24 pointer-events-none" />
 
-      <m.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={IN_VIEW}
-        variants={FADE_UP}
-        className="flex items-center justify-between pb-6 mb-8 sm:mb-12 border-b border-line"
-      >
-        <ChapterEyebrow id="capabilities" />
-      </m.div>
+      <RevealHeading id="capabilities" />
+      <ChapterBridge
+        bridge={bridgeFor("capabilities")}
+        className="max-w-3xl text-base sm:text-lg text-zinc-300 font-normal leading-relaxed"
+      />
 
       <m.div
         initial="hidden"
         whileInView="visible"
         viewport={IN_VIEW}
         variants={FADE_UP}
-        className="space-y-4 mb-10 sm:mb-16 max-w-4xl"
+        className="mt-10 sm:mt-12"
       >
-        <BilingualStack
-          as="h2"
-          className="text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-tight"
-          th={headline?.th}
-          en={headline?.en}
-        />
-        <ChapterBridge
-          bridge={bridgeFor("capabilities")}
-          className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed"
-        />
-      </m.div>
-
-      {lead && (
-        <m.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={IN_VIEW}
-          variants={FADE_UP}
-          className="rounded-xl bg-surface border border-line p-5 sm:p-6 lg:p-8 space-y-6"
-        >
-          <div className="space-y-1.5">
-            <BilingualStack
-              as="h3"
-              className="text-2xl sm:text-3xl font-semibold text-white tracking-tight"
-              th={lead.nameTh}
-              en={lead.nameEn}
-            />
-            <BilingualStack
-              className="text-sm text-zinc-400 leading-normal"
-              th={LEAD_TAGLINE.th}
-              en={LEAD_TAGLINE.en}
-            />
-          </div>
-
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
-            {lead.skills.map((skill) => (
-              <li
-                key={skill.name}
-                className="border-t border-line pt-4 space-y-1 min-w-0"
-              >
-                <span className="text-sm font-semibold text-zinc-100 block">
+        <h3 className="text-base font-semibold text-white">
+          <BilingualStack
+            as="span"
+            th="ใช้ในโปรเจกต์ไหนบ้าง"
+            en="Where I used each one"
+          />
+        </h3>
+        <ul className="mt-4 divide-y divide-line rounded-xl border border-line bg-surface px-5 sm:px-6">
+          {proven.map((skill) => (
+            <li
+              key={skill.name}
+              className="grid gap-x-5 gap-y-1.5 py-3 lg:grid-cols-[minmax(0,1fr)_6.5rem_4.25rem_4.25rem_12rem] lg:items-baseline"
+            >
+              <div className="lg:flex lg:items-baseline lg:gap-4">
+                <span className="block shrink-0 text-base font-semibold text-white lg:w-[9.5rem]">
                   {skill.name}
                 </span>
                 <BilingualStack
                   as="span"
-                  className="text-sm text-zinc-400 font-normal block leading-normal"
+                  className="block text-sm text-zinc-400 leading-normal"
                   th={skill.descTh}
                   en={skill.descEn}
                 />
-              </li>
-            ))}
-          </ul>
-        </m.div>
-      )}
+              </div>
+              <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm lg:contents">
+                <span className="sr-only">{t("ใช้ใน", "Used in")}</span>
+                {projects.map((project) => (
+                  <span key={project.id} className="max-lg:empty:hidden">
+                    {skill.featured.includes(project) && (
+                      <a
+                        href={`#case-${project.id}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          scrollToElement(`case-${project.id}`, CHAPTER_OFFSET);
+                        }}
+                        {...linkProps(project.id)}
+                      >
+                        {project.shortName ?? project.titleEn}
+                      </a>
+                    )}
+                  </span>
+                ))}
+                <span className="flex flex-wrap gap-x-4 gap-y-1 max-lg:empty:hidden">
+                  {skill.own.map((project) => (
+                    <a
+                      key={project.name}
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      {...linkProps(project.name)}
+                    >
+                      {project.name}
+                    </a>
+                  ))}
+                </span>
+              </p>
+            </li>
+          ))}
+        </ul>
 
-      <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-6">
-        {rest.map((category: SkillCategory) => (
-          <m.div
-            key={category.nameEn}
-            initial="hidden"
-            whileInView="visible"
-            viewport={IN_VIEW}
-            variants={FADE_UP}
-            className="min-w-0 border-t border-line pt-4"
-          >
-            <BilingualStack
-              as="h3"
-              className="text-base font-semibold text-white tracking-tight"
-              th={category.nameTh}
-              en={category.nameEn}
-            />
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {category.skills.map((skill) => (
-                <li
-                  key={skill.name}
-                  title={t(skill.descTh, skill.descEn)}
-                  className="rounded border border-line px-2 py-1 text-sm text-zinc-300"
-                >
-                  {skill.name}
-                </li>
-              ))}
-            </ul>
-          </m.div>
-        ))}
-      </div>
+        <h3 className="mt-10 text-base font-semibold text-white">
+          <BilingualStack
+            as="span"
+            th="เครื่องมืออื่นที่เคยใช้"
+            en="Other tools I have used"
+          />
+        </h3>
+        <div className="mt-4 grid gap-x-8 gap-y-6 lg:grid-cols-4">
+          {others.map((category) => (
+            <div
+              key={category.nameEn}
+              className={`border-t border-line pt-4 ${category.skills.length > 3 ? "lg:col-span-2" : ""}`}
+            >
+              <BilingualStack
+                as="span"
+                className="text-sm text-zinc-400"
+                th={category.nameTh}
+                en={category.nameEn}
+              />
+              <ul
+                className={`mt-3 grid gap-x-8 gap-y-3 ${category.skills.length > 3 ? "sm:grid-cols-2" : ""}`}
+              >
+                {category.skills.map((skill) => (
+                  <li key={skill.name}>
+                    <span className="block text-sm font-semibold text-zinc-100">
+                      {skill.name}
+                    </span>
+                    <BilingualStack
+                      as="span"
+                      className="block text-sm text-zinc-400 leading-normal"
+                      th={skill.descTh}
+                      en={skill.descEn}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </m.div>
     </section>
   );
 };

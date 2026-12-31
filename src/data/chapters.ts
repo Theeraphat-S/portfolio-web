@@ -3,13 +3,13 @@ import { BilingualText, StoryChapter } from "../types";
 export const STORY_CHAPTERS: StoryChapter[] = [
   {
     id: "intro",
-    world: { body: "sun", nameTh: "ดวงอาทิตย์", nameEn: "Sun" },
+    world: { body: "sun" },
     labelTh: "แนะนำตัว",
     labelEn: "Intro",
   },
   {
     id: "about",
-    world: { body: "neptune", nameTh: "เนปจูน", nameEn: "Neptune" },
+    world: { body: "neptune" },
     labelTh: "แนวคิด",
     labelEn: "Approach",
     bridge: {
@@ -19,9 +19,13 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   },
   {
     id: "work",
-    world: { body: "saturn", nameTh: "เสาร์", nameEn: "Saturn" },
+    world: { body: "saturn" },
     labelTh: "ผลงานเด่น",
     labelEn: "Selected work",
+    headline: {
+      th: "3 โปรเจกต์ที่ได้ลงมือพัฒนา",
+      en: "Three projects I built and worked on",
+    },
     bridge: {
       th: "นี่คือที่ที่ได้ใช้พื้นฐานเหล่านั้นจริง โปรเจกต์จบ 1 ชิ้น และงานระหว่างฝึกงาน 2 ชิ้น แต่ละกรณีศึกษาเล่าว่าผมทำส่วนไหน ตัดสินใจอะไร และได้เรียนรู้อะไร",
       en: "Here is where those fundamentals went to work: one capstone app and two internship projects. Each case study shows the part I built, the decisions involved, and what I learned.",
@@ -29,7 +33,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   },
   {
     id: "capabilities",
-    world: { body: "jupiter", nameTh: "พฤหัสบดี", nameEn: "Jupiter" },
+    world: { body: "jupiter" },
     labelTh: "ความสามารถ",
     labelEn: "Capabilities",
     headline: {
@@ -43,7 +47,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   },
   {
     id: "timeline",
-    world: { body: "mars", nameTh: "อังคาร", nameEn: "Mars" },
+    world: { body: "mars" },
     labelTh: "ประสบการณ์",
     labelEn: "Experience",
     headline: {
@@ -57,7 +61,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   },
   {
     id: "contact",
-    world: { body: "earth", nameTh: "โลก", nameEn: "Earth" },
+    world: { body: "earth" },
     labelTh: "ติดต่อ",
     labelEn: "Contact",
     bridge: {
@@ -66,12 +70,6 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     },
   },
 ];
-
-export const chapterNumber = (id: string): string => {
-  const index = STORY_CHAPTERS.findIndex((chapter) => chapter.id === id);
-  if (index < 0) throw new Error(`Unknown chapter "${id}"`);
-  return String(index + 1).padStart(2, "0");
-};
 
 export const chapterFor = (id: string): StoryChapter => {
   const chapter = STORY_CHAPTERS.find((c) => c.id === id);

@@ -1,4 +1,4 @@
-import { MoreProject, ProjectItem } from "../types";
+import type { MoreProject, ProjectItem } from "../types";
 
 const NCDS_OFFLINE_REPO =
   "https://github.com/Theeraphat-S/ncd-screening-mobile";

@@ -9,9 +9,9 @@ export const personalData: PersonalInfo = {
   specialty: "Flutter & Dart",
   mainStack: "Flutter, Dart & BLoC",
   taglineTh:
-    "บัณฑิต IT มหาวิทยาลัยแม่โจ้ นักพัฒนาโมบายระดับ Junior ที่ใช้ Flutter, Dart & BLoC เป็นหลัก พัฒนาแอปคัดกรองโรค NCDs เป็นโปรเจกต์จบ และได้ร่วมพัฒนาฟีเจอร์บนแอป Pinto และระบบ POS ระหว่างฝึกงาน",
+    "บัณฑิต IT มหาวิทยาลัยแม่โจ้ นักพัฒนาโมบายระดับ Junior ที่ใช้ Flutter, Dart & BLoC เป็นหลัก",
   taglineEn:
-    "Maejo University IT graduate and junior mobile developer working with Flutter, Dart & BLoC. I built an NCDs risk-screening app for my capstone and shipped features to the Pinto app and a retail POS system during my internship.",
+    "Maejo University IT graduate and junior mobile developer working with Flutter, Dart & BLoC.",
   email: "theeraphat.sm@gmail.com",
   phone: "064-770-0893",
   github: "https://github.com/Theeraphat-S",

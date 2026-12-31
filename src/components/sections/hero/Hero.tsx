@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { m, useReducedMotion } from "motion/react";
 import { BEAT_COMMIT, FADE_UP, STAGGER } from "../../../lib/motion";
 import {
@@ -13,9 +13,13 @@ import { useLanguage } from "../../../context/LanguageContext";
 import { CHAPTER_OFFSET, scrollToElement } from "../../../lib/lenis";
 import { personalData, portfolioData } from "../../../data";
 import { BilingualStack } from "../../BilingualStack";
+import { HeroPhones } from "./HeroPhones";
 import { telHref } from "../../../lib/utils";
 
 const COMMIT_DELAY = 0.45;
+
+const FOOT_LINK =
+  "inline-flex min-h-11 items-center gap-1.5 text-zinc-300 underline underline-offset-4 transition-colors hover:text-signal";
 
 const Intro: React.FC<{ text: string }> = ({ text }) => {
   const [before, after] = text.split(personalData.mainStack);
@@ -45,17 +49,22 @@ export const Hero: React.FC<HeroProps> = ({
 }) => {
   const { lang, t, toggleLang } = useLanguage();
   const shouldReduceMotion = useReducedMotion();
+  const [selected, setSelected] = useState(0);
+  // Behind the opening the last phone leads, so the ring turns once as it lifts.
+  const front = ready ? selected : portfolioData.projects.length - 1;
+  const openCase = (id: string) =>
+    scrollToElement(`case-${id}`, CHAPTER_OFFSET);
 
   return (
     <section
       id="intro"
-      className="relative pt-4 sm:pt-6 pb-12 sm:pb-16 border-b border-line"
+      className="relative pt-4 sm:pt-6 pb-12 lg:pb-6 border-b border-line"
     >
       <m.div
         variants={STAGGER}
         initial="hidden"
         animate={ready ? "visible" : "hidden"}
-        className="space-y-6 sm:space-y-8 short:space-y-5"
+        className="space-y-6 sm:space-y-8 short:space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
@@ -105,7 +114,7 @@ export const Hero: React.FC<HeroProps> = ({
               type="button"
               onClick={toggleLang}
               aria-label={`Switch language. Current language is ${lang.toUpperCase()}`}
-              className="chip btn-press min-h-11 px-3 text-xs font-mono font-semibold text-zinc-400 hover:text-white hover:border-primary transition shrink-0"
+              className="chip btn-press min-h-11 px-3 text-sm font-semibold text-zinc-400 hover:text-white hover:border-primary transition shrink-0"
             >
               <span className={lang === "th" ? "text-primary" : ""}>TH</span>
               <span className="px-1.5 text-zinc-600">/</span>
@@ -118,9 +127,9 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-col gap-6 lg:gap-7 short:gap-5">
-          <div className="@container max-w-3xl lg:pt-4 short:pt-0">
-            <p className="text-[clamp(2.5rem,14cqi,4.85rem)] lg:text-[clamp(1.75rem,9.4cqi,4.85rem)] font-semibold tracking-[-0.035em] leading-[1.2] text-white whitespace-nowrap">
+        <div className="grid gap-x-14 gap-y-8 short:gap-y-5 lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)] lg:grid-rows-[auto_1fr]">
+          <div className="@container flex flex-col gap-5 short:gap-4">
+            <p className="text-[clamp(2.5rem,14cqi,4.5rem)] font-semibold tracking-[-0.035em] leading-[1.2] text-white whitespace-nowrap short:text-[3.25rem]">
               <m.span variants={FADE_UP} className="block text-white">
                 {lang === "th" ? "สร้างโมบายแอป" : "Building"}
               </m.span>
@@ -149,80 +158,68 @@ export const Hero: React.FC<HeroProps> = ({
                 </span>
               </m.span>
             </p>
-          </div>
-
-          <div className="max-w-xl max-lg:order-1">
             <BilingualStack
-              className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed"
+              className="max-w-md text-base sm:text-lg text-zinc-300 font-normal leading-relaxed"
               th={<Intro text={personalData.taglineTh} />}
               en={<Intro text={personalData.taglineEn} />}
             />
+            <div className="grid grid-cols-2 gap-3 sm:flex">
+              <a
+                href="#work"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToElement("work", CHAPTER_OFFSET);
+                }}
+                className="btn-editorial btn-editorial-primary h-12 px-4 sm:w-48 whitespace-nowrap"
+              >
+                <span>{t("ดูผลงาน", "Explore work")}</span>
+                <ArrowDown className="w-4 h-4" />
+              </a>
+              <a
+                href={personalData.resumeUrl[lang]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-editorial btn-editorial-outline h-12 px-4 sm:w-48 whitespace-nowrap"
+              >
+                <span>{t("เปิด CV", "Resume / CV")}</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
-            <a
-              href="#work"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToElement("work", CHAPTER_OFFSET);
-              }}
-              className="btn-editorial btn-editorial-primary h-12 px-4 sm:w-48 whitespace-nowrap"
-            >
-              <span>{t("ดูผลงาน", "Explore work")}</span>
-              <ArrowDown className="w-4 h-4" />
-            </a>
-
-            <a
-              href={personalData.resumeUrl[lang]}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-editorial btn-editorial-outline h-12 px-4 sm:w-48 whitespace-nowrap"
-            >
-              <span>{t("เปิด CV", "Resume / CV")}</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-
-            <a
-              href={`mailto:${personalData.email}`}
-              className="inline-flex h-12 items-center px-3 text-sm text-zinc-300 hover:text-signal underline underline-offset-4 transition-colors justify-center"
-            >
-              {t("ติดต่อทางอีเมล", "Email me")}
-            </a>
-
-            <a
-              href={personalData.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex h-12 items-center gap-1.5 px-3 text-sm text-zinc-300 hover:text-signal underline underline-offset-4 transition-colors justify-center"
-            >
-              <Github
-                className="w-4 h-4 text-zinc-400 group-hover:text-signal transition-colors"
-                aria-hidden="true"
-              />
-              GitHub
-            </a>
+          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+            <HeroPhones
+              front={front}
+              onSelect={setSelected}
+              onOpen={openCase}
+            />
           </div>
 
-          <ul
-            aria-label={t("ผลงานที่ทำ", "What I built")}
-            className="grid gap-x-8 gap-y-1 sm:grid-cols-3 lg:pt-6"
-          >
-            {portfolioData.projects.map((project) => (
-              <li key={project.id} className="border-t border-line">
+          <ul aria-label={t("ผลงานที่ทำ", "What I built")}>
+            {portfolioData.projects.map((project, i) => (
+              <li key={project.id} className="relative border-t border-line">
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 -top-px h-px origin-left bg-signal transition-transform duration-(--dur-slow) ${i === front ? "" : "scale-x-0"}`}
+                />
                 <a
                   href={`#case-${project.id}`}
+                  onPointerEnter={() => setSelected(i)}
+                  onFocus={() => setSelected(i)}
                   onClick={(e) => {
                     e.preventDefault();
-                    scrollToElement(`case-${project.id}`, CHAPTER_OFFSET);
+                    openCase(project.id);
                   }}
-                  className="group block py-3"
+                  className="group block py-3 short:py-2"
                 >
-                  <span className="block text-base font-semibold text-white group-hover:text-signal transition-colors">
+                  <span
+                    className={`block text-base font-semibold transition-colors group-hover:text-signal ${i === front ? "text-white" : "text-zinc-300"}`}
+                  >
                     {project.shortName ?? project.titleEn}
                   </span>
                   <BilingualStack
                     as="span"
-                    className="mt-0.5 block text-sm leading-snug text-zinc-300"
+                    className="block text-sm leading-snug text-zinc-400"
                     th={project.proofTh ?? project.descriptionTh}
                     en={project.proofEn ?? project.descriptionEn}
                   />
@@ -232,24 +229,33 @@ export const Hero: React.FC<HeroProps> = ({
           </ul>
         </div>
 
-        <div className="flex items-start gap-2 text-xs sm:text-sm text-zinc-400 pt-1 min-h-[1.5rem]">
-          <MapPin
-            className="w-3.5 h-3.5 shrink-0 mt-[0.2em] sm:mt-[0.25em]"
-            aria-hidden="true"
-          />
-          <span className="flex min-w-0 flex-wrap gap-x-4 gap-y-1">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-zinc-400">
+          <span className="flex items-start gap-2">
+            <MapPin
+              className="w-3.5 h-3.5 shrink-0 mt-[0.25em]"
+              aria-hidden="true"
+            />
             <BilingualStack
               as="span"
               th={personalData.heroLocationTh}
               en={personalData.heroLocationEn}
             />
-            <a
-              href={telHref(personalData.phone)}
-              className="inline-flex items-center min-h-11 -my-3.5 sm:min-h-0 sm:my-0 hover:text-signal underline-offset-4 hover:underline transition-colors"
-            >
-              {personalData.phone}
-            </a>
           </span>
+          <a href={telHref(personalData.phone)} className={FOOT_LINK}>
+            {personalData.phone}
+          </a>
+          <a href={`mailto:${personalData.email}`} className={FOOT_LINK}>
+            <BilingualStack as="span" th="ติดต่อทางอีเมล" en="Email me" />
+          </a>
+          <a
+            href={personalData.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={FOOT_LINK}
+          >
+            <Github className="w-4 h-4" aria-hidden="true" />
+            GitHub
+          </a>
         </div>
       </m.div>
     </section>

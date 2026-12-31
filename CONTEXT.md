@@ -15,23 +15,31 @@ The continuous place of the reader in the story, from `StoryScrollProvider`: the
 _Avoid_: Per-component `IntersectionObserver`s that each decide the active chapter.
 
 **Reading Line**:
-The horizontal line in the viewport where content counts as being read: 40% down for chapters, 50% for the pinned runway, 60% for the stacked runway.
+The horizontal line in the viewport where content counts as being read: 40% down for chapters, 60% for a case study in the page flow. In the **Case Study Stack** the scroll distance behind each card is read instead.
 
 **Orbital Backdrop**:
 Fixed WebGL layer behind the page (`src/components/orbital/`): stars and a procedural solar system. `journey.ts` maps **Story Position** to poses, `renderer.ts` draws them. Hand-written WebGL, lazy-loaded after load; reduced motion and slow frames get one still per chapter, Save-Data and missing WebGL get none (ADR 0010).
 _Avoid_: Photo textures, a visitor theme switch, idle motion without the pause button, planets whose lit side sits under copy.
 
 **World**:
-The planet a chapter belongs to (`world` in `src/data/chapters.ts`), ordered inbound: Sun, Neptune, Saturn, Jupiter, Mars, Earth. Shown by `PlanetGlyph` in the eyebrow, rail and menu. The chapter label stays the name people navigate by.
+The planet a chapter belongs to (`world` in `src/data/chapters.ts`), ordered inbound: Sun, Neptune, Saturn, Jupiter, Mars, Earth. Shown by `PlanetGlyph` in the rail and menu. The chapter label stays the name people navigate by.
 _Avoid_: Replacing chapter labels with planet names, planet colours on controls.
 
 **Chapter Bridge**:
-The lead line under a chapter heading (`ChapterBridge.tsx`, copy in `src/data/chapters.ts`) that picks up from the chapter before it, lit word by word as it scrolls in. Thai is segmented with `Intl.Segmenter`. A chapter jump always lands on a fully lit bridge.
+The lead line under a chapter heading (`ChapterBridge.tsx`, copy in `src/data/chapters.ts`) that picks up from the chapter before it, lit word by word as it scrolls in. In `Approach` the same component sets the heading. Thai is segmented with `Intl.Segmenter`. A chapter jump always lands on a fully lit bridge.
 _Avoid_: Extra transition bands between chapters, which add page length.
 
-**Sticky Scrollytelling Runway**:
-An architectural case study presentation pattern (`EditorialCaseStudy.tsx`) where an interactive smartphone simulator stays pinned on desktop (`sticky top-16`) while the beat list scrolls past. `useBeatScrub` drives it: the HUD rail, beat opacity and a slight device drift follow the scroll continuously, while the device screen changes only when the **Reading Line** clears a beat boundary by 32px, emitting one `BLoCStreamEvent` per change in either direction. Below `lg`, and with reduced motion, the runway is stacked (stepper above the device) and nothing is pinned.
-_Avoid_: Static screenshot carousels, unlinked scroll sections without interactive state alignment, filters that change the page length under a pinned runway.
+**Case Study Stack**:
+The three case studies on desktop (`StackedCard.tsx` around `EditorialCaseStudy.tsx`): screen-high cards that hold while their three steps play, then slide over each other. `useBeatScrub` fills the stepper, and the phone changes only when a step boundary is cleared by 32px, emitting one `BLoCStreamEvent` per change in either direction. Below `lg`, under 640px of height and with reduced motion the cards follow one another and nothing is pinned (ADR 0013).
+_Avoid_: Static screenshot carousels, cards that stack on a phone, measuring a stuck card's own position.
+
+**Phone Ring**:
+The three phones in the Hero (`HeroPhones.tsx`), one per case study, that turn so the chosen project faces front. A preview only: the project list beside it is the accessible way in.
+_Avoid_: Turning by itself, tilting anything a visitor types into.
+
+**Event Board**:
+The split-flap row (`SplitFlap.tsx`) that shows a BLoC event or state name and flips when it changes.
+_Avoid_: Thai text, copy, numbers.
 
 **Architectural Story Beat**:
 The standardized 3-stage engineering progression applied to each flagship case study (`BEATS_BY_PROJECT` in `src/data/scrollytellingBeats.ts`):
@@ -42,7 +50,7 @@ The standardized 3-stage engineering progression applied to each flagship case s
    _Avoid_: Unstructured paragraph blobs, purely marketing-oriented feature descriptions without architectural details.
 
 **Live BLoC Stream Event & DevTools Dock**:
-A reactive developer interface (`LiveEventDock.tsx` and `DevToolsDrawer.tsx`) integrated beneath the smartphone mockup, capturing typed state mutations (`BLoCStreamEvent`), measuring execution latency (e.g. `0.4ms`), and exposing BLoC event streams, Dart code snippets, and Flutter widget hierarchy trees in-browser.
+A reactive developer interface (`LiveEventDock.tsx` and `DevToolsDrawer.tsx`) integrated beneath the smartphone mockup, capturing typed state mutations (`BLoCStreamEvent`), measuring execution latency (e.g. `0.4ms`), and exposing the BLoC event stream and labelled Dart samples in-browser. Event names show on the **Event Board**.
 _Avoid_: Static mock code images, non-interactive log widgets.
 
 **Editorial Display**:
@@ -88,10 +96,14 @@ _Avoid_: Monochromatic green defaults, generic purple gradients.
 These concepts from earlier iterations were retired, and their code was deleted. Git history keeps it:
 
 - **[Legacy] Floating Navigation Dock**:
-  Retired in favor of the **Story Progress Tracker** (`StoryProgress.tsx`) and the integrated Hero eyebrow control deck, providing an unobstructed scroll-led reading flow.
+  Retired in favor of the **Story Progress Tracker** (`StoryProgress.tsx`) and the Hero header row, providing an unobstructed scroll-led reading flow.
 - **[Legacy] The Lens Stage**:
-  Retired in favor of the **Sticky Scrollytelling Runway** and **DevTools Drawer**, replacing circular cursor spotlight masks with direct, continuous scrollytelling and developer drawer inspection.
+  Retired in favor of the case studies and the **DevTools Drawer**, replacing circular cursor spotlight masks with direct, continuous scrollytelling and developer drawer inspection.
 - **[Legacy] Project Origin Filter (`Projects.tsx`)**:
-  Retired in favor of the project jump nav (`#case-<id>` links), because filtering changed the page length under the pinned runways (ADR 0006).
+  Retired in favor of the project jump nav (`#case-<id>` links), because filtering changed the page length under the pinned case studies (ADR 0006).
 - **[Legacy] ProjectCard Grid**:
-  Retired in favor of full-width **Editorial Case Studies** (`EditorialCaseStudy.tsx`) supporting multi-beat runways.
+  Retired in favor of full-width **Editorial Case Studies** (`EditorialCaseStudy.tsx`) supporting three story steps.
+- **[Legacy] Sticky Scrollytelling Runway**:
+  A phone pinned beside a scrolling list of beats. Retired in favor of the **Case Study Stack** (ADR 0013).
+- **[Legacy] Chapter Eyebrow**:
+  The number, label and planet line above each heading. Retired because the rail and the menu already name the chapter (ADR 0013).

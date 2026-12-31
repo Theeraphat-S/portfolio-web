@@ -159,12 +159,6 @@ export interface HomeCity {
   lon: number;
 }
 
-export interface AboutHeadline {
-  lead: string;
-  highlight: string;
-  rest: string;
-}
-
 export interface AboutCredential {
   id: string;
   labelTh: string;
@@ -178,8 +172,7 @@ export interface AboutCredential {
 }
 
 export interface AboutContent {
-  headlineTh: AboutHeadline;
-  headlineEn: AboutHeadline;
+  headline: BilingualText;
   practiceTh: string;
   practiceEn: string;
   credentialsLabelTh: string;
@@ -189,6 +182,8 @@ export interface AboutContent {
 
 export interface SkillDetail {
   name: string;
+  /** Names this skill goes by in the projects' technology lists, when they differ. */
+  tech?: string[];
   descTh: string;
   descEn: string;
 }
@@ -215,8 +210,6 @@ export interface StoryBeat {
 
 export interface ChapterWorld {
   body: "sun" | "neptune" | "saturn" | "jupiter" | "mars" | "earth";
-  nameTh: string;
-  nameEn: string;
 }
 
 export interface StoryChapter {

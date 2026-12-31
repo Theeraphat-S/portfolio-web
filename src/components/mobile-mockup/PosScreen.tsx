@@ -35,8 +35,10 @@ export const PosScreen: React.FC<PosScreenProps> = ({
 }) => {
   const { t } = useLanguage();
   const [isCompleted, setIsCompleted] = useState(false);
-  const [isOnline, setIsOnline] = useState(true);
-  const [queuedOrders, setQueuedOrders] = useState<QueuedOrder[]>([]);
+  const [isOnline, setIsOnline] = useState(activeBeat !== 1);
+  const [queuedOrders, setQueuedOrders] = useState<QueuedOrder[]>(
+    activeBeat === 1 ? [posDemo.queuedOrder] : [],
+  );
   const pendingSyncCount = queuedOrders.length;
   const [justSynced, setJustSynced] = useState(0);
   const [dismissedSnackbar, setDismissedSnackbar] = useState<string | null>(

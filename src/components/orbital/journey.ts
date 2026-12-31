@@ -98,9 +98,10 @@ const NEPTUNE_ARRIVES = 1.2;
 const ORBIT_RATE = 0.04;
 /** Degrees a second a chapter planet turns. Earth holds still so the Chiang Mai pin stays in view. */
 const SPIN_RATE = 2;
-/** Page column, its padding and the Hero summary (max-w-6xl, lg:px-8, max-w-xl). */
+/** Page column, its padding and the Hero copy beside the phones. */
 const COLUMN = 1152;
-const SUMMARY_RIGHT = 32 + 576;
+const PADDING = 32;
+const SUMMARY_RIGHT = PADDING + 576;
 const HEADLINE_TOP = 204;
 
 const TRACKS: Track[] = [
@@ -234,7 +235,11 @@ export function sceneAt(input: JourneyInput): Scene {
     const flat = wide ? 0.36 : 0.42;
     const roll = (wide ? 14 : 24) * DEG;
     const home = wide
-      ? [width * 0.74, height <= 800 ? 280 : 342]
+      ? // Half behind the phones, so they pass in front of the Sun.
+        [
+          (width + Math.min(width, COLUMN)) / 2 - PADDING + 24,
+          height <= 800 ? 250 : 300,
+        ]
       : phone
         ? [width * 1.03, 222]
         : [width * 0.86, 225];

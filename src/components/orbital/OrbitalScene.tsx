@@ -178,13 +178,14 @@ const OrbitalScene: React.FC<OrbitalSceneProps> = ({
       });
 
       const earth = p > 4.5 && scene.front.find((b) => b.name === "earth");
-      if (earth && wide.matches) {
+      // A still sky stays put while the copy scrolls over it, so the label would end up under text.
+      if (earth && wide.matches && !still) {
         const [x, y, facing] = project(earth, PIN);
         pin.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
         pin.style.opacity = (
           clamp01(facing * 4) *
           clamp01((p - 5.3) * 8) *
-          clamp01((5.9 - p) * 8)
+          clamp01((5.84 - p) * 8)
         ).toFixed(3);
       } else {
         pin.style.opacity = "0";

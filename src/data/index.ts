@@ -21,11 +21,6 @@ export {
 export { aboutData } from "./about";
 export { footerLabels } from "./uiLabels";
 export { BEATS_BY_PROJECT } from "./scrollytellingBeats";
-export {
-  STORY_CHAPTERS,
-  bridgeFor,
-  chapterFor,
-  chapterNumber,
-} from "./chapters";
+export { STORY_CHAPTERS, bridgeFor, chapterFor } from "./chapters";
 export * from "../types";
 export { ncdsDemo, pintoDemo, posDemo } from "./deviceDemos";

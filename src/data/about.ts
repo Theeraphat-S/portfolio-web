@@ -4,15 +4,10 @@ import { personalData } from "./personal";
 const { education } = personalData;
 
 export const aboutData: AboutContent = {
-  headlineTh: {
-    lead: "ยังอยู่ช่วงต้นของสายอาชีพ ",
-    highlight: "จึงให้ความสำคัญกับพื้นฐาน",
-    rest: " ทั้ง State ที่อ่านเข้าใจง่าย แอปที่รับมือเน็ตไม่เสถียรได้ และการรับฟังผู้ใช้งานจริง",
-  },
-  headlineEn: {
-    lead: "Still early in my career, ",
-    highlight: "so I focus on the fundamentals",
-    rest: ": clear state, apps that cope with bad networks, and listening to the people who use them",
+  headline: {
+    // \u2060 keeps a Thai word on one line where the browser would split it.
+    th: "ยังอยู่ช่วงต้นของสายอาชีพ จึงให้ความสำคัญกับพื้น\u2060ฐาน ทั้ง State ที่อ่านเข้าใจง่าย แอปที่รับมือเน็ตไม่\u2060เสถียรได้ และการรับฟังผู้ใช้งานจริง",
+    en: "Still early in my career, so I focus on the fundamentals: clear state, apps that cope with bad networks, and listening to the people who use them",
   },
   practiceTh:
     "ในทางปฏิบัติคือใช้ BLoC แยกตรรกะออกจาก UI ให้ติดตามและทดสอบ State ได้ง่าย เก็บข้อมูลไว้ในเครื่องและส่งคำขอซ้ำเมื่อเครือข่ายไม่เสถียร และสังเกตการ Rebuild ของ Widget กับการใช้ Memory เพื่อให้หน้าจอตอบสนองลื่นไหล",

@@ -27,6 +27,15 @@ export const FADE_UP = {
   },
 };
 
+/** A heading that comes up from under the edge of a clipped box. */
+export const RISE = {
+  hidden: { y: "110%" },
+  visible: {
+    y: 0,
+    transition: { duration: DURATION.slow, ease: EASE_OUT_EXPO },
+  },
+};
+
 export const STAGGER = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },

@@ -50,14 +50,14 @@ Single-context repository layout using [`CONTEXT.md`](CONTEXT.md), [`DESIGN.md`]
   2. `Deterministic Engine`: risk scoring, chat streaks, or the offline SQLite queue.
   3. `Persistence & Infrastructure`: REST submission, Profile API sync, or idempotent retry.
 - [`PRODUCT.md`](PRODUCT.md) has the facts behind each beat and the claims to avoid.
-- Each beat change must emit exactly one typed `BLoCStreamEvent` to [`LiveEventDock.tsx`](src/components/mobile-mockup/LiveEventDock.tsx), scrolling down or up. Scroll drives beats through [`useBeatScrub`](src/hooks/useBeatScrub.ts); see [ADR 0006](docs/adr/0006-scroll-driven-story.md).
-- Keep the desktop page within its length budget (14.6 viewports at 1440×900): pinned scenes reuse existing scroll distance instead of adding to it, and nothing pins below `lg` or under reduced motion.
+- Each beat change must emit exactly one typed `BLoCStreamEvent` to [`LiveEventDock.tsx`](src/components/mobile-mockup/LiveEventDock.tsx), scrolling down or up. Scroll drives beats through [`useBeatScrub`](src/hooks/useBeatScrub.ts); see [ADR 0013](docs/adr/0013-work-first-hero-and-case-stack.md).
+- Keep the desktop page within its length budget (14.6 viewports at 1440×900): pinned scenes reuse existing scroll distance instead of adding to it, and nothing pins below `lg`, under 640px of height or under reduced motion.
 
 ### 4. Component Hygiene
 
 - Delete components that stop being used; git history keeps them. **Do not** bring back `Navbar.tsx`, `MobileMockup.tsx`, `ProjectCard.tsx` or `reactbits/` without explicit user instruction.
 - `Preloader.tsx` is the space-themed opening ([ADR 0009](docs/adr/0009-space-opening.md)). Keep its guards: once per session, skipped on any click, key or scroll, on deep links, with reduced motion and with Save-Data.
-- The active interface is governed by [`StoryProgress.tsx`](src/components/StoryProgress.tsx) and the Hero eyebrow control deck.
+- The active interface is governed by [`StoryProgress.tsx`](src/components/StoryProgress.tsx) and the Hero header row.
 
 ### 5. Accessibility & Motion Guidelines
 

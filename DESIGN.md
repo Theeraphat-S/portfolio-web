@@ -92,12 +92,12 @@ components:
 
 The visual language of Theeraphat Srimontha's portfolio functions as an advanced flight deck for high-reliability mobile engineering, organized as a **scroll-led narrative journey**. Rather than treating software as abstract styling, the interface mirrors the precision, predictability, and tactile certainty of avionics instrumentation: deep blue-black backgrounds (`#060a12`), layered midnight surfaces (`#0f192c`/80%), 1px laser-etched borders, and razor-sharp typographic telemetry. Every element conveys intentional control—deterministic states, measured frame budgets, and zero unnecessary visual noise.
 
-Primary Blue (`#5a86ff`) carries actions and key text, while Electric Cyan (`#40dcff`) is the signal color for motion and live state across the dark expanse, highlighting system vitals, active state channels, and verified metrics. Typography balances geometric authority with technical clarity: bold, monumental display headlines (`Outfit`) paired seamlessly with Thai humanism (`IBM Plex Sans Thai`) and unyielding monospace data streams (`JetBrains Mono`). Micro-interactions—from Lenis smooth scrolling and pill buttons to sticky multi-beat mobile simulations with live DevTools—are engineered with custom cubic-bezier easing (`0.16, 1, 0.3, 1`) to deliver a true 60–120 FPS feel.
+Primary Blue (`#5a86ff`) carries actions and key text, while Electric Cyan (`#40dcff`) is the signal color for motion and live state across the dark expanse, highlighting system vitals, active state channels, and verified metrics. Typography balances geometric authority with technical clarity: bold, monumental display headlines (`Outfit`) paired seamlessly with Thai humanism (`IBM Plex Sans Thai`) and unyielding monospace data streams (`JetBrains Mono`). Micro-interactions—from Lenis smooth scrolling and slab buttons to a ring of three phones and case studies that stack like cards—are engineered with custom cubic-bezier easing (`0.16, 1, 0.3, 1`) to deliver a true 60–120 FPS feel.
 
 **Key Characteristics:**
 
 - **Obsidian Dark Void**: Total immersion in deep slate-black surfaces (`#060a12` to `#17233b`) that direct immediate focus to project artifacts.
-- **Scroll-Led Story Progression**: Continuous narrative journey where technical depth unfolds naturally through scroll-linked sticky runways and live BLoC stream mutations.
+- **Scroll-Led Story Progression**: Continuous narrative journey where technical depth unfolds through three stacked case studies and live BLoC stream mutations.
 - **Laser-Etched Precision**: Restrained 1px borders with subtle linear gradient transitions that outline containers without visual weight.
 - **Instrument Telemetry**: Monospace timestamps, sub-millisecond ping metrics, and status pulse indicators that ground claims in living system truth.
 - **Slab Rule**: The slab means "you can press this". Only controls (buttons, chips, jump links, form fields, linked contact tiles) have a drawn 1.5px `edge` outline (`#5a6d96`, 3:1 or better on void, surface and raised) and sit on a solid offset block in `slab` (`#2b4275`, `--shadow-hard-*`, no blur). Controls use an 8px radius, not pills. Hover lifts the control off its slab by 1–2px, and press sinks it into the slab (`translate(2px, 2px)`, shadow removed). Neither moves under reduced motion. Content containers (cards, tiles, panels, case studies) never carry a slab: they are a 1px `line` hairline on `surface`, so a block that casts a shadow is always clickable. Use `.chip` for toggles, tags and jump links, and `.badge-live` (emerald outline on a faintly tinted fill, no slab) for availability status. The structure is borrowed from neo-brutalist UI, but the colors stay Midnight Circuit.
@@ -108,11 +108,11 @@ Primary Blue (`#5a86ff`) carries actions and key text, while Electric Cyan (`#40
 
 ### Primary
 
-- **Primary Blue** (`#5a86ff`, `primary`): Primary buttons, links, section eyebrows, key metric values and the hero accent line. Buttons use `void` text on blue (≈5:1).
+- **Primary Blue** (`#5a86ff`, `primary`): Primary buttons, links, the active story step, key metric values and the hero accent line. Buttons use `void` text on blue (≈5:1).
 
 ### Secondary
 
-- **Electric Cyan** (`#40dcff`, `signal`): Motion and live state only — hover and focus states, pulsing indicators (including the DevTools dock heartbeat), the active chapter dot, every progress fill (scroll bar, story rail, beat rail and beat stepper) and the beat-commit light in the case-study runway. A control that is blue at rest turns cyan as a whole on hover: text, border and tint together.
+- **Electric Cyan** (`#40dcff`, `signal`): Motion and live state only — hover and focus states, the DevTools dock dot, the active chapter dot, the rule over the chosen project in the hero, every progress fill (scroll bar, story rail and beat stepper) and the beat-commit light on the case-study phone. A control that is blue at rest turns cyan as a whole on hover: text, border and tint together.
 
 ### Tertiary
 
@@ -126,7 +126,7 @@ Primary Blue (`#5a86ff`) carries actions and key text, while Electric Cyan (`#40
 - **Void** (`#060a12`, `void`): Global canvas.
 - **Surface** (`#0f192c`, `surface`): Sections and cards; glass cards use it at 80% with 20px blur.
 - **Surface Raised** (`#17233b`): Popovers, modals, drawers, nested elements.
-- **Deck aliases**: `deck` and `deck-head` alias `surface`; `deck-bar`, `deck-well`, `dock` and `hud` alias `void`. They exist as names only, so the canvas keeps three steps (void, surface, surface-raised) plus translucent white overlays. `device-glass` (`#05060a`) belongs to the device hardware.
+- **Deck aliases**: `deck` and `deck-head` alias `surface`; `deck-bar`, `deck-well` and `dock` alias `void`. They exist as names only, so the canvas keeps three steps (void, surface, surface-raised) plus translucent white overlays. `device-glass` (`#05060a`) belongs to the device hardware.
 - **Ink** (`#f3f6fc`, `ink`): Headlines and primary text.
 - **Secondary Text** (`#bdc7d8`, `zinc-300`): Supporting narrative copy.
 - **Muted** (`#94a1b9`, `muted` / `zinc-400`): Descriptions and secondary data.
@@ -156,16 +156,16 @@ Primary Blue (`#5a86ff`) carries actions and key text, while Electric Cyan (`#40
 - **Headline** (600 SemiBold, sentence case, `clamp(1.5rem, 4vw, 2.65rem)`, line-height `1.15`, letter-spacing `-0.025em`): Section titles and philosophical declarations.
 - **Title** (600 SemiBold, `1.125rem` / `18px`, line-height `1.3`, letter-spacing `-0.015em`): Card titles, project titles, and modal headers.
 - **Body** (400 Regular, `1rem` / `16px`, line-height `1.6`, letter-spacing `normal`, max-width `65-75ch`): Narrative descriptions, case study explanations, and career history.
-- **Label** (500 Medium mono, `0.75rem`–`0.8125rem`, letter-spacing `0.02em`, sentence case): Section eyebrows, system specs and telemetry labels. Only literal code tokens (BLoC event names such as `FORM_VALIDATED`) stay in capitals.
+- **Label** (500 Medium mono, `0.75rem`–`0.8125rem`, letter-spacing `0.02em`, sentence case): System specs, project tags and telemetry labels. Only literal code tokens (BLoC event names such as `FORM_VALIDATED`) stay in capitals.
 
 Weights stop at 600. Hierarchy comes from size and color, not from heavier weights or capitals. Descriptions are 14px or larger; 12px is for labels, dates and captions.
 
 ### Named Rules
 
-**The Say It Once Rule.** A chapter heading never repeats its eyebrow: it says what only this portfolio can say (`headline` in `src/data/chapters.ts`). A metric strip holds only facts that the header above it does not already state, and a project with none has no strip. A figure that improved names what it improved from (`3–5 min, was 10–15`).  
+**The Say It Once Rule.** A chapter heading says what only this portfolio can say (`headline` in `src/data/chapters.ts`), never the chapter's own label. A metric strip holds only facts that the header above it does not already state, and a project with none has no strip. A figure that improved names what it improved from (`3–5 min, was 10–15`).  
 **The Date Range Rule.** Years join with an unspaced en dash (`2022–2026`), months with a spaced one (`Mar – Aug 2026`). Headings, labels and short descriptions end without a period.  
-**The Technical Eyebrow Rule.** Every chapter after the hero begins with a sentence-case monospace eyebrow, a muted number then the label in Primary Blue (`02 Approach` … `06 Contact`), followed by its planet and distance from the Sun in `muted`, rendered by `ChapterEyebrow`, which takes both number and label from `src/data/chapters.ts` so they match the StoryProgress tracker (Intro is 01). Sub-headings inside a chapter carry no number; only the 3 scrollytelling beats keep theirs (`01 Form & BLoC intake`), because the sequence is the story.  
-**The Mono Is For Data Rule.** JetBrains Mono sets short tokens: eyebrows, labels, numbers, dates, code and event names, and form values such as the email address. Anything with a verb (descriptions, notices, helper text, subtitles), places, skill lists and metric values are set in Outfit, so mono keeps meaning "this came from the system".  
+**The No Eyebrow Rule.** A chapter opens with its heading. The rail and the chapter menu already name it, so there is no number, label or planet line above it. Only the 3 story steps keep a number (`01 Form & BLoC intake`), because the sequence is the story.  
+**The Mono Is For Data Rule.** JetBrains Mono sets short tokens from a system: code and event names, telemetry labels, dates beside a label and the reference's email. Anything with a verb (descriptions, notices, helper text, subtitles), status pills, places, skill lists and metric values are set in Outfit, so mono keeps meaning "this came from the system".  
 **The Dual-Script Baseline Rule.** Thai and Latin typefaces must share proportional leading and word-break rules (`overflow-wrap: break-word`, `word-break: break-word`) to prevent jagged layout shifts when switching languages.
 
 ## Layout & Spatial System
@@ -175,6 +175,7 @@ The spatial model employs an asymmetric 12-column responsive grid framed within 
 - **Maximum Content Width:** `max-w-5xl` (1024px) for reading sections, navigation, and bento grids; `max-w-6xl` (1152px) for the main application shell; `max-w-7xl` (1280px) for wide telemetry decks and editorial hero headers.
 - **Section Spacing Rhythm:** Standard vertical rhythm is `py-16` (64px) on mobile scaling to `py-24` (96px) on desktop viewports.
 - **Dividing Boundaries:** Sections are demarcated by a still `border-b border-line`.
+- **Text over a planet:** A list or table that reaches the right edge sits on an opaque `surface` card. Plain copy keeps to the left, on the night side. Measure both languages at 1024, 1280, 1440 and 1920px; 4.5:1 is the floor.
 
 ## Elevation & Depth
 
@@ -210,11 +211,11 @@ Surfaces rely on glassmorphism and edge reflection rather than deep opaque drop-
 ### Cards & Containers
 
 - **Corner Style:** Rounded 12px (`rounded-xl`) or 16px (`rounded-2xl`).
-- **Background:** `rgba(15, 25, 44, 0.8)` with `backdrop-blur(20px)`.
+- **Background:** `rgba(15, 25, 44, 0.8)` with `backdrop-blur(20px)`. Stacked case studies are opaque, since they cover each other.
 - **Border:** `1px solid #2d3b57`.
 - **Frame:** One border per card. No tray or second frame around it.
 - **Hover Treatment:** None on a static card. A card that is itself a link becomes a control (Slab Rule).
-- **Internal Padding:** `p-5 sm:p-6` for ordinary cards, `p-6 sm:p-8` for the project modal, `p-6 sm:p-10 lg:p-12` for case studies.
+- **Internal Padding:** `p-5 sm:p-6` for ordinary cards, `p-6 sm:p-8` for the project modal, `p-6 sm:p-10 lg:p-12` for a case study in the page flow, `p-8` (`p-6` on short screens) for a stacked one.
 
 ### Icons
 
@@ -236,7 +237,7 @@ Surfaces rely on glassmorphism and edge reflection rather than deep opaque drop-
 ### Orbital Backdrop (`OrbitalBackdrop`)
 
 - **Layer:** A fixed WebGL canvas on `void`, below the content: `ink` stars, over half of them gathered in a diagonal Milky Way, and a procedural solar system (ADR 0010).
-- **Story:** An inbound trip on **Story Position**. Hero: the Sun, eight planets and their orbits, scrolling with the copy and then zooming into Neptune. Approach: Neptune. Selected work: Saturn, which shrinks into the right margin beside the case studies. Capabilities: Jupiter. Experience: Mars. Contact: Earth, with the Chiang Mai pin and one mono label (`CNX · 18.79°N 98.99°E`, LG+ only).
+- **Story:** An inbound trip on **Story Position**. Hero: the Sun half behind the phones at the right edge, eight planets and their orbits, scrolling with the copy and then zooming into Neptune. Approach: Neptune. Selected work: Saturn, which shrinks into the right margin beside the case studies. Capabilities: Jupiter. Experience: Mars. Contact: Earth, with the Chiang Mai pin and one mono label (`CNX · 18.79°N 98.99°E`, LG+ only, gone before the copy reaches it and never shown on a still sky).
 - **Light:** Planets sit at the right edge and are lit from the upper right, so copy crosses the night side. Check contrast in both languages when moving one; Thai headlines run longer.
 - **Orbits:** 1.1px `ink` lines, brightest just behind each planet, fading out before the Hero copy at LG+.
 - **Motion:** Never fully still (ADR 0011): stars twinkle, the Hero planets orbit, chapter planets turn, the corona shimmers and Earth's clouds drift while Chiang Mai stays put. It draws at about 30 fps when idle and every frame while scrolling, holds while a dialog is open, and stops with the pause button beside the language control. Planets fade before they reach the Hero copy. Reduced motion shows one still per chapter and no button.
@@ -245,55 +246,63 @@ Surfaces rely on glassmorphism and edge reflection rather than deep opaque drop-
 
 ### Planet Glyph (`PlanetGlyph`)
 
-- **Use:** A 10px lit disc in the chapter's planet colour (Saturn adds a ring), in the chapter eyebrow, the story rail and the chapter menu. Decorative and `aria-hidden`; the label beside it carries the meaning.
+- **Use:** A 10px lit disc in the chapter's planet colour (Saturn adds a ring), in the story rail and the chapter menu. Decorative and `aria-hidden`; the label beside it carries the meaning.
 
 ### Chapter Bridge (`ChapterBridge`)
 
-- **Role:** The lead line under each chapter heading after the intro, written to pick up from the chapter before it (copy in `src/data/chapters.ts`).
-- **Motion:** Words light from 28% to full opacity as the line scrolls from 95% to its end at 80% of the viewport, so a chapter jump always lands on fully lit text. Thai is segmented with `Intl.Segmenter`; without it the line lights as one piece.
-- **Layout:** Both languages share one grid cell like `BilingualStack`; only the visible language is split into word spans.
+- **Role:** The lead line under a chapter heading, written to pick up from the chapter before it (copy in `src/data/chapters.ts`). In Approach it sets the heading itself: one large statement.
+- **Motion:** Words light from 60% to full opacity as the line scrolls from 95% to its end at 80% of the viewport. The Approach statement starts at 30% and ends at 60% of the viewport. A chapter jump always lands on fully lit text. Thai is segmented with `Intl.Segmenter`; without it the line lights as one piece.
+- **Layout:** Both languages share one grid cell like `BilingualStack`, and both are split into word spans, so each wraps the same whether shown or hidden.
 
-### Hero Eyebrow & Language Control Deck
+### Chapter Heading (`RevealHeading`)
 
-- **Location:** Header eyebrow row within `Hero.tsx`.
-- **Composition:** Combines the developer name badge (`THEERAPHAT SRIMONTHA • OVEN`), engineering pill (`FLUTTER & BLoC`), and instant language toggle button (`toggleLang`).
-- **Language Button:** Pill badge with `bg-white/[0.04] hover:bg-white/[0.08]`, border `white/[0.08]`, displaying active language indicator with fixed widths to guarantee zero layout shifts.
+- **Use:** Selected work, Capabilities and Experience. It takes the chapter id and reads `headline` from `src/data/chapters.ts`.
+- **Structure:** An `h2` at `text-3xl sm:text-5xl` over a `line` hairline.
+- **Motion:** The heading rises once from behind the hairline, like a planet over the horizon (`RISE`, `--dur-slow`). It moves as one piece, so Thai marks stay whole. The box around it watches the scroll, because the heading itself starts clipped.
 
-### Signature Component: Sticky Scrollytelling Runway & DevTools Dock
+### Hero
 
-- **Sticky Viewport:** High-fidelity smartphone shell pinned at `sticky top-16` on desktop (`lg+`, motion allowed), scaled down to fit short viewports. It holds still: the beat commit is its only motion.
-- **Scrub:** `useBeatScrub` maps the beat list to scroll. The HUD above the device carries a three-segment rail that fills continuously; beat cards ease from 55% to full opacity under the reading line (50% of the viewport); the device screen changes only after the reading line clears a beat boundary by 32px. Clicking a beat scrolls to it.
-- **Beat Commit (the authored moment):** Each emitted beat change plays one coordinated 520ms sequence on `EASE_OUT_EXPO` (`BEAT_COMMIT` in `src/lib/motion.ts`): the aluminium band catches a cyan edge light (opacity), a single signal line crosses the screen in the scroll's direction (down for a later beat, up for an earlier one; one translate, clipped by the screen), a signal hairline draws across the new beat's top rule and cools to blue, and the dock's new event row streams in left to right (clip-path) with a cyan edge that fades out. It runs in the pinned and stacked layouts. Under reduced motion none of it renders: the state changes instantly.
-- **Stacked Runway:** Below `lg`, and with reduced motion, nothing pins: the stage text and a 3-step stepper sit above the device. Each step carries a bottom fill that tracks the scroll (reading line at 60%), and the steps advance as the device scrolls past unless motion is reduced.
-- **Jump Nav:** The Selected Work header links to each case study (`NCDs Screening`, `Pinto App`, `Retail POS`) in place of a filter, so the page length under the runways never changes.
-- **Device Shell:** Laser-beveled smartphone frame with acoustic speaker, dynamic island pill, and simulated mobile OS status bar.
-- **Interactive State Switcher:** Tabbed screen toggles swapping between simulated native Flutter screens (NCDs Screening, Pinto Logistics, POS System).
-- **Live Event Dock (`LiveEventDock`):** Attached immediately beneath the phone frame, streaming live BLoC events (`tag`, `stateName`, `details`, `latencyMs`) reactively as beats trigger or user clicks buttons inside the simulated app.
-- **DevTools Drawer (`DevToolsDrawer`):** Slide-out avionics drawer containing 3 interactive engineering tabs:
-  1. _State Stream_: Living event history log with JSON payloads.
-  2. _Code Viewer_: Real-world Dart BLoC and Clean Architecture code snippets.
-  3. _Widget Tree_: Interactive tree visualization of the Flutter widget hierarchy.
-- **The 3-Beat Visual Cadence:** Each case study unfolds across 3 scroll-scrubbed beat milestones mapped to simulated device screens, emitting one stream event per beat change:
-  - **NCDs Risk Screening App**:
-    - _Beat 1 (Presentation & Intake)_: `NcdsScreen` vitals validation sliders emit `UpdateVitalsEvent` with zero network latency.
-    - _Beat 2 (Deterministic Engine)_: Automated risk calculation engine transitions to `RiskEvaluatedState` and highlights low/moderate/high tier cards.
-    - _Beat 3 (Persistence & Infrastructure)_: REST API record submission to MySQL and PDF report export dispatch (`RecordSubmittedState`).
-  - **Pinto Logistics Commercial App**:
-    - _Beat 1 (Presentation & Intake)_: `PintoScreen` hybrid WebView menu inside the native shell (`WebViewMenuLoadedState`).
-    - _Beat 2 (Deterministic Engine)_: Gamified chat streaks interaction with daily flame counter and reward multiplier calculation (`StreakCountState`).
-    - _Beat 3 (Persistence & Infrastructure)_: Profile API sync of streak points shared across native and WebView screens (`ProfileSyncedState`).
-  - **Retail POS Module**:
-    - _Beat 1 (Presentation & Intake)_: `PosScreen` cart mutation and tax/total calculation (`CartUpdatedState`).
-    - _Beat 2 (Deterministic Engine)_: Network disconnection simulation writing transactions to a local SQLite queue (`OfflineModeActiveState`).
-    - _Beat 3 (Persistence & Infrastructure)_: Reconnect replays the queue with idempotency keys (`TransactionsSyncedState`).
+- **Header row:** Photo, name and role on the left; sky pause button, language toggle and the "Open for roles" pill on the right.
+- **Copy:** Headline, one sentence, two buttons. Phone, email and GitHub share the last row with the location.
+- **Project list:** Three links to the case studies. Pointing at one, or focusing it, brings its phone to the front and draws a `signal` rule over it.
+- **Phone Ring (`HeroPhones`):** Three `DeviceFrame`s holding the real demo screens at their second step: a risk score, a chat streak and an offline queue. One faces front, two stand behind at 24° under a 60% `void` veil. The ring turns in `--dur-slow`, only when a visitor picks a project, plus once as the opening lifts. The phones are `inert` and hidden from assistive tech, since the list beside them carries the same links.
+- **Tilt:** See Pointer tilt in Motion.
+
+### Event Board (`SplitFlap`)
+
+- **Use:** BLoC event and state names only, under the hero phones and in the DevTools dock. They are English in both languages, so no Thai is ever broken into letters.
+- **Motion:** A changed name flips through letters and settles from the left in about 0.7 s. The number of cells is fixed, so a shorter name moves nothing. The board is hidden from assistive tech; in the dock the button around it carries the name.
+
+### Signature Component: Case Study Stack & DevTools Dock
+
+- **Stack (`StackedCard`):** From `lg`, at 640px of height or more and with motion allowed, each case study is a card as tall as the screen. It holds while its three steps play over 140vh of scroll, then the next card slides over it. Covered cards shrink 3% per card in front, go under a 60% `void` veil and keep a 12px strip showing at the top.
+- **Card:** Text on the left (header, metrics, actions, stepper, the active step), phone and dock on the right. The phone shrinks to fit; the text and the dock never do. The event payload shows from 896px of height.
+- **In the page flow:** Below `lg`, on shorter screens and with reduced motion, the cards follow one another and nothing pins.
+- **Scrub:** `useBeatScrub` splits the scroll into three equal steps and fills the stepper. The screen changes only after a step boundary is cleared by 32px. In the stack a click on a step scrolls to it; elsewhere it selects it.
+- **Beat Commit (the authored moment):** Each step change plays one 520ms sequence on `EASE_OUT_EXPO` (`BEAT_COMMIT` in `src/lib/motion.ts`): the aluminium band catches a cyan edge light, one signal line crosses the screen in the scroll's direction, and the dock's event board flips with a cyan edge that fades. Under reduced motion none of it renders.
+- **Links to a card:** `#case-<id>` is a marker beside the card, not the card itself, because a stuck card reports its stuck position. Focus moving into a covered card scrolls it back to the front.
+- **Live Event Dock (`LiveEventDock`):** Under the phone: the last event on the board, then its tag and resulting state, and buttons for the log and the Dart sample.
+- **DevTools Drawer (`DevToolsDrawer`):** Two tabs: the event log with JSON payloads, and a Dart sample labelled as a sample.
+- **NCDs versions:** The two versions and their screenshots live in the case study dialog. On the card, the public repo link names the offline version, so it is never read as the field-tested one.
+- **The three steps of each project** and the facts behind them are in [`PRODUCT.md`](PRODUCT.md) and `src/data/scrollytellingBeats.ts`. Each step change emits exactly one stream event.
+
+### Skill Table (`Skills`)
+
+- **Rows:** Only skills that a listed project names. `projectsUsing` reads the projects' own technology lists, so to add a mark, add the tool to the project. Names line up in one column per project and link to it; pointing at one dims the others.
+- **The rest:** Tools without a project here are listed below with their description, grouped by category.
+
+### Experience Rows (`ExperienceTimeline`)
+
+- Year, period and place on the left, role and work on the right, one hairline between rows. No line, dots or icons: it is the quiet section between two dense ones.
 
 ## Motion
 
-- **Tokens:** One curve, `--ease-out-expo` (`cubic-bezier(0.16, 1, 0.3, 1)`, `EASE_OUT_EXPO` in JS). Three durations: `--dur-fast` 160ms (hover, press, feedback), `--dur-base` 250ms (screen swaps, snackbars, routine state), `--dur-slow` 500ms (section entrances). Tailwind's bare `transition` utilities default to 160ms on the same curve; longer ones use `duration-(--dur-base)` / `duration-(--dur-slow)`. Exits run faster than entrances (`EXIT_FADE`).
-- **Entrances:** Every section uses `FADE_UP` with `IN_VIEW` (`once`, `-60px`), and the hero's load sequence uses `STAGGER` around it. `FADE_UP` starts at 20% opacity and 18px down, so a fast jump never lands on a blank chapter. No scroll-linked entrances.
-- **Scroll layers, in order of voice:** the case-study runway (beat scrub, beat commit) leads; the Orbital Backdrop (the trip inward) and ChapterBridge (word lighting) stay underneath; progress belongs to one family: the story rail at 2XL+, the chapter pill and the 1px top bar below it. Nothing else moves with the scroll: the hero headline and the experience line hold still (ADR 0012).
+- **Tokens:** One curve, `--ease-out-expo` (`cubic-bezier(0.16, 1, 0.3, 1)`, `EASE_OUT_EXPO` in JS). Three durations: `--dur-fast` 160ms (hover, press, feedback), `--dur-base` 250ms (screen swaps, snackbars, routine state), `--dur-slow` 500ms (section entrances, the phone ring). Tailwind's bare `transition` utilities default to 160ms on the same curve; longer ones use `duration-(--dur-base)` / `duration-(--dur-slow)`. Exits run faster than entrances (`EXIT_FADE`).
+- **Entrances:** Every section uses `FADE_UP` with `IN_VIEW` (`once`, `-60px`), and the hero's load sequence uses `STAGGER` around it. `FADE_UP` starts at 20% opacity and 18px down, so a fast jump never lands on a blank chapter. No scroll-linked entrances. The Selected work, Capabilities and Experience headings use `RISE` instead (see Chapter Heading).
+- **Scroll layers, in order of voice:** the case-study stack (cards covering each other, beat scrub, beat commit) leads; the Orbital Backdrop (the trip inward) and ChapterBridge (word lighting) stay underneath; progress belongs to one family: the story rail at 2XL+, the chapter pill and the 1px top bar below it. Nothing else moves with the scroll: the hero headline and the experience line hold still (ADR 0012).
+- **Pointer tilt:** Only the hero phones tilt (Atropos, at most 6° by 10°, no shadow or highlight), and only with a mouse. Nothing a visitor types into or drags ever tilts.
 - **Hover and press:** Buttons lift 1px on hover and settle with `scale(0.98)` when pressed (`.btn-editorial`, `btn-lift` for custom pills, `btn-press` for toggles that do not lift). Icons and static cards do not react. Other controls dim to 80% while pressed.
-- **Reduced motion:** No travel, no pinning, no beat commit, no scrub; states change instantly and meaningful colour/opacity changes remain.
+- **Reduced motion:** No travel, no tilt, no stacking, no letter flipping, no beat commit, no scrub; states change instantly and meaningful colour/opacity changes remain.
 
 ## Do's and Don'ts
 
@@ -302,7 +311,7 @@ Surfaces rely on glassmorphism and edge reflection rather than deep opaque drop-
 - **Do** anchor every claim with verified metrics (e.g. `3–5 min`, `4 Semesters`), and never an absolute such as `100%` without the test behind it.
 - **Do** set code, event names and file names in monospace (`font-mono`). Technical keywords inside a sentence stay in Outfit.
 - **Do** respect `prefers-reduced-motion` across all spring physics, particle systems, and 3D tilts.
-- **Do** maintain bilingual typography balance, ensuring line wraps and heights look natural in both Thai and English.
+- **Do** maintain bilingual typography balance, ensuring line wraps and heights look natural in both Thai and English. Never split Thai into letters for an effect: marks come apart. Split by word, or move the whole line.
 - **Do** keep the device stage label in step with the active scroll beat (in flow, never sticky below `lg`).
 
 ### Don't:

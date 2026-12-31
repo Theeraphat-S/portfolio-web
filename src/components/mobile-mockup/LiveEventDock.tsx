@@ -4,6 +4,10 @@ import { BEAT_COMMIT } from "../../lib/motion";
 import { BLoCStreamEvent } from "../../types/stream";
 import { useLanguage } from "../../context/LanguageContext";
 import { ChevronRight, Terminal, Code2 } from "../icons/Icons";
+import { SplitFlap } from "../SplitFlap";
+
+/** The longest event name, `GenerateMedicalReportEvent`. */
+const BOARD_WIDTH = 26;
 
 interface LiveEventDockProps {
   latestEvent: BLoCStreamEvent | null;
@@ -61,20 +65,8 @@ export const LiveEventDock: React.FC<LiveEventDockProps> = ({
 
       <div className="pt-2">
         {latestEvent ? (
-          <m.button
+          <button
             type="button"
-            key={latestEvent.id}
-            initial={
-              animateEntry
-                ? { opacity: 0, clipPath: "inset(0% 100% 0% 0% round 8px)" }
-                : false
-            }
-            animate={{
-              opacity: 1,
-              clipPath: "inset(0% 0% 0% 0% round 8px)",
-              transitionEnd: { clipPath: "none" },
-            }}
-            transition={BEAT_COMMIT}
             onClick={() => onOpenDrawer("stream")}
             onPointerEnter={onPrefetchDrawer}
             onFocus={onPrefetchDrawer}
@@ -83,10 +75,11 @@ export const LiveEventDock: React.FC<LiveEventDockProps> = ({
               `เปิด Event Log: ${latestEvent.name}`,
               `Open event log: ${latestEvent.name}`,
             )}
-            className="w-full min-h-11 lg:min-h-0 text-left group cursor-pointer rounded-lg bg-black/40 hover:bg-black/60 p-1.5 sm:p-2 relative border border-white/[0.04] hover:border-white/[0.12] transition-colors flex items-center justify-between gap-2 text-xs"
+            className="group relative block w-full cursor-pointer rounded-lg text-left text-xs"
           >
             {animateEntry && (
               <m.span
+                key={latestEvent.id}
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-px rounded-lg border border-signal/45"
                 initial={{ opacity: 1 }}
@@ -94,29 +87,25 @@ export const LiveEventDock: React.FC<LiveEventDockProps> = ({
                 transition={{ duration: 0.9, ease: BEAT_COMMIT.ease }}
               />
             )}
-            <div className="flex items-center gap-2 min-w-0 overflow-hidden">
-              <span className="px-1.5 py-0.5 rounded bg-sky-950/80 text-sky-400 text-xs font-semibold border border-sky-800/40 shrink-0">
+            <SplitFlap
+              text={latestEvent.name.split("(")[0]}
+              width={BOARD_WIDTH}
+              className="flex w-full group-hover:border-edge *:flex-1"
+            />
+            <span className="mt-2 flex h-6 min-w-0 items-center gap-1.5">
+              <span className="shrink-0 rounded border border-sky-800/40 bg-sky-950/80 px-1.5 py-0.5 font-semibold text-sky-400">
                 {latestEvent.tag}
-              </span>
-              <span className="text-white font-medium truncate min-w-0">
-                {latestEvent.name}
               </span>
               {latestEvent.stateName && (
                 <>
                   <ChevronRight className="w-3.5 h-3.5 shrink-0 text-zinc-400" />
-                  <span className="text-primary font-medium text-xs truncate min-w-0 bg-primary/10 px-1.5 py-0.5 rounded border border-primary/20">
+                  <span className="min-w-0 truncate text-primary">
                     {latestEvent.stateName}
                   </span>
                 </>
               )}
-            </div>
-
-            <div className="flex items-center gap-2 shrink-0 text-xs font-mono text-zinc-400">
-              <span className="hidden @sm:inline">
-                {latestEvent.timestamp.split(" ")[0]}
-              </span>
-            </div>
-          </m.button>
+            </span>
+          </button>
         ) : (
           <div className="py-1 px-2 font-sans text-zinc-400 text-xs text-center">
             {t(

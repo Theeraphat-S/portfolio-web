@@ -7,7 +7,7 @@ import React, {
   useCallback,
 } from "react";
 import { m, useReducedMotion } from "motion/react";
-import { BEAT_COMMIT, FADE_UP, IN_VIEW } from "../../../lib/motion";
+import { FADE_UP, IN_VIEW } from "../../../lib/motion";
 import { scrollToElement } from "../../../lib/lenis";
 import { getMetricValue } from "../../../lib/utils";
 import { simTimestamp } from "../../../lib/streamUtils";
@@ -24,7 +24,7 @@ import { useMediaQuery } from "../../../hooks/useMediaQuery";
 import { useBeatScrub } from "../../../hooks/useBeatScrub";
 import { BilingualStack } from "../../BilingualStack";
 import { ChunkBoundary } from "../../ChunkBoundary";
-import { ProjectVersions } from "./ProjectVersions";
+import { StackedCard } from "./StackedCard";
 import { StoreLinks } from "./StoreLinks";
 import { createChunk } from "../../../lib/lazyChunk";
 
@@ -34,7 +34,10 @@ const drawerChunk = createChunk(
 
 interface EditorialCaseStudyProps {
   project: ProjectItem;
-  index: number;
+  order: number;
+  total: number;
+  /** Screen-high cards that slide over each other. Otherwise the cards follow one another. */
+  stacked: boolean;
   onSelect: (project: ProjectItem) => void;
   onPrefetch?: () => void;
 }
@@ -85,8 +88,8 @@ const PayloadLines: React.FC<{
 }> = ({ payload, previous }) => {
   const entries = Object.entries(payload);
   return (
-    <>
-      {"{"}
+    <span className="grid grid-cols-2 gap-x-4">
+      <span className="col-span-2">{"{"}</span>
       {entries.map(([key, value], i) => {
         const changed =
           previous !== undefined &&
@@ -99,13 +102,13 @@ const PayloadLines: React.FC<{
               : "text-zinc-400";
         const comma = i < entries.length - 1 ? "," : "";
         return (
-          <span key={key} className={`block ${tone}`}>
+          <span key={key} className={tone}>
             {`${changed ? "+ " : "  "}"${key}": ${JSON.stringify(value)}${comma}`}
           </span>
         );
       })}
-      {"}"}
-    </>
+      <span className="col-span-2">{"}"}</span>
+    </span>
   );
 };
 
@@ -128,7 +131,9 @@ const beatEvent = (
 
 export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
   project,
-  index,
+  order,
+  total,
+  stacked,
   onSelect,
   onPrefetch,
 }) => {
@@ -138,46 +143,33 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
   const [posOnline, setPosOnline] = useState(true);
   const isDesktop = useMediaQuery("(min-width: 1024px)");
   const shouldReduceMotion = useReducedMotion();
-  const isPinned = isDesktop && !shouldReduceMotion;
-
-  const deviceRef = useRef<HTMLDivElement>(null);
-  const [deviceFit, setDeviceFit] = useState({ scale: 1, height: 0 });
-  useEffect(() => {
-    const el = deviceRef.current;
-    if (!isPinned || !el) return;
-    const measure = () => {
-      const height = el.offsetHeight;
-      const available = window.innerHeight - 96;
-      const scale = Math.max(0.68, Math.min(1, available / height));
-      setDeviceFit({ scale, height });
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(el);
-    window.addEventListener("resize", measure);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, [isPinned]);
 
   const stageHeadRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const [frameFit, setFrameFit] = useState({ scale: 1, height: 0 });
+  // Only the phone shrinks to fit, so the text around it stays readable.
+  const fitsFrame = stacked || !isDesktop;
   useEffect(() => {
-    const head = stageHeadRef.current;
     const frame = frameRef.current;
-    if (isDesktop || !head || !frame) return;
+    const box = stacked
+      ? frame?.closest<HTMLElement>("[data-card-body]")
+      : stageHeadRef.current;
+    if (!fitsFrame || !frame || !box) return;
     let width = window.innerWidth;
     const measure = () => {
       const height = frame.offsetHeight;
-      const available = window.innerHeight - head.offsetHeight - 40;
-      const scale = Math.max(0.68, Math.min(1, available / height));
+      const taken =
+        height + parseFloat(getComputedStyle(frame).marginBottom || "0");
+      const available = stacked
+        ? box.clientHeight - ((frame.parentElement?.offsetHeight ?? 0) - taken)
+        : window.innerHeight - box.offsetHeight - 40;
+      const least = stacked ? 0.5 : 0.68;
+      const scale = Math.max(least, Math.min(1, available / height));
       setFrameFit({ scale, height });
     };
     measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(head);
+    observer.observe(box);
     observer.observe(frame);
     const onResize = () => {
       if (window.innerWidth === width) return;
@@ -189,9 +181,7 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
       observer.disconnect();
       window.removeEventListener("resize", onResize);
     };
-  }, [isDesktop]);
-
-  const isReversed = index % 2 === 1;
+  }, [stacked, fitsFrame]);
 
   const beats = useMemo(() => BEATS_BY_PROJECT[project.id] || [], [project.id]);
 
@@ -209,8 +199,6 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
     setDevToolsDrawer(drawerChunk.create);
   };
   const [drawerTab, setDrawerTab] = useState<"stream" | "code">("stream");
-
-  const beatRefs = useRef<(HTMLElement | null)[]>([]);
 
   const handleDispatchEvent = (event: BLoCStreamEvent) => {
     setStreamEvents((prev) => [event, ...prev.slice(0, 24)]);
@@ -238,28 +226,24 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
   );
 
   const scrubTargetRef = useRef<HTMLElement | null>(null);
-  const { segments, beatOpacity } = useBeatScrub({
+  const segments = useBeatScrub({
     targetRef: scrubTargetRef,
     beatCount: beats.length,
-    getBoundaries: isPinned
-      ? (rect) =>
-          beatRefs.current
-            .slice(1)
-            .map((el) =>
-              el
-                ? (el.getBoundingClientRect().top - rect.top) / rect.height
-                : 1,
-            )
-      : undefined,
-    readingLine: isPinned ? 0.5 : 0.6,
+    readingLine: stacked ? 1 : 0.6,
     enabled: !shouldReduceMotion,
     onBeat: applyBeat,
   });
   const commitSignal = shouldReduceMotion ? null : beatSignal;
 
-  const scrollToBeat = (bIdx: number) => {
-    const el = beatRefs.current[bIdx];
-    if (el) scrollToElement(el, window.innerHeight * 0.5 - 48);
+  const selectBeat = (bIdx: number) => {
+    const runway = scrubTargetRef.current;
+    if (!stacked || !runway) {
+      applyBeat(bIdx);
+      return;
+    }
+    // The middle of the step, so the scroll does not settle on an edge.
+    const step = ((bIdx + 0.5) / beats.length) * runway.offsetHeight;
+    scrollToElement(runway, window.innerHeight - step);
   };
 
   const handleTabClick = (tab: PintoState) => {
@@ -278,66 +262,22 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
   const [titleEn, featureEn] = splitTitle(project.titleEn);
   const primaryTitle = lang === "th" ? titleTh : titleEn;
 
-  const activeBeatData = beats[activeBeat];
-  const activeBeatLabel = activeBeatData
-    ? (lang === "th" ? activeBeatData.badgeTh : activeBeatData.badgeEn).replace(
-        /^\d+\s*/,
-        "",
-      )
-    : "";
+  const publicVersion = project.versions?.find((version) => version.repoUrl);
 
   const renderDeviceMockup = () => {
     return (
       <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[360px] flex flex-col items-center gap-3">
-        {isPinned && (
-          <div className="w-full px-3.5 py-1.5 rounded-lg bg-hud/90 border border-primary/25 backdrop-blur-md shadow-sm font-mono text-xs">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-primary" />
-                <span className="text-primary font-semibold truncate">
-                  {activeBeatLabel}
-                </span>
-              </div>
-              <div
-                className="flex items-center gap-1.5 text-zinc-300 shrink-0"
-                aria-live="polite"
-              >
-                <span className="sr-only">{t("ขั้นตอน", "Step")}</span>
-                <span className="text-primary font-semibold">
-                  {String(activeBeat + 1).padStart(2, "0")}
-                </span>
-                <span className="text-zinc-600">/</span>
-                <span className="text-zinc-400">
-                  {String(beats.length).padStart(2, "0")}
-                </span>
-              </div>
-            </div>
-            {!shouldReduceMotion && (
-              <div aria-hidden="true" className="mt-1.5 mb-0.5 flex gap-1">
-                {segments.map((segment, sIdx) => (
-                  <span key={sIdx} className="h-px flex-1 bg-line">
-                    <m.span
-                      className="block h-full origin-left bg-signal"
-                      style={{ scaleX: segment }}
-                    />
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-
         <div
           ref={frameRef}
           className="w-full"
           style={
-            isDesktop
-              ? undefined
-              : {
+            fitsFrame
+              ? {
                   transform: `scale(${frameFit.scale})`,
                   transformOrigin: "top center",
                   marginBottom: frameFit.height * (frameFit.scale - 1),
                 }
+              : undefined
           }
         >
           <DeviceFrame
@@ -387,98 +327,6 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
     );
   };
 
-  const renderStoryBeats = () => {
-    return (
-      <div className="pt-2">
-        <p className="pb-3 text-xs text-zinc-400">
-          {t(
-            "เลื่อนลงเพื่อดูแต่ละขั้นบนหน้าจอจำลอง",
-            "Scroll to step through each stage on the device",
-          )}
-        </p>
-
-        <ol
-          ref={(el) => {
-            scrubTargetRef.current = el;
-          }}
-        >
-          {beats.map((beat, bIdx) => {
-            const isActive = activeBeat === bIdx;
-            return (
-              <m.li
-                key={beat.id}
-                ref={(el) => {
-                  beatRefs.current[bIdx] = el;
-                }}
-                aria-current={isActive ? "step" : undefined}
-                style={{ opacity: beatOpacity[bIdx] }}
-                className={`relative min-h-[50vh] border-t py-7 text-left transition-[border-color] duration-(--dur-base) has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-signal ${
-                  isActive ? "border-primary/60" : "border-line"
-                }`}
-              >
-                {isActive && commitSignal && (
-                  <m.span
-                    key={commitSignal.key}
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 -top-px h-px origin-left bg-signal"
-                    initial={{ scaleX: 0, opacity: 1 }}
-                    animate={{ scaleX: 1, opacity: [1, 1, 0] }}
-                    transition={{
-                      scaleX: BEAT_COMMIT,
-                      opacity: { ...BEAT_COMMIT, times: [0, 0.7, 1] },
-                    }}
-                  />
-                )}
-                <button
-                  type="button"
-                  onClick={() => scrollToBeat(bIdx)}
-                  aria-label={`${lang === "th" ? beat.badgeTh : beat.badgeEn}: ${lang === "th" ? beat.titleTh : beat.titleEn}`}
-                  className="absolute inset-0 z-10 cursor-pointer outline-none"
-                />
-                <p
-                  className={`font-mono text-xs  font-semibold ${
-                    isActive ? "text-primary" : "text-zinc-400"
-                  }`}
-                >
-                  {lang === "th" ? beat.badgeTh : beat.badgeEn}
-                </p>
-                <div className="mt-2">
-                  <BilingualStack
-                    as="h4"
-                    className="text-lg font-semibold text-white tracking-tight"
-                    th={beat.titleTh}
-                    en={beat.titleEn}
-                  />
-                </div>
-                <div className="mt-2">
-                  <BilingualStack
-                    className="text-sm text-zinc-300 font-normal leading-relaxed max-w-prose"
-                    th={beat.descriptionTh}
-                    en={beat.descriptionEn}
-                  />
-                </div>
-                <p className="mt-3 font-mono text-xs text-zinc-400">
-                  {beat.streamState}
-                </p>
-                <pre
-                  aria-hidden="true"
-                  className={`mt-2 whitespace-pre-wrap break-words rounded-lg border bg-void px-3 py-2.5 font-mono text-xs leading-relaxed text-zinc-300 transition-[border-color] duration-(--dur-base) ${
-                    isActive ? "border-primary/40" : "border-line"
-                  }`}
-                >
-                  <PayloadLines
-                    payload={beat.streamPayload}
-                    previous={beats[bIdx - 1]?.streamPayload}
-                  />
-                </pre>
-              </m.li>
-            );
-          })}
-        </ol>
-      </div>
-    );
-  };
-
   const renderStageText = () => {
     const beat = beats[activeBeat];
     return (
@@ -504,6 +352,17 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
                     en={b.descriptionEn}
                   />
                 </div>
+                {stacked && (
+                  <pre
+                    aria-hidden="true"
+                    className="mt-4 hidden whitespace-pre-wrap break-words rounded-lg border border-line bg-void px-4 py-3 font-mono text-xs leading-relaxed tall:block"
+                  >
+                    <PayloadLines
+                      payload={b.streamPayload}
+                      previous={beats[bIdx - 1]?.streamPayload}
+                    />
+                  </pre>
+                )}
               </div>
             ))}
           </div>
@@ -526,9 +385,9 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
               <button
                 key={b.id}
                 type="button"
-                onClick={() => applyBeat(bIdx)}
+                onClick={() => selectBeat(bIdx)}
                 aria-current={isActive ? "step" : undefined}
-                className={`relative overflow-hidden min-h-14 rounded-lg border px-1.5 sm:px-2 py-2 text-left font-sans text-xs font-medium leading-tight transition-colors cursor-pointer ${
+                className={`relative overflow-hidden min-h-14 lg:min-h-12 short:min-h-11 rounded-lg border px-1.5 sm:px-2 py-2 text-left font-sans text-xs font-medium leading-tight transition-colors cursor-pointer ${
                   isActive
                     ? "border-primary/50 bg-primary/10 text-primary"
                     : "border-line text-zinc-400 hover:text-zinc-200"
@@ -553,15 +412,15 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
 
   const renderProjectHeader = () => {
     return (
-      <div className="space-y-6">
-        <div className="space-y-1.5">
+      <div className="space-y-6 short:space-y-4">
+        <div className="space-y-1.5 short:space-y-1">
           <p className="flex gap-3 font-mono text-xs text-zinc-400">
             <span>{project.tag}</span>
             <span>{displayYear}</span>
           </p>
           <BilingualStack
             as="h3"
-            className="text-3xl xl:text-4xl font-semibold tracking-tight text-white leading-tight"
+            className="text-3xl xl:text-4xl short:text-3xl font-semibold tracking-tight text-white leading-tight"
             th={titleTh}
             en={titleEn}
           />
@@ -580,13 +439,13 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
         </div>
 
         <BilingualStack
-          className="text-sm xl:text-base text-zinc-300/90 font-normal leading-relaxed max-w-xl"
+          className="text-sm xl:text-base short:text-sm text-zinc-300/90 font-normal leading-relaxed max-w-xl"
           th={highlightTerms(project.descriptionTh)}
           en={highlightTerms(project.descriptionEn)}
         />
 
         {project.metrics && project.metrics.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-flow-col sm:auto-cols-fr sm:grid-cols-none border-y border-line sm:py-4 divide-y sm:divide-y-0 sm:divide-x divide-line">
+          <div className="grid grid-cols-1 sm:grid-flow-col sm:auto-cols-fr sm:grid-cols-none border-y border-line sm:py-4 short:py-3 divide-y sm:divide-y-0 sm:divide-x divide-line">
             {project.metrics.map((metric, mIdx) => (
               <div
                 key={mIdx}
@@ -609,8 +468,6 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
           </div>
         )}
 
-        {project.versions && <ProjectVersions versions={project.versions} />}
-
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
           <button
             type="button"
@@ -623,17 +480,63 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
             {t("อ่าน case study", "View case study")}
           </button>
           {project.storeLinks && <StoreLinks links={project.storeLinks} />}
+          {publicVersion?.repoUrl && (
+            <StoreLinks
+              links={[
+                {
+                  store: t(
+                    `${publicVersion.nameTh}บน GitHub`,
+                    `${publicVersion.nameEn} on GitHub`,
+                  ),
+                  url: publicVersion.repoUrl,
+                },
+              ]}
+            />
+          )}
         </div>
       </div>
     );
   };
 
-  const storyColumn = (
-    <div className="col-span-7 space-y-8">
-      {renderProjectHeader()}
-      {renderStoryBeats()}
-    </div>
+  const drawer = drawerLoaded && (
+    <ChunkBoundary onError={handleDrawerError}>
+      <Suspense fallback={null}>
+        <DevToolsDrawer
+          isOpen={isDrawerOpen}
+          onClose={() => setIsDrawerOpen(false)}
+          initialTab={drawerTab}
+          projectId={project.id}
+          events={streamEvents}
+          onClearEvents={() => setStreamEvents([])}
+        />
+      </Suspense>
+    </ChunkBoundary>
   );
+
+  if (stacked) {
+    return (
+      <StackedCard
+        id={`case-${project.id}`}
+        order={order}
+        total={total}
+        label={primaryTitle}
+        runwayRef={scrubTargetRef}
+      >
+        <div
+          data-card-body
+          className="grid h-full grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-10 xl:gap-16"
+        >
+          <div className="space-y-6 self-center short:space-y-4">
+            {renderProjectHeader()}
+            {renderStepper()}
+            {renderStageText()}
+          </div>
+          <div className="self-center">{renderDeviceMockup()}</div>
+        </div>
+        {drawer}
+      </StackedCard>
+    );
+  }
 
   return (
     <m.article
@@ -644,57 +547,24 @@ export const EditorialCaseStudy: React.FC<EditorialCaseStudyProps> = ({
       variants={FADE_UP}
       className="relative rounded-2xl border border-line bg-deck/90 p-6 backdrop-blur-md sm:p-10 lg:p-12"
     >
-      {isPinned ? (
-        <div className="grid grid-cols-12 gap-10 xl:gap-14 items-start">
-          {isReversed && storyColumn}
-          <div className="col-span-5 self-start sticky top-16">
-            <div
-              ref={deviceRef}
-              style={{
-                transform: `scale(${deviceFit.scale})`,
-                transformOrigin: "top center",
-                marginBottom: deviceFit.height * (deviceFit.scale - 1),
-              }}
-            >
-              {renderDeviceMockup()}
-            </div>
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 lg:items-start">
+        <div className="lg:col-span-7">{renderProjectHeader()}</div>
+        <div
+          ref={(el) => {
+            scrubTargetRef.current = el;
+          }}
+          className="lg:col-span-5"
+        >
+          <div ref={stageHeadRef}>
+            <div className="mb-4">{renderStageText()}</div>
+            {renderStepper()}
           </div>
-          {!isReversed && storyColumn}
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 lg:items-start">
-          <div className="lg:col-span-7">{renderProjectHeader()}</div>
-          <div
-            ref={(el) => {
-              scrubTargetRef.current = el;
-            }}
-            className="lg:col-span-5"
-          >
-            <div ref={stageHeadRef}>
-              <div className="mb-4">{renderStageText()}</div>
-              {renderStepper()}
-            </div>
-            <div className="mt-6 sm:mt-8 flex justify-center">
-              {renderDeviceMockup()}
-            </div>
+          <div className="mt-6 sm:mt-8 flex justify-center">
+            {renderDeviceMockup()}
           </div>
         </div>
-      )}
-
-      {drawerLoaded && (
-        <ChunkBoundary onError={handleDrawerError}>
-          <Suspense fallback={null}>
-            <DevToolsDrawer
-              isOpen={isDrawerOpen}
-              onClose={() => setIsDrawerOpen(false)}
-              initialTab={drawerTab}
-              projectId={project.id}
-              events={streamEvents}
-              onClearEvents={() => setStreamEvents([])}
-            />
-          </Suspense>
-        </ChunkBoundary>
-      )}
+      </div>
+      {drawer}
     </m.article>
   );
 };

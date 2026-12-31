@@ -24,7 +24,6 @@ import {
 } from "../../icons/Icons";
 import { useLanguage } from "../../../context/LanguageContext";
 import { portfolioData, bridgeFor } from "../../../data";
-import { ChapterEyebrow } from "../../ChapterEyebrow";
 import { telHref } from "../../../lib/utils";
 
 const CONTACT_TILE =
@@ -163,17 +162,7 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="pt-12 sm:pt-24">
-      <m.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={IN_VIEW}
-        variants={FADE_UP}
-        className="flex items-center justify-between pb-6 mb-8 sm:mb-12 border-b border-line"
-      >
-        <ChapterEyebrow id="contact" />
-      </m.div>
-
+    <section id="contact" className="pt-16 sm:pt-24">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-14 items-start">
         <m.div
           initial="hidden"
@@ -198,7 +187,7 @@ export const ContactSection: React.FC = () => {
 
           <ChapterBridge
             bridge={bridgeFor("contact")}
-            className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed max-w-xl"
+            className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed max-w-lg"
           />
 
           <div className="space-y-3 rounded-xl border border-line bg-surface/80 p-5 sm:p-6">

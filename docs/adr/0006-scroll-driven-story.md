@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted. The headline fade in decision 5 is superseded by ADR 0012.
+Accepted. The headline fade in decision 5 is superseded by ADR 0012, and the pinned device of decision 6 by ADR 0013.
 
 ## Context
 

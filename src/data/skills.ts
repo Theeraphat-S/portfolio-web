@@ -1,4 +1,4 @@
-import { SkillCategory } from "../types";
+import type { SkillCategory } from "../types";
 
 export const skillCategoriesData: SkillCategory[] = [
   {
@@ -12,11 +12,13 @@ export const skillCategoriesData: SkillCategory[] = [
       },
       {
         name: "Dart",
+        tech: ["Dart", "Flutter"],
         descTh: "การเขียนโปรแกรมแบบอะซิงโครนัส, OOP, Streams, Generics",
         descEn: "Asynchronous programming, OOP, Streams, Generics",
       },
       {
         name: "BLoC / Cubit",
+        tech: ["BLoC"],
         descTh: "การจัดการ state ที่คาดเดาได้",
         descEn: "Predictable state management",
       },
@@ -89,6 +91,7 @@ export const skillCategoriesData: SkillCategory[] = [
       },
       {
         name: "Git & GitHub",
+        tech: ["Git / GitHub"],
         descTh: "ควบคุมเวอร์ชัน, เวิร์กโฟลว์แบบแตกแบรนช์, รีวิว PR",
         descEn: "Version control, Branching workflows, PR reviews",
       },
@@ -99,6 +102,7 @@ export const skillCategoriesData: SkillCategory[] = [
       },
       {
         name: "REST API & Postman",
+        tech: ["REST API", "Postman"],
         descTh: "ทดสอบ API, Mock server, ตรวจสอบรีเควสต์",
         descEn: "API testing, Mock servers, Request inspection",
       },

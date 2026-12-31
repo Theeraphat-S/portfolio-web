@@ -35,7 +35,8 @@ It highlights architectural reasoning (BLoC state machines, clean architecture, 
 ## Capabilities and Constraints
 
 - **Dual Language**: Seamless Thai and English localization covering all personal facts, metrics, project case studies, and career history with zero layout shift.
-- **3-Beat Sticky Scrollytelling Runway**: Pinned interactive mobile simulator synchronized with sticky architectural beat cards as the recruiter scrolls, exposing concrete engineering decisions step-by-step.
+- **Work on the First Screen**: Three phones in the Hero show the real demo screens, one per case study.
+- **3-Beat Case Study Stack**: Screen-high case studies that slide over each other, each stepping an interactive phone through three engineering decisions as the recruiter scrolls.
 - **In-Browser BLoC DevTools & Telemetry Dock**: Integrated developer drawer showing simulated BLoC state events and labelled Dart samples in response to user gestures.
 - **Avionics Story Progress**: Named chapter rail from 1440px and a menu button on narrower screens, providing continuous reading orientation.
 - **Technical Constraints**: 60–120 FPS fluid momentum scrolling (Lenis), lightweight bundle size, responsive across all viewports, and strict adherence to `prefers-reduced-motion`.
@@ -84,7 +85,7 @@ Every flagship project is structured around 3 canonical architectural beats that
 
 1. **Proof Over Claims**: Every technical assertion is anchored in a concrete project, a specific architectural choice (e.g., client-side BLoC state evaluation for offline reliability), and measurable outcomes.
 2. **Interactive Determinism**: The web application does not rely on static screenshot carousels; it simulates live mobile state mutations, BLoC event streams, and offline resilience directly in the browser.
-3. **Frictionless Discovery**: A recruiter can assess core qualifications, tech stack, and flagship accomplishments in under 60 seconds, or dive deep into architectural trade-offs through the sticky runway and DevTools drawer.
+3. **Frictionless Discovery**: A recruiter can assess core qualifications, tech stack, and flagship accomplishments in under 60 seconds, or dive deep into architectural trade-offs through the case studies and DevTools drawer.
 4. **Engineered Reliability**: High-fidelity interactions, zero layout shifts, smooth 60–120 FPS transitions, and flawless dual-language support mirror the standards of production-grade mobile engineering.
 5. **Context-Rich Authenticity**: Highlight actual collaboration—field testing with village health volunteers, mentoring university students, and shipping commercial features with Agile teams.
 
